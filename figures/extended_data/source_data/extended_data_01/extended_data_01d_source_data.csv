@@ -315,7 +315,7 @@
 "values","OQ761","Male","B1","CON","CON","soc_hab_side_pref",-0.381553769613472,,,,
 "values","OQ762","Male","B1","SIS","RES","soc_hab_side_pref",-0.288003126221179,,,,
 "values","OQ763","Male","B1","CON","CON","soc_hab_side_pref",0.0336448598130842,,,,
-"values","OQ764","Male","B1","SIS","SUS","soc_hab_side_pref",0.186212694409415,,,,
+"values","OQ764","Male","B1","SIS","RES","soc_hab_side_pref",0.186212694409415,,,,
 "values","OQ765","Male","B1","CON","CON","soc_hab_side_pref",0.0423474491497162,,,,
 "values","OQ770","Male","B1","SIS","SUS","soc_hab_side_pref",-0.0723538704581365,,,,
 "values","OQ771","Male","B1","SIS","SUS","soc_hab_side_pref",0.21467227901383,,,,
@@ -374,7 +374,7 @@
 "values","OQ761","Male","B1","CON","CON","soc_hab_total",87.1,,,,
 "values","OQ762","Male","B1","SIS","RES","soc_hab_total",85.3,,,,
 "values","OQ763","Male","B1","CON","CON","soc_hab_total",71.3333333333334,,,,
-"values","OQ764","Male","B1","SIS","SUS","soc_hab_total",79.3,,,,
+"values","OQ764","Male","B1","SIS","RES","soc_hab_total",79.3,,,,
 "values","OQ765","Male","B1","CON","CON","soc_hab_total",99.9666666666667,,,,
 "values","OQ770","Male","B1","SIS","SUS","soc_hab_total",105.5,,,,
 "values","OQ771","Male","B1","SIS","SUS","soc_hab_total",55.4333333333334,,,,
@@ -437,9 +437,9 @@
 "group_means",,"Male",,,"CON","nor_hab_side_pref",,8,0.0237742423133878,-0.165810393638782,0.213358878265558
 "group_means",,"Male",,,"RES","nor_hab_side_pref",,21,0.0362149258411935,-0.0848574061162259,0.157287257798613
 "group_means",,"Male",,,"SUS","nor_hab_side_pref",,10,-0.12167116141379,-0.300232995846997,0.0568906730194169
-"group_means",,"Male",,,"CON","soc_hab_total",,12,85.0833333333334,72.7494313301414,97.4172353365253
-"group_means",,"Male",,,"RES","soc_hab_total",,28,96.4764825716383,88.1324485578735,104.820516585403
-"group_means",,"Male",,,"SUS","soc_hab_total",,19,98.7334486735871,88.511543973448,108.955353373726
-"group_means",,"Male",,,"CON","soc_hab_side_pref",,12,0.025119125484809,-0.0733347194163478,0.123572970385966
-"group_means",,"Male",,,"RES","soc_hab_side_pref",,28,-0.0119594526692151,-0.0785646705822958,0.0546457652438656
-"group_means",,"Male",,,"SUS","soc_hab_side_pref",,19,0.0221548299160247,-0.0594402581332767,0.103749917965326
+"group_means",,"Male",,,"CON","soc_hab_total",,12,85.0833333333334,72.7670583576052,97.3996083090616
+"group_means",,"Male",,,"RES","soc_hab_total",,29,96.0457240780652,87.9017824416978,104.189665714433
+"group_means",,"Male",,,"SUS","soc_hab_total",,18,99.542721803161,89.1108803966258,109.974563209696
+"group_means",,"Male",,,"CON","soc_hab_side_pref",,12,0.025119125484809,-0.0736537277251564,0.123891978694774
+"group_means",,"Male",,,"RES","soc_hab_side_pref",,29,-0.00247384435950654,-0.0677858281683028,0.0628381394492898
+"group_means",,"Male",,,"SUS","soc_hab_side_pref",,18,0.00888397829403098,-0.074776279534567,0.092544236122629
