@@ -15,13 +15,13 @@ repository.
 | Source | Owns | Frozen at |
 | --- | --- | --- |
 | [`topohl/pRoteomics`](https://github.com/topohl/pRoteomics) | preprocessing, QC, differential abundance, WGCNA, GSEA, spatial validation, spatial networks, all statistical models and canonical result tables | tag `pre-restructure-scientific-freeze-2026-09` (peels to `0f84a103dd895161711c643d0ba1c6e14082ba9a`); later exports are listed in `source_data/pRoteomics/manifest.csv` |
-| [`topohl/MMMSociability`](https://github.com/topohl/MMMSociability) | behavioural acquisition and analysis, CombZ outcome scoring, behaviour prediction models | bundles `ebb_v104_20261026_4b651ac` (MMMSociability `4b651ac`; Figure 1 and Extended Data 4, Stage 29 on outcome version ov4), `fsb_v10_20261030_b74873b` (`b74873b`; Figure 1 support) and `s30b_v13_20261026_dab983e` (`dab983e`; Stage 30) |
-| SISanalyzer (local) | conventional behaviour tests, physiology, heterogeneity and locomotion analyses of all 117 animals; the manual-versus-automated scoring validation and the habituation trials | bundle `ctp_v14_20261026_f146fe4` (SISanalyzer `f146fe4`); Extended Data 1 to 3 (`docs/CONVENTIONAL_TESTS_CANDIDATE.md`) |
+| [`topohl/MMMSociability`](https://github.com/topohl/MMMSociability) | behavioural acquisition and analysis, CombZ outcome scoring, behaviour prediction models | bundles `ebb_v105_20261102_5f0403e` (MMMSociability `5f0403e`; Figure 1 and Extended Data 4, Stage 29 on outcome version ov5), `fsb_v11_20261102_e9bb0f0` (`e9bb0f0`; Figure 1 support) and `s30b_v14_20261102_49cfac4` (`49cfac4`; Stage 30) |
+| SISanalyzer (local) | conventional behaviour tests, physiology, heterogeneity and locomotion analyses of all 117 animals; the manual-versus-automated scoring validation and the habituation trials | bundle `ctp_v15_20261102_6d5ec18` (SISanalyzer `f146fe4`); Extended Data 1 to 3 (`docs/CONVENTIONAL_TESTS_CANDIDATE.md`) |
 
 Notes on these pins (checked 2026-10-15):
 
 - The pRoteomics commit recorded here earlier (`6801edbce8a5d222f4af46e06b6db4e99f6a9761`) does not resolve in the local pRoteomics clone. Imports are verified by file hash against `provenance/source_manifests/prerestructure_freeze_manifest.csv`, so rendering does not depend on it.
-- The earlier Figure 1 freeze `30a2666198ca6f23795773da1b7d0ef34e78ac37` and the Extended Data 5 and 9 freeze `53bc7e9` are superseded by the behaviour bundles; Figure 1 and Extended Data 4 (formerly Extended Data 5 and 9) render from the same pinned bundles (outcome version ov4). The bridge survives in `provenance/claims/figure1_bridge_provenance.csv`.
+- The earlier Figure 1 freeze `30a2666198ca6f23795773da1b7d0ef34e78ac37` and the Extended Data 5 and 9 freeze `53bc7e9` are superseded by the behaviour bundles; Figure 1 and Extended Data 4 (formerly Extended Data 5 and 9) render from the same pinned bundles (outcome version ov5). The bridge survives in `provenance/claims/figure1_bridge_provenance.csv`.
 - The local MMMSociability clone's `origin` is `https://github.com/topohl/BehavioralDynamics.git`, not `topohl/MMMSociability`.
 
 There is deliberately **no live cross-repository dependency**. Nothing here

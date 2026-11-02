@@ -86,18 +86,18 @@ bundles:
   ebb:
     pin: config/behaviour_bundle.yml
     reader: R/behaviour_bundle.R
-    bundle_id: ebb_v104_20261026_4b651ac
-    manifest_sha256: 9fe3c1a68db9a1d569791d684d710cb25b7098bc08f6ce03c53409bb87195c42
+    bundle_id: ebb_v105_20261102_5f0403e
+    manifest_sha256: 4f777f6da8d6c40f3aec8bc4412ea8373a213922b6b11f951867d8a0ac6c68ce
   s30b:
     pin: config/stage30_bundle.yml
     reader: R/stage30_bundle.R
-    bundle_id: s30b_v13_20261026_dab983e
-    manifest_sha256: 4f132adb14942d509f23b1d1a5fac2a36ef1174f91adde1979c05f943c80fd38
+    bundle_id: s30b_v14_20261102_49cfac4
+    manifest_sha256: d2b341ff6abaf0f0b9d1f445ff3404295ad53d0f808e67fa4650797420e55846
   fsb:
     pin: config/figure_support_bundle.yml
     reader: R/figure_support_bundle.R
-    bundle_id: fsb_v10_20261030_b74873b
-    manifest_sha256: 3bc9db48a2a75e79d3cbc1aa7d7a939c80240e74edd53c817fef63db30685007
+    bundle_id: fsb_v11_20261102_e9bb0f0
+    manifest_sha256: 8a43ca235672e463619ba348b617baecbee623eb54b130da9da23da7d438b251
 libraries:
   - R/panels/behaviour_figure_style.R
   - R/panels/behaviour_figure1_panels.R
