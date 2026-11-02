@@ -127,7 +127,7 @@ OPTION3 <- "figure_01_option3_house"; OPTION3_D <- "figure_01_option3_panel_d"
 # Figure 1 option 3b (OPTION3B_SPEC): option 3 with c (post hoc CON / RES / SUS, fsb P1) and d rebuilt.
 OPTION3B <- "figure_01_option3b_house"
 # The frozen post hoc registry whose rows (fsb P1, P1b) option 3b may draw or quote.
-POSTHOC_REGISTRY_SHA256 <- "c594d4e84b3fc81d3a3f3c5aaab932191949a1c1b162c7e62bf871f8f7e26c0d"
+POSTHOC_REGISTRY_SHA256 <- "f0f5c0ad1a04b3f7be18a84c17c84289d1d10b467993060e186a3df11592674e"   # 29b registry v1.4 (ov5); v1.3 c594d4e8...
 # Fill and stroke colours an SVG draws (svglite style attributes), upper-case hex.
 svg_colours <- function(path) {
   txt <- paste(readLines(path, warn = FALSE, encoding = "UTF-8"), collapse = "\n")
