@@ -30,8 +30,8 @@
 # R/panels/behaviour_figure1_house_panels.R and R/panels/behaviour_figure1_option3_panels.R sourced
 # first; packages ggtext and patchwork.
 
-# The post hoc rows this figure may draw: the registry's primary model, frozen registry v1.3, its tier.
-F1O3B_REGISTRY_SHA256 <- "c594d4e84b3fc81d3a3f3c5aaab932191949a1c1b162c7e62bf871f8f7e26c0d"
+# The post hoc rows this figure may draw: the registry's primary model, frozen registry v1.4 (ov5; v1.3 c594d4e8...), its tier.
+F1O3B_REGISTRY_SHA256 <- "f0f5c0ad1a04b3f7be18a84c17c84289d1d10b467993060e186a3df11592674e"
 F1O3B_TIER <- "POST HOC exploratory"
 F1O3B_MODEL <- "primary_separate_cage_variances"
 # The one on-panel label (the stored display_note of every P1 row; the builder checks it). "3 cages/sex"
@@ -69,7 +69,7 @@ f1o3b_posthoc_rows <- function(P1, k, sex) {
     stop(where, " must hold the three group means and the three contrasts once each.", call. = FALSE)
   if (!all(r$status == "OK")) stop(where, ": a post hoc fit is not OK; nothing is drawn for a failed fit.", call. = FALSE)
   if (!all(r$registry_sha256 == F1O3B_REGISTRY_SHA256) || !all(r$tier == F1O3B_TIER) || !all(r$display_note == F1O3B_LABEL))
-    stop(where, " is not the frozen post hoc registry v1.3 row set (sha, tier or label).", call. = FALSE)
+    stop(where, " is not the frozen post hoc registry v1.4 row set (sha, tier or label).", call. = FALSE)
   con <- r[r$estimand_type == "contrast", , drop = FALSE]
   if (nrow(con) != 3L || !all(con$holm_m == 3) || !all(con$tested %in% c(TRUE, "TRUE")))
     stop(where, ": the contrasts must be tested with Holm over m = 3.", call. = FALSE)
