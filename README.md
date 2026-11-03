@@ -15,7 +15,7 @@ repository.
 | Source | Owns | Frozen at |
 | --- | --- | --- |
 | [`topohl/pRoteomics`](https://github.com/topohl/pRoteomics) | preprocessing, QC, differential abundance, WGCNA, GSEA, spatial validation, spatial networks, all statistical models and canonical result tables | tag `pre-restructure-scientific-freeze-2026-09` (peels to `0f84a103dd895161711c643d0ba1c6e14082ba9a`); later exports are listed in `source_data/pRoteomics/manifest.csv` |
-| [`topohl/MMMSociability`](https://github.com/topohl/MMMSociability) | behavioural acquisition and analysis, CombZ outcome scoring, behaviour prediction models | bundles `ebb_v106_20261103_d4f3b7c` (MMMSociability `d4f3b7c`; Figure 1 and Extended Data 4, Stage 29 on outcome version ov6), `fsb_v12_20261103_4a73168` (`e9bb0f0`; Figure 1 support) and `s30b_v15_20261103_8618eeb` (`49cfac4`; Stage 30) |
+| [`topohl/MMMSociability`](https://github.com/topohl/MMMSociability) | behavioural acquisition and analysis, CombZ outcome scoring, behaviour prediction models | bundles `ebb_v106_20261103_d4f3b7c` (MMMSociability `d4f3b7c`; Figure 1 and Extended Data 4, Stage 29 on outcome version ov6), `fsb_v12_20261103_4a73168` (`4a73168`; Figure 1 support) and `s30b_v15_20261103_8618eeb` (`8618eeb`; Stage 30) |
 | SISanalyzer (local) | conventional behaviour tests, physiology, heterogeneity and locomotion analyses of all 117 animals; the manual-versus-automated scoring validation and the habituation trials | bundle `ctp_v16_20261103_5e764d6` (SISanalyzer `5e764d6`); Extended Data 1 to 3 (`docs/CONVENTIONAL_TESTS_CANDIDATE.md`) |
 
 Notes on these pins (checked 2026-10-15):
