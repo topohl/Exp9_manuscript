@@ -55,14 +55,22 @@
 "heatmap","Male","soc1_pref","Preference D2","Social preference (D2)","SUS - CON",0.602,0.242,FALSE
 "heatmap","Male","soc1_pref","Preference D2","Social preference (D2)","RES - SUS",-0.294,0.602,FALSE
 "heatmap","Male","soc1_pref","Preference D2","Social preference (D2)","SIS - CON",0.421,0.495,FALSE
+"heatmap","Female","nor_novel","Contact, novel (s)","Contact with novel object (s)","RES - CON",0.593,0.376,FALSE
+"heatmap","Female","nor_novel","Contact, novel (s)","Contact with novel object (s)","SUS - CON",0.205,0.978,FALSE
+"heatmap","Female","nor_novel","Contact, novel (s)","Contact with novel object (s)","RES - SUS",0.389,0.706,FALSE
+"heatmap","Female","nor_novel","Contact, novel (s)","Contact with novel object (s)","SIS - CON",0.432,0.659,FALSE
+"heatmap","Male","nor_novel","Contact, novel (s)","Contact with novel object (s)","RES - CON",0.289,0.736,FALSE
+"heatmap","Male","nor_novel","Contact, novel (s)","Contact with novel object (s)","SUS - CON",-0.727,0.451,FALSE
+"heatmap","Male","nor_novel","Contact, novel (s)","Contact with novel object (s)","RES - SUS",1.016,0.0363,TRUE
+"heatmap","Male","nor_novel","Contact, novel (s)","Contact with novel object (s)","SIS - CON",-0.095,0.883,FALSE
 "heatmap","Female","nor_d2","D2","Novel-object preference (D2)","RES - CON",0.308,0.539,FALSE
 "heatmap","Female","nor_d2","D2","Novel-object preference (D2)","SUS - CON",-0.225,0.634,FALSE
 "heatmap","Female","nor_d2","D2","Novel-object preference (D2)","RES - SUS",0.533,0.23,FALSE
 "heatmap","Female","nor_d2","D2","Novel-object preference (D2)","SIS - CON",0.088,0.787,FALSE
-"heatmap","Male","nor_d2","D2","Novel-object preference (D2)","RES - CON",0.181,0.604,FALSE
+"heatmap","Male","nor_d2","D2","Novel-object preference (D2)","RES - CON",0.179,0.607,FALSE
 "heatmap","Male","nor_d2","D2","Novel-object preference (D2)","SUS - CON",-0.559,0.242,FALSE
-"heatmap","Male","nor_d2","D2","Novel-object preference (D2)","RES - SUS",0.74,0.121,FALSE
-"heatmap","Male","nor_d2","D2","Novel-object preference (D2)","SIS - CON",-0.101,0.757,FALSE
+"heatmap","Male","nor_d2","D2","Novel-object preference (D2)","RES - SUS",0.738,0.123,FALSE
+"heatmap","Male","nor_d2","D2","Novel-object preference (D2)","SIS - CON",-0.101,0.755,FALSE
 "heatmap","Female","oft_habituation_slope","Distance change (cm/min)","Change in distance per minute (cm/min)","RES - CON",0.072,0.955,FALSE
 "heatmap","Female","oft_habituation_slope","Distance change (cm/min)","Change in distance per minute (cm/min)","SUS - CON",0.138,0.995,FALSE
 "heatmap","Female","oft_habituation_slope","Distance change (cm/min)","Change in distance per minute (cm/min)","RES - SUS",-0.066,0.929,FALSE

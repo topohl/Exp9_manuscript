@@ -17,21 +17,21 @@
 "heatmap","Male","suc_pref1","Preference, test 1 (%)","Sucrose preference, test 1 (%)","SIS - CON",-0.534,0.316,FALSE
 "heatmap","Female","suc_pref","Preference (%)","Sucrose preference, all tests (%)","RES - CON",-0.023,0.947,FALSE
 "heatmap","Female","suc_pref","Preference (%)","Sucrose preference, all tests (%)","SUS - CON",-1.032,0.0396,TRUE
-"heatmap","Female","suc_pref","Preference (%)","Sucrose preference, all tests (%)","RES - SUS",1.009,0.00809,TRUE
+"heatmap","Female","suc_pref","Preference (%)","Sucrose preference, all tests (%)","RES - SUS",1.009,0.0117,TRUE
 "heatmap","Female","suc_pref","Preference (%)","Sucrose preference, all tests (%)","SIS - CON",-0.403,0.458,FALSE
 "heatmap","Male","suc_pref","Preference (%)","Sucrose preference, all tests (%)","RES - CON",0.273,0.793,FALSE
 "heatmap","Male","suc_pref","Preference (%)","Sucrose preference, all tests (%)","SUS - CON",-0.839,0.139,FALSE
 "heatmap","Male","suc_pref","Preference (%)","Sucrose preference, all tests (%)","RES - SUS",1.112,0.00495,TRUE
 "heatmap","Male","suc_pref","Preference (%)","Sucrose preference, all tests (%)","SIS - CON",-0.142,0.772,FALSE
-"heatmap","Female","cort_delta","Rise (ng/mL)","Corticosterone rise, response minus baseline (ng/mL)","RES - CON",-0.998,0.0303,TRUE
-"heatmap","Female","cort_delta","Rise (ng/mL)","Corticosterone rise, response minus baseline (ng/mL)","SUS - CON",-0.024,0.949,FALSE
-"heatmap","Female","cort_delta","Rise (ng/mL)","Corticosterone rise, response minus baseline (ng/mL)","RES - SUS",-0.974,0.00809,TRUE
-"heatmap","Female","cort_delta","Rise (ng/mL)","Corticosterone rise, response minus baseline (ng/mL)","SIS - CON",-0.557,0.458,FALSE
+"heatmap","Female","cort_delta","Rise (ng/mL)","Corticosterone rise, response minus baseline (ng/mL)","RES - CON",-0.94,0.0472,TRUE
+"heatmap","Female","cort_delta","Rise (ng/mL)","Corticosterone rise, response minus baseline (ng/mL)","SUS - CON",-0.033,0.93,FALSE
+"heatmap","Female","cort_delta","Rise (ng/mL)","Corticosterone rise, response minus baseline (ng/mL)","RES - SUS",-0.907,0.0117,TRUE
+"heatmap","Female","cort_delta","Rise (ng/mL)","Corticosterone rise, response minus baseline (ng/mL)","SIS - CON",-0.534,0.458,FALSE
 "heatmap","Male","cort_delta","Rise (ng/mL)","Corticosterone rise, response minus baseline (ng/mL)","RES - CON",-0.294,0.793,FALSE
 "heatmap","Male","cort_delta","Rise (ng/mL)","Corticosterone rise, response minus baseline (ng/mL)","SUS - CON",0.74,0.139,FALSE
 "heatmap","Male","cort_delta","Rise (ng/mL)","Corticosterone rise, response minus baseline (ng/mL)","RES - SUS",-1.034,0.00584,TRUE
 "heatmap","Male","cort_delta","Rise (ng/mL)","Corticosterone rise, response minus baseline (ng/mL)","SIS - CON",0.107,0.772,FALSE
-"heatmap","Female","cort_response","Response (ng/mL)","Corticosterone, response (ng/mL)","RES - CON",-0.62,0.0913,FALSE
+"heatmap","Female","cort_response","Response (ng/mL)","Corticosterone, response (ng/mL)","RES - CON",-0.62,0.162,FALSE
 "heatmap","Female","cort_response","Response (ng/mL)","Corticosterone, response (ng/mL)","SUS - CON",0.235,0.533,FALSE
 "heatmap","Female","cort_response","Response (ng/mL)","Corticosterone, response (ng/mL)","RES - SUS",-0.855,0.0181,TRUE
 "heatmap","Female","cort_response","Response (ng/mL)","Corticosterone, response (ng/mL)","SIS - CON",-0.256,0.434,FALSE
@@ -64,7 +64,7 @@
 "heatmap","Male","adrenal_mg","Adrenal (mg)","Adrenal weight (mg)","RES - SUS",-0.149,0.906,FALSE
 "heatmap","Male","adrenal_mg","Adrenal (mg)","Adrenal weight (mg)","SIS - CON",-0.246,0.937,FALSE
 "heatmap","Female","bw_change","Weight gain (g)","Weight gain, first to last weighing (g)","RES - CON",0.326,0.59,FALSE
-"heatmap","Female","bw_change","Weight gain (g)","Weight gain, first to last weighing (g)","SUS - CON",-0.119,0.941,FALSE
+"heatmap","Female","bw_change","Weight gain (g)","Weight gain, first to last weighing (g)","SUS - CON",-0.119,0.93,FALSE
 "heatmap","Female","bw_change","Weight gain (g)","Weight gain, first to last weighing (g)","RES - SUS",0.445,0.206,FALSE
 "heatmap","Female","bw_change","Weight gain (g)","Weight gain, first to last weighing (g)","SIS - CON",0.143,0.826,FALSE
 "heatmap","Male","bw_change","Weight gain (g)","Weight gain, first to last weighing (g)","RES - CON",0.122,0.907,FALSE
