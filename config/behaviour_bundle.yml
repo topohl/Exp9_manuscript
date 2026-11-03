@@ -1,10 +1,10 @@
-bundle_id: ebb_v105_20261102_5f0403e
-manifest_sha256: 4f777f6da8d6c40f3aec8bc4412ea8373a213922b6b11f951867d8a0ac6c68ce
+bundle_id: ebb_v106_20261103_d4f3b7c
+manifest_sha256: 046d4622d6212df143ab063f88e48c725251ce85fd5a20bcd8bd9eaf84549196
 config_id: E9_SIS_RFID_BEHAVIOR_CANONICAL
-config_version: 1.0.5
-config_sha256: 7ee5ed065704b8a8bf6a3b101b75bc697beb65a0fac537063175f7caff49749f
-mmm_git_commit: 5f0403e28a3037752ede6b61c1548cbbeabe18f5
-stage29_run_commit: 968b595e75b444149ca382b5884cf9b4cf6975ed
+config_version: 1.0.6
+config_sha256: 4793b168b08550974e7c6f2200b051b06a2f4f9f518c4d19aad59512d5e96702
+mmm_git_commit: d4f3b7c7a762f4ccdb147146e6853e14610b0472
+stage29_run_commit: 8a776b99aa718e33ad3748f88987bd3751ba92f8
 producer: topohl/MMMSociability Analysis/16b_canonical_behavior_bundle.R
-imported_at: 2026-11-02T21:01:34+0100
+imported_at: 2026-11-03T18:45:45+0100
 importer: tools/import_behaviour_bundle.R

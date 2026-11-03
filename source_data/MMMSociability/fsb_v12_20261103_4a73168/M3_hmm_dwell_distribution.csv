@@ -1,0 +1,337 @@
+Sex,Phase,phase_label,Group,State,state_label,bin,bin_label,bin_lower_min,bin_upper_min,upper_closed,bin_lower_bins,bin_upper_bins,n_records,n_records_group,fraction,n_animals,resolution
+Female,Active,Dark phase,CON,1,Many position changes,1,10-20 min,10,20,FALSE,1,2,12,48,0.25,12,10min_based
+Female,Active,Dark phase,CON,1,Many position changes,2,20-40 min,20,40,FALSE,2,4,31,48,0.6458333333333334,12,10min_based
+Female,Active,Dark phase,CON,1,Many position changes,3,40-80 min,40,80,FALSE,4,8,5,48,0.10416666666666667,12,10min_based
+Female,Active,Dark phase,CON,1,Many position changes,4,80-160 min,80,160,FALSE,8,16,0,48,0,12,10min_based
+Female,Active,Dark phase,CON,1,Many position changes,5,160-320 min,160,320,FALSE,16,32,0,48,0,12,10min_based
+Female,Active,Dark phase,CON,1,Many position changes,6,320-640 min,320,640,FALSE,32,64,0,48,0,12,10min_based
+Female,Active,Dark phase,CON,1,Many position changes,7,640-1280 min,640,1280,TRUE,64,128,0,48,0,12,10min_based
+Female,Active,Dark phase,RES,1,Many position changes,1,10-20 min,10,20,FALSE,1,2,26,108,0.24074074074074073,27,10min_based
+Female,Active,Dark phase,RES,1,Many position changes,2,20-40 min,20,40,FALSE,2,4,74,108,0.6851851851851852,27,10min_based
+Female,Active,Dark phase,RES,1,Many position changes,3,40-80 min,40,80,FALSE,4,8,8,108,0.07407407407407407,27,10min_based
+Female,Active,Dark phase,RES,1,Many position changes,4,80-160 min,80,160,FALSE,8,16,0,108,0,27,10min_based
+Female,Active,Dark phase,RES,1,Many position changes,5,160-320 min,160,320,FALSE,16,32,0,108,0,27,10min_based
+Female,Active,Dark phase,RES,1,Many position changes,6,320-640 min,320,640,FALSE,32,64,0,108,0,27,10min_based
+Female,Active,Dark phase,RES,1,Many position changes,7,640-1280 min,640,1280,TRUE,64,128,0,108,0,27,10min_based
+Female,Active,Dark phase,SUS,1,Many position changes,1,10-20 min,10,20,FALSE,1,2,10,76,0.13157894736842105,19,10min_based
+Female,Active,Dark phase,SUS,1,Many position changes,2,20-40 min,20,40,FALSE,2,4,54,76,0.7105263157894737,19,10min_based
+Female,Active,Dark phase,SUS,1,Many position changes,3,40-80 min,40,80,FALSE,4,8,11,76,0.14473684210526316,19,10min_based
+Female,Active,Dark phase,SUS,1,Many position changes,4,80-160 min,80,160,FALSE,8,16,1,76,0.013157894736842105,19,10min_based
+Female,Active,Dark phase,SUS,1,Many position changes,5,160-320 min,160,320,FALSE,16,32,0,76,0,19,10min_based
+Female,Active,Dark phase,SUS,1,Many position changes,6,320-640 min,320,640,FALSE,32,64,0,76,0,19,10min_based
+Female,Active,Dark phase,SUS,1,Many position changes,7,640-1280 min,640,1280,TRUE,64,128,0,76,0,19,10min_based
+Female,Active,Dark phase,CON,2,"No position change, co-located",1,10-20 min,10,20,FALSE,1,2,1,48,0.020833333333333332,12,10min_based
+Female,Active,Dark phase,CON,2,"No position change, co-located",2,20-40 min,20,40,FALSE,2,4,39,48,0.8125,12,10min_based
+Female,Active,Dark phase,CON,2,"No position change, co-located",3,40-80 min,40,80,FALSE,4,8,8,48,0.16666666666666666,12,10min_based
+Female,Active,Dark phase,CON,2,"No position change, co-located",4,80-160 min,80,160,FALSE,8,16,0,48,0,12,10min_based
+Female,Active,Dark phase,CON,2,"No position change, co-located",5,160-320 min,160,320,FALSE,16,32,0,48,0,12,10min_based
+Female,Active,Dark phase,CON,2,"No position change, co-located",6,320-640 min,320,640,FALSE,32,64,0,48,0,12,10min_based
+Female,Active,Dark phase,CON,2,"No position change, co-located",7,640-1280 min,640,1280,TRUE,64,128,0,48,0,12,10min_based
+Female,Active,Dark phase,RES,2,"No position change, co-located",1,10-20 min,10,20,FALSE,1,2,4,108,0.037037037037037035,27,10min_based
+Female,Active,Dark phase,RES,2,"No position change, co-located",2,20-40 min,20,40,FALSE,2,4,81,108,0.75,27,10min_based
+Female,Active,Dark phase,RES,2,"No position change, co-located",3,40-80 min,40,80,FALSE,4,8,23,108,0.21296296296296297,27,10min_based
+Female,Active,Dark phase,RES,2,"No position change, co-located",4,80-160 min,80,160,FALSE,8,16,0,108,0,27,10min_based
+Female,Active,Dark phase,RES,2,"No position change, co-located",5,160-320 min,160,320,FALSE,16,32,0,108,0,27,10min_based
+Female,Active,Dark phase,RES,2,"No position change, co-located",6,320-640 min,320,640,FALSE,32,64,0,108,0,27,10min_based
+Female,Active,Dark phase,RES,2,"No position change, co-located",7,640-1280 min,640,1280,TRUE,64,128,0,108,0,27,10min_based
+Female,Active,Dark phase,SUS,2,"No position change, co-located",1,10-20 min,10,20,FALSE,1,2,2,76,0.02631578947368421,19,10min_based
+Female,Active,Dark phase,SUS,2,"No position change, co-located",2,20-40 min,20,40,FALSE,2,4,51,76,0.6710526315789473,19,10min_based
+Female,Active,Dark phase,SUS,2,"No position change, co-located",3,40-80 min,40,80,FALSE,4,8,22,76,0.2894736842105263,19,10min_based
+Female,Active,Dark phase,SUS,2,"No position change, co-located",4,80-160 min,80,160,FALSE,8,16,1,76,0.013157894736842105,19,10min_based
+Female,Active,Dark phase,SUS,2,"No position change, co-located",5,160-320 min,160,320,FALSE,16,32,0,76,0,19,10min_based
+Female,Active,Dark phase,SUS,2,"No position change, co-located",6,320-640 min,320,640,FALSE,32,64,0,76,0,19,10min_based
+Female,Active,Dark phase,SUS,2,"No position change, co-located",7,640-1280 min,640,1280,TRUE,64,128,0,76,0,19,10min_based
+Female,Active,Dark phase,CON,3,Few position changes,1,10-20 min,10,20,FALSE,1,2,30,48,0.625,12,10min_based
+Female,Active,Dark phase,CON,3,Few position changes,2,20-40 min,20,40,FALSE,2,4,18,48,0.375,12,10min_based
+Female,Active,Dark phase,CON,3,Few position changes,3,40-80 min,40,80,FALSE,4,8,0,48,0,12,10min_based
+Female,Active,Dark phase,CON,3,Few position changes,4,80-160 min,80,160,FALSE,8,16,0,48,0,12,10min_based
+Female,Active,Dark phase,CON,3,Few position changes,5,160-320 min,160,320,FALSE,16,32,0,48,0,12,10min_based
+Female,Active,Dark phase,CON,3,Few position changes,6,320-640 min,320,640,FALSE,32,64,0,48,0,12,10min_based
+Female,Active,Dark phase,CON,3,Few position changes,7,640-1280 min,640,1280,TRUE,64,128,0,48,0,12,10min_based
+Female,Active,Dark phase,RES,3,Few position changes,1,10-20 min,10,20,FALSE,1,2,84,108,0.7777777777777778,27,10min_based
+Female,Active,Dark phase,RES,3,Few position changes,2,20-40 min,20,40,FALSE,2,4,24,108,0.2222222222222222,27,10min_based
+Female,Active,Dark phase,RES,3,Few position changes,3,40-80 min,40,80,FALSE,4,8,0,108,0,27,10min_based
+Female,Active,Dark phase,RES,3,Few position changes,4,80-160 min,80,160,FALSE,8,16,0,108,0,27,10min_based
+Female,Active,Dark phase,RES,3,Few position changes,5,160-320 min,160,320,FALSE,16,32,0,108,0,27,10min_based
+Female,Active,Dark phase,RES,3,Few position changes,6,320-640 min,320,640,FALSE,32,64,0,108,0,27,10min_based
+Female,Active,Dark phase,RES,3,Few position changes,7,640-1280 min,640,1280,TRUE,64,128,0,108,0,27,10min_based
+Female,Active,Dark phase,SUS,3,Few position changes,1,10-20 min,10,20,FALSE,1,2,59,76,0.7763157894736842,19,10min_based
+Female,Active,Dark phase,SUS,3,Few position changes,2,20-40 min,20,40,FALSE,2,4,17,76,0.2236842105263158,19,10min_based
+Female,Active,Dark phase,SUS,3,Few position changes,3,40-80 min,40,80,FALSE,4,8,0,76,0,19,10min_based
+Female,Active,Dark phase,SUS,3,Few position changes,4,80-160 min,80,160,FALSE,8,16,0,76,0,19,10min_based
+Female,Active,Dark phase,SUS,3,Few position changes,5,160-320 min,160,320,FALSE,16,32,0,76,0,19,10min_based
+Female,Active,Dark phase,SUS,3,Few position changes,6,320-640 min,320,640,FALSE,32,64,0,76,0,19,10min_based
+Female,Active,Dark phase,SUS,3,Few position changes,7,640-1280 min,640,1280,TRUE,64,128,0,76,0,19,10min_based
+Female,Active,Dark phase,CON,4,"No position change, apart",1,10-20 min,10,20,FALSE,1,2,13,48,0.2708333333333333,12,10min_based
+Female,Active,Dark phase,CON,4,"No position change, apart",2,20-40 min,20,40,FALSE,2,4,32,48,0.6666666666666666,12,10min_based
+Female,Active,Dark phase,CON,4,"No position change, apart",3,40-80 min,40,80,FALSE,4,8,3,48,0.0625,12,10min_based
+Female,Active,Dark phase,CON,4,"No position change, apart",4,80-160 min,80,160,FALSE,8,16,0,48,0,12,10min_based
+Female,Active,Dark phase,CON,4,"No position change, apart",5,160-320 min,160,320,FALSE,16,32,0,48,0,12,10min_based
+Female,Active,Dark phase,CON,4,"No position change, apart",6,320-640 min,320,640,FALSE,32,64,0,48,0,12,10min_based
+Female,Active,Dark phase,CON,4,"No position change, apart",7,640-1280 min,640,1280,TRUE,64,128,0,48,0,12,10min_based
+Female,Active,Dark phase,RES,4,"No position change, apart",1,10-20 min,10,20,FALSE,1,2,24,108,0.2222222222222222,27,10min_based
+Female,Active,Dark phase,RES,4,"No position change, apart",2,20-40 min,20,40,FALSE,2,4,58,108,0.5370370370370371,27,10min_based
+Female,Active,Dark phase,RES,4,"No position change, apart",3,40-80 min,40,80,FALSE,4,8,22,108,0.2037037037037037,27,10min_based
+Female,Active,Dark phase,RES,4,"No position change, apart",4,80-160 min,80,160,FALSE,8,16,4,108,0.037037037037037035,27,10min_based
+Female,Active,Dark phase,RES,4,"No position change, apart",5,160-320 min,160,320,FALSE,16,32,0,108,0,27,10min_based
+Female,Active,Dark phase,RES,4,"No position change, apart",6,320-640 min,320,640,FALSE,32,64,0,108,0,27,10min_based
+Female,Active,Dark phase,RES,4,"No position change, apart",7,640-1280 min,640,1280,TRUE,64,128,0,108,0,27,10min_based
+Female,Active,Dark phase,SUS,4,"No position change, apart",1,10-20 min,10,20,FALSE,1,2,14,74,0.1891891891891892,19,10min_based
+Female,Active,Dark phase,SUS,4,"No position change, apart",2,20-40 min,20,40,FALSE,2,4,32,74,0.43243243243243246,19,10min_based
+Female,Active,Dark phase,SUS,4,"No position change, apart",3,40-80 min,40,80,FALSE,4,8,27,74,0.36486486486486486,19,10min_based
+Female,Active,Dark phase,SUS,4,"No position change, apart",4,80-160 min,80,160,FALSE,8,16,1,74,0.013513513513513514,19,10min_based
+Female,Active,Dark phase,SUS,4,"No position change, apart",5,160-320 min,160,320,FALSE,16,32,0,74,0,19,10min_based
+Female,Active,Dark phase,SUS,4,"No position change, apart",6,320-640 min,320,640,FALSE,32,64,0,74,0,19,10min_based
+Female,Active,Dark phase,SUS,4,"No position change, apart",7,640-1280 min,640,1280,TRUE,64,128,0,74,0,19,10min_based
+Female,Inactive,Light phase,CON,1,Many position changes,1,10-20 min,10,20,FALSE,1,2,19,21,0.9047619047619048,7,10min_based
+Female,Inactive,Light phase,CON,1,Many position changes,2,20-40 min,20,40,FALSE,2,4,2,21,0.09523809523809523,7,10min_based
+Female,Inactive,Light phase,CON,1,Many position changes,3,40-80 min,40,80,FALSE,4,8,0,21,0,7,10min_based
+Female,Inactive,Light phase,CON,1,Many position changes,4,80-160 min,80,160,FALSE,8,16,0,21,0,7,10min_based
+Female,Inactive,Light phase,CON,1,Many position changes,5,160-320 min,160,320,FALSE,16,32,0,21,0,7,10min_based
+Female,Inactive,Light phase,CON,1,Many position changes,6,320-640 min,320,640,FALSE,32,64,0,21,0,7,10min_based
+Female,Inactive,Light phase,CON,1,Many position changes,7,640-1280 min,640,1280,TRUE,64,128,0,21,0,7,10min_based
+Female,Inactive,Light phase,RES,1,Many position changes,1,10-20 min,10,20,FALSE,1,2,55,62,0.8870967741935484,21,10min_based
+Female,Inactive,Light phase,RES,1,Many position changes,2,20-40 min,20,40,FALSE,2,4,7,62,0.11290322580645161,21,10min_based
+Female,Inactive,Light phase,RES,1,Many position changes,3,40-80 min,40,80,FALSE,4,8,0,62,0,21,10min_based
+Female,Inactive,Light phase,RES,1,Many position changes,4,80-160 min,80,160,FALSE,8,16,0,62,0,21,10min_based
+Female,Inactive,Light phase,RES,1,Many position changes,5,160-320 min,160,320,FALSE,16,32,0,62,0,21,10min_based
+Female,Inactive,Light phase,RES,1,Many position changes,6,320-640 min,320,640,FALSE,32,64,0,62,0,21,10min_based
+Female,Inactive,Light phase,RES,1,Many position changes,7,640-1280 min,640,1280,TRUE,64,128,0,62,0,21,10min_based
+Female,Inactive,Light phase,SUS,1,Many position changes,1,10-20 min,10,20,FALSE,1,2,47,55,0.8545454545454545,18,10min_based
+Female,Inactive,Light phase,SUS,1,Many position changes,2,20-40 min,20,40,FALSE,2,4,8,55,0.14545454545454545,18,10min_based
+Female,Inactive,Light phase,SUS,1,Many position changes,3,40-80 min,40,80,FALSE,4,8,0,55,0,18,10min_based
+Female,Inactive,Light phase,SUS,1,Many position changes,4,80-160 min,80,160,FALSE,8,16,0,55,0,18,10min_based
+Female,Inactive,Light phase,SUS,1,Many position changes,5,160-320 min,160,320,FALSE,16,32,0,55,0,18,10min_based
+Female,Inactive,Light phase,SUS,1,Many position changes,6,320-640 min,320,640,FALSE,32,64,0,55,0,18,10min_based
+Female,Inactive,Light phase,SUS,1,Many position changes,7,640-1280 min,640,1280,TRUE,64,128,0,55,0,18,10min_based
+Female,Inactive,Light phase,CON,2,"No position change, co-located",1,10-20 min,10,20,FALSE,1,2,0,47,0,12,10min_based
+Female,Inactive,Light phase,CON,2,"No position change, co-located",2,20-40 min,20,40,FALSE,2,4,2,47,0.0425531914893617,12,10min_based
+Female,Inactive,Light phase,CON,2,"No position change, co-located",3,40-80 min,40,80,FALSE,4,8,2,47,0.0425531914893617,12,10min_based
+Female,Inactive,Light phase,CON,2,"No position change, co-located",4,80-160 min,80,160,FALSE,8,16,23,47,0.48936170212765956,12,10min_based
+Female,Inactive,Light phase,CON,2,"No position change, co-located",5,160-320 min,160,320,FALSE,16,32,10,47,0.2127659574468085,12,10min_based
+Female,Inactive,Light phase,CON,2,"No position change, co-located",6,320-640 min,320,640,FALSE,32,64,4,47,0.0851063829787234,12,10min_based
+Female,Inactive,Light phase,CON,2,"No position change, co-located",7,640-1280 min,640,1280,TRUE,64,128,6,47,0.1276595744680851,12,10min_based
+Female,Inactive,Light phase,RES,2,"No position change, co-located",1,10-20 min,10,20,FALSE,1,2,0,108,0,27,10min_based
+Female,Inactive,Light phase,RES,2,"No position change, co-located",2,20-40 min,20,40,FALSE,2,4,1,108,0.009259259259259259,27,10min_based
+Female,Inactive,Light phase,RES,2,"No position change, co-located",3,40-80 min,40,80,FALSE,4,8,17,108,0.1574074074074074,27,10min_based
+Female,Inactive,Light phase,RES,2,"No position change, co-located",4,80-160 min,80,160,FALSE,8,16,69,108,0.6388888888888888,27,10min_based
+Female,Inactive,Light phase,RES,2,"No position change, co-located",5,160-320 min,160,320,FALSE,16,32,17,108,0.1574074074074074,27,10min_based
+Female,Inactive,Light phase,RES,2,"No position change, co-located",6,320-640 min,320,640,FALSE,32,64,3,108,0.027777777777777776,27,10min_based
+Female,Inactive,Light phase,RES,2,"No position change, co-located",7,640-1280 min,640,1280,TRUE,64,128,1,108,0.009259259259259259,27,10min_based
+Female,Inactive,Light phase,SUS,2,"No position change, co-located",1,10-20 min,10,20,FALSE,1,2,0,76,0,19,10min_based
+Female,Inactive,Light phase,SUS,2,"No position change, co-located",2,20-40 min,20,40,FALSE,2,4,1,76,0.013157894736842105,19,10min_based
+Female,Inactive,Light phase,SUS,2,"No position change, co-located",3,40-80 min,40,80,FALSE,4,8,12,76,0.15789473684210525,19,10min_based
+Female,Inactive,Light phase,SUS,2,"No position change, co-located",4,80-160 min,80,160,FALSE,8,16,56,76,0.7368421052631579,19,10min_based
+Female,Inactive,Light phase,SUS,2,"No position change, co-located",5,160-320 min,160,320,FALSE,16,32,6,76,0.07894736842105263,19,10min_based
+Female,Inactive,Light phase,SUS,2,"No position change, co-located",6,320-640 min,320,640,FALSE,32,64,1,76,0.013157894736842105,19,10min_based
+Female,Inactive,Light phase,SUS,2,"No position change, co-located",7,640-1280 min,640,1280,TRUE,64,128,0,76,0,19,10min_based
+Female,Inactive,Light phase,CON,3,Few position changes,1,10-20 min,10,20,FALSE,1,2,34,45,0.7555555555555555,12,10min_based
+Female,Inactive,Light phase,CON,3,Few position changes,2,20-40 min,20,40,FALSE,2,4,11,45,0.24444444444444444,12,10min_based
+Female,Inactive,Light phase,CON,3,Few position changes,3,40-80 min,40,80,FALSE,4,8,0,45,0,12,10min_based
+Female,Inactive,Light phase,CON,3,Few position changes,4,80-160 min,80,160,FALSE,8,16,0,45,0,12,10min_based
+Female,Inactive,Light phase,CON,3,Few position changes,5,160-320 min,160,320,FALSE,16,32,0,45,0,12,10min_based
+Female,Inactive,Light phase,CON,3,Few position changes,6,320-640 min,320,640,FALSE,32,64,0,45,0,12,10min_based
+Female,Inactive,Light phase,CON,3,Few position changes,7,640-1280 min,640,1280,TRUE,64,128,0,45,0,12,10min_based
+Female,Inactive,Light phase,RES,3,Few position changes,1,10-20 min,10,20,FALSE,1,2,86,108,0.7962962962962963,27,10min_based
+Female,Inactive,Light phase,RES,3,Few position changes,2,20-40 min,20,40,FALSE,2,4,22,108,0.2037037037037037,27,10min_based
+Female,Inactive,Light phase,RES,3,Few position changes,3,40-80 min,40,80,FALSE,4,8,0,108,0,27,10min_based
+Female,Inactive,Light phase,RES,3,Few position changes,4,80-160 min,80,160,FALSE,8,16,0,108,0,27,10min_based
+Female,Inactive,Light phase,RES,3,Few position changes,5,160-320 min,160,320,FALSE,16,32,0,108,0,27,10min_based
+Female,Inactive,Light phase,RES,3,Few position changes,6,320-640 min,320,640,FALSE,32,64,0,108,0,27,10min_based
+Female,Inactive,Light phase,RES,3,Few position changes,7,640-1280 min,640,1280,TRUE,64,128,0,108,0,27,10min_based
+Female,Inactive,Light phase,SUS,3,Few position changes,1,10-20 min,10,20,FALSE,1,2,61,76,0.8026315789473685,19,10min_based
+Female,Inactive,Light phase,SUS,3,Few position changes,2,20-40 min,20,40,FALSE,2,4,15,76,0.19736842105263158,19,10min_based
+Female,Inactive,Light phase,SUS,3,Few position changes,3,40-80 min,40,80,FALSE,4,8,0,76,0,19,10min_based
+Female,Inactive,Light phase,SUS,3,Few position changes,4,80-160 min,80,160,FALSE,8,16,0,76,0,19,10min_based
+Female,Inactive,Light phase,SUS,3,Few position changes,5,160-320 min,160,320,FALSE,16,32,0,76,0,19,10min_based
+Female,Inactive,Light phase,SUS,3,Few position changes,6,320-640 min,320,640,FALSE,32,64,0,76,0,19,10min_based
+Female,Inactive,Light phase,SUS,3,Few position changes,7,640-1280 min,640,1280,TRUE,64,128,0,76,0,19,10min_based
+Female,Inactive,Light phase,CON,4,"No position change, apart",1,10-20 min,10,20,FALSE,1,2,2,44,0.045454545454545456,12,10min_based
+Female,Inactive,Light phase,CON,4,"No position change, apart",2,20-40 min,20,40,FALSE,2,4,3,44,0.06818181818181818,12,10min_based
+Female,Inactive,Light phase,CON,4,"No position change, apart",3,40-80 min,40,80,FALSE,4,8,10,44,0.22727272727272727,12,10min_based
+Female,Inactive,Light phase,CON,4,"No position change, apart",4,80-160 min,80,160,FALSE,8,16,15,44,0.3409090909090909,12,10min_based
+Female,Inactive,Light phase,CON,4,"No position change, apart",5,160-320 min,160,320,FALSE,16,32,6,44,0.13636363636363635,12,10min_based
+Female,Inactive,Light phase,CON,4,"No position change, apart",6,320-640 min,320,640,FALSE,32,64,6,44,0.13636363636363635,12,10min_based
+Female,Inactive,Light phase,CON,4,"No position change, apart",7,640-1280 min,640,1280,TRUE,64,128,2,44,0.045454545454545456,12,10min_based
+Female,Inactive,Light phase,RES,4,"No position change, apart",1,10-20 min,10,20,FALSE,1,2,0,105,0,27,10min_based
+Female,Inactive,Light phase,RES,4,"No position change, apart",2,20-40 min,20,40,FALSE,2,4,12,105,0.11428571428571428,27,10min_based
+Female,Inactive,Light phase,RES,4,"No position change, apart",3,40-80 min,40,80,FALSE,4,8,24,105,0.22857142857142856,27,10min_based
+Female,Inactive,Light phase,RES,4,"No position change, apart",4,80-160 min,80,160,FALSE,8,16,52,105,0.49523809523809526,27,10min_based
+Female,Inactive,Light phase,RES,4,"No position change, apart",5,160-320 min,160,320,FALSE,16,32,13,105,0.12380952380952381,27,10min_based
+Female,Inactive,Light phase,RES,4,"No position change, apart",6,320-640 min,320,640,FALSE,32,64,4,105,0.0380952380952381,27,10min_based
+Female,Inactive,Light phase,RES,4,"No position change, apart",7,640-1280 min,640,1280,TRUE,64,128,0,105,0,27,10min_based
+Female,Inactive,Light phase,SUS,4,"No position change, apart",1,10-20 min,10,20,FALSE,1,2,1,73,0.0136986301369863,19,10min_based
+Female,Inactive,Light phase,SUS,4,"No position change, apart",2,20-40 min,20,40,FALSE,2,4,8,73,0.1095890410958904,19,10min_based
+Female,Inactive,Light phase,SUS,4,"No position change, apart",3,40-80 min,40,80,FALSE,4,8,19,73,0.2602739726027397,19,10min_based
+Female,Inactive,Light phase,SUS,4,"No position change, apart",4,80-160 min,80,160,FALSE,8,16,39,73,0.5342465753424658,19,10min_based
+Female,Inactive,Light phase,SUS,4,"No position change, apart",5,160-320 min,160,320,FALSE,16,32,3,73,0.0410958904109589,19,10min_based
+Female,Inactive,Light phase,SUS,4,"No position change, apart",6,320-640 min,320,640,FALSE,32,64,3,73,0.0410958904109589,19,10min_based
+Female,Inactive,Light phase,SUS,4,"No position change, apart",7,640-1280 min,640,1280,TRUE,64,128,0,73,0,19,10min_based
+Male,Active,Dark phase,CON,1,Many position changes,1,10-20 min,10,20,FALSE,1,2,12,48,0.25,12,10min_based
+Male,Active,Dark phase,CON,1,Many position changes,2,20-40 min,20,40,FALSE,2,4,31,48,0.6458333333333334,12,10min_based
+Male,Active,Dark phase,CON,1,Many position changes,3,40-80 min,40,80,FALSE,4,8,3,48,0.0625,12,10min_based
+Male,Active,Dark phase,CON,1,Many position changes,4,80-160 min,80,160,FALSE,8,16,2,48,0.041666666666666664,12,10min_based
+Male,Active,Dark phase,CON,1,Many position changes,5,160-320 min,160,320,FALSE,16,32,0,48,0,12,10min_based
+Male,Active,Dark phase,CON,1,Many position changes,6,320-640 min,320,640,FALSE,32,64,0,48,0,12,10min_based
+Male,Active,Dark phase,CON,1,Many position changes,7,640-1280 min,640,1280,TRUE,64,128,0,48,0,12,10min_based
+Male,Active,Dark phase,RES,1,Many position changes,1,10-20 min,10,20,FALSE,1,2,23,104,0.22115384615384615,26,10min_based
+Male,Active,Dark phase,RES,1,Many position changes,2,20-40 min,20,40,FALSE,2,4,75,104,0.7211538461538461,26,10min_based
+Male,Active,Dark phase,RES,1,Many position changes,3,40-80 min,40,80,FALSE,4,8,6,104,0.057692307692307696,26,10min_based
+Male,Active,Dark phase,RES,1,Many position changes,4,80-160 min,80,160,FALSE,8,16,0,104,0,26,10min_based
+Male,Active,Dark phase,RES,1,Many position changes,5,160-320 min,160,320,FALSE,16,32,0,104,0,26,10min_based
+Male,Active,Dark phase,RES,1,Many position changes,6,320-640 min,320,640,FALSE,32,64,0,104,0,26,10min_based
+Male,Active,Dark phase,RES,1,Many position changes,7,640-1280 min,640,1280,TRUE,64,128,0,104,0,26,10min_based
+Male,Active,Dark phase,SUS,1,Many position changes,1,10-20 min,10,20,FALSE,1,2,13,57,0.22807017543859648,15,10min_based
+Male,Active,Dark phase,SUS,1,Many position changes,2,20-40 min,20,40,FALSE,2,4,43,57,0.7543859649122807,15,10min_based
+Male,Active,Dark phase,SUS,1,Many position changes,3,40-80 min,40,80,FALSE,4,8,1,57,0.017543859649122806,15,10min_based
+Male,Active,Dark phase,SUS,1,Many position changes,4,80-160 min,80,160,FALSE,8,16,0,57,0,15,10min_based
+Male,Active,Dark phase,SUS,1,Many position changes,5,160-320 min,160,320,FALSE,16,32,0,57,0,15,10min_based
+Male,Active,Dark phase,SUS,1,Many position changes,6,320-640 min,320,640,FALSE,32,64,0,57,0,15,10min_based
+Male,Active,Dark phase,SUS,1,Many position changes,7,640-1280 min,640,1280,TRUE,64,128,0,57,0,15,10min_based
+Male,Active,Dark phase,CON,2,"No position change, co-located",1,10-20 min,10,20,FALSE,1,2,0,48,0,12,10min_based
+Male,Active,Dark phase,CON,2,"No position change, co-located",2,20-40 min,20,40,FALSE,2,4,35,48,0.7291666666666666,12,10min_based
+Male,Active,Dark phase,CON,2,"No position change, co-located",3,40-80 min,40,80,FALSE,4,8,13,48,0.2708333333333333,12,10min_based
+Male,Active,Dark phase,CON,2,"No position change, co-located",4,80-160 min,80,160,FALSE,8,16,0,48,0,12,10min_based
+Male,Active,Dark phase,CON,2,"No position change, co-located",5,160-320 min,160,320,FALSE,16,32,0,48,0,12,10min_based
+Male,Active,Dark phase,CON,2,"No position change, co-located",6,320-640 min,320,640,FALSE,32,64,0,48,0,12,10min_based
+Male,Active,Dark phase,CON,2,"No position change, co-located",7,640-1280 min,640,1280,TRUE,64,128,0,48,0,12,10min_based
+Male,Active,Dark phase,RES,2,"No position change, co-located",1,10-20 min,10,20,FALSE,1,2,3,104,0.028846153846153848,26,10min_based
+Male,Active,Dark phase,RES,2,"No position change, co-located",2,20-40 min,20,40,FALSE,2,4,83,104,0.7980769230769231,26,10min_based
+Male,Active,Dark phase,RES,2,"No position change, co-located",3,40-80 min,40,80,FALSE,4,8,18,104,0.17307692307692307,26,10min_based
+Male,Active,Dark phase,RES,2,"No position change, co-located",4,80-160 min,80,160,FALSE,8,16,0,104,0,26,10min_based
+Male,Active,Dark phase,RES,2,"No position change, co-located",5,160-320 min,160,320,FALSE,16,32,0,104,0,26,10min_based
+Male,Active,Dark phase,RES,2,"No position change, co-located",6,320-640 min,320,640,FALSE,32,64,0,104,0,26,10min_based
+Male,Active,Dark phase,RES,2,"No position change, co-located",7,640-1280 min,640,1280,TRUE,64,128,0,104,0,26,10min_based
+Male,Active,Dark phase,SUS,2,"No position change, co-located",1,10-20 min,10,20,FALSE,1,2,3,57,0.05263157894736842,15,10min_based
+Male,Active,Dark phase,SUS,2,"No position change, co-located",2,20-40 min,20,40,FALSE,2,4,44,57,0.7719298245614035,15,10min_based
+Male,Active,Dark phase,SUS,2,"No position change, co-located",3,40-80 min,40,80,FALSE,4,8,10,57,0.17543859649122806,15,10min_based
+Male,Active,Dark phase,SUS,2,"No position change, co-located",4,80-160 min,80,160,FALSE,8,16,0,57,0,15,10min_based
+Male,Active,Dark phase,SUS,2,"No position change, co-located",5,160-320 min,160,320,FALSE,16,32,0,57,0,15,10min_based
+Male,Active,Dark phase,SUS,2,"No position change, co-located",6,320-640 min,320,640,FALSE,32,64,0,57,0,15,10min_based
+Male,Active,Dark phase,SUS,2,"No position change, co-located",7,640-1280 min,640,1280,TRUE,64,128,0,57,0,15,10min_based
+Male,Active,Dark phase,CON,3,Few position changes,1,10-20 min,10,20,FALSE,1,2,37,48,0.7708333333333334,12,10min_based
+Male,Active,Dark phase,CON,3,Few position changes,2,20-40 min,20,40,FALSE,2,4,11,48,0.22916666666666666,12,10min_based
+Male,Active,Dark phase,CON,3,Few position changes,3,40-80 min,40,80,FALSE,4,8,0,48,0,12,10min_based
+Male,Active,Dark phase,CON,3,Few position changes,4,80-160 min,80,160,FALSE,8,16,0,48,0,12,10min_based
+Male,Active,Dark phase,CON,3,Few position changes,5,160-320 min,160,320,FALSE,16,32,0,48,0,12,10min_based
+Male,Active,Dark phase,CON,3,Few position changes,6,320-640 min,320,640,FALSE,32,64,0,48,0,12,10min_based
+Male,Active,Dark phase,CON,3,Few position changes,7,640-1280 min,640,1280,TRUE,64,128,0,48,0,12,10min_based
+Male,Active,Dark phase,RES,3,Few position changes,1,10-20 min,10,20,FALSE,1,2,68,104,0.6538461538461539,26,10min_based
+Male,Active,Dark phase,RES,3,Few position changes,2,20-40 min,20,40,FALSE,2,4,36,104,0.34615384615384615,26,10min_based
+Male,Active,Dark phase,RES,3,Few position changes,3,40-80 min,40,80,FALSE,4,8,0,104,0,26,10min_based
+Male,Active,Dark phase,RES,3,Few position changes,4,80-160 min,80,160,FALSE,8,16,0,104,0,26,10min_based
+Male,Active,Dark phase,RES,3,Few position changes,5,160-320 min,160,320,FALSE,16,32,0,104,0,26,10min_based
+Male,Active,Dark phase,RES,3,Few position changes,6,320-640 min,320,640,FALSE,32,64,0,104,0,26,10min_based
+Male,Active,Dark phase,RES,3,Few position changes,7,640-1280 min,640,1280,TRUE,64,128,0,104,0,26,10min_based
+Male,Active,Dark phase,SUS,3,Few position changes,1,10-20 min,10,20,FALSE,1,2,41,57,0.7192982456140351,15,10min_based
+Male,Active,Dark phase,SUS,3,Few position changes,2,20-40 min,20,40,FALSE,2,4,16,57,0.2807017543859649,15,10min_based
+Male,Active,Dark phase,SUS,3,Few position changes,3,40-80 min,40,80,FALSE,4,8,0,57,0,15,10min_based
+Male,Active,Dark phase,SUS,3,Few position changes,4,80-160 min,80,160,FALSE,8,16,0,57,0,15,10min_based
+Male,Active,Dark phase,SUS,3,Few position changes,5,160-320 min,160,320,FALSE,16,32,0,57,0,15,10min_based
+Male,Active,Dark phase,SUS,3,Few position changes,6,320-640 min,320,640,FALSE,32,64,0,57,0,15,10min_based
+Male,Active,Dark phase,SUS,3,Few position changes,7,640-1280 min,640,1280,TRUE,64,128,0,57,0,15,10min_based
+Male,Active,Dark phase,CON,4,"No position change, apart",1,10-20 min,10,20,FALSE,1,2,8,48,0.16666666666666666,12,10min_based
+Male,Active,Dark phase,CON,4,"No position change, apart",2,20-40 min,20,40,FALSE,2,4,26,48,0.5416666666666666,12,10min_based
+Male,Active,Dark phase,CON,4,"No position change, apart",3,40-80 min,40,80,FALSE,4,8,13,48,0.2708333333333333,12,10min_based
+Male,Active,Dark phase,CON,4,"No position change, apart",4,80-160 min,80,160,FALSE,8,16,1,48,0.020833333333333332,12,10min_based
+Male,Active,Dark phase,CON,4,"No position change, apart",5,160-320 min,160,320,FALSE,16,32,0,48,0,12,10min_based
+Male,Active,Dark phase,CON,4,"No position change, apart",6,320-640 min,320,640,FALSE,32,64,0,48,0,12,10min_based
+Male,Active,Dark phase,CON,4,"No position change, apart",7,640-1280 min,640,1280,TRUE,64,128,0,48,0,12,10min_based
+Male,Active,Dark phase,RES,4,"No position change, apart",1,10-20 min,10,20,FALSE,1,2,25,104,0.2403846153846154,26,10min_based
+Male,Active,Dark phase,RES,4,"No position change, apart",2,20-40 min,20,40,FALSE,2,4,61,104,0.5865384615384616,26,10min_based
+Male,Active,Dark phase,RES,4,"No position change, apart",3,40-80 min,40,80,FALSE,4,8,18,104,0.17307692307692307,26,10min_based
+Male,Active,Dark phase,RES,4,"No position change, apart",4,80-160 min,80,160,FALSE,8,16,0,104,0,26,10min_based
+Male,Active,Dark phase,RES,4,"No position change, apart",5,160-320 min,160,320,FALSE,16,32,0,104,0,26,10min_based
+Male,Active,Dark phase,RES,4,"No position change, apart",6,320-640 min,320,640,FALSE,32,64,0,104,0,26,10min_based
+Male,Active,Dark phase,RES,4,"No position change, apart",7,640-1280 min,640,1280,TRUE,64,128,0,104,0,26,10min_based
+Male,Active,Dark phase,SUS,4,"No position change, apart",1,10-20 min,10,20,FALSE,1,2,12,57,0.21052631578947367,15,10min_based
+Male,Active,Dark phase,SUS,4,"No position change, apart",2,20-40 min,20,40,FALSE,2,4,38,57,0.6666666666666666,15,10min_based
+Male,Active,Dark phase,SUS,4,"No position change, apart",3,40-80 min,40,80,FALSE,4,8,7,57,0.12280701754385964,15,10min_based
+Male,Active,Dark phase,SUS,4,"No position change, apart",4,80-160 min,80,160,FALSE,8,16,0,57,0,15,10min_based
+Male,Active,Dark phase,SUS,4,"No position change, apart",5,160-320 min,160,320,FALSE,16,32,0,57,0,15,10min_based
+Male,Active,Dark phase,SUS,4,"No position change, apart",6,320-640 min,320,640,FALSE,32,64,0,57,0,15,10min_based
+Male,Active,Dark phase,SUS,4,"No position change, apart",7,640-1280 min,640,1280,TRUE,64,128,0,57,0,15,10min_based
+Male,Inactive,Light phase,CON,1,Many position changes,1,10-20 min,10,20,FALSE,1,2,26,27,0.9629629629629629,9,10min_based
+Male,Inactive,Light phase,CON,1,Many position changes,2,20-40 min,20,40,FALSE,2,4,1,27,0.037037037037037035,9,10min_based
+Male,Inactive,Light phase,CON,1,Many position changes,3,40-80 min,40,80,FALSE,4,8,0,27,0,9,10min_based
+Male,Inactive,Light phase,CON,1,Many position changes,4,80-160 min,80,160,FALSE,8,16,0,27,0,9,10min_based
+Male,Inactive,Light phase,CON,1,Many position changes,5,160-320 min,160,320,FALSE,16,32,0,27,0,9,10min_based
+Male,Inactive,Light phase,CON,1,Many position changes,6,320-640 min,320,640,FALSE,32,64,0,27,0,9,10min_based
+Male,Inactive,Light phase,CON,1,Many position changes,7,640-1280 min,640,1280,TRUE,64,128,0,27,0,9,10min_based
+Male,Inactive,Light phase,RES,1,Many position changes,1,10-20 min,10,20,FALSE,1,2,74,81,0.9135802469135802,26,10min_based
+Male,Inactive,Light phase,RES,1,Many position changes,2,20-40 min,20,40,FALSE,2,4,7,81,0.08641975308641975,26,10min_based
+Male,Inactive,Light phase,RES,1,Many position changes,3,40-80 min,40,80,FALSE,4,8,0,81,0,26,10min_based
+Male,Inactive,Light phase,RES,1,Many position changes,4,80-160 min,80,160,FALSE,8,16,0,81,0,26,10min_based
+Male,Inactive,Light phase,RES,1,Many position changes,5,160-320 min,160,320,FALSE,16,32,0,81,0,26,10min_based
+Male,Inactive,Light phase,RES,1,Many position changes,6,320-640 min,320,640,FALSE,32,64,0,81,0,26,10min_based
+Male,Inactive,Light phase,RES,1,Many position changes,7,640-1280 min,640,1280,TRUE,64,128,0,81,0,26,10min_based
+Male,Inactive,Light phase,SUS,1,Many position changes,1,10-20 min,10,20,FALSE,1,2,37,42,0.8809523809523809,15,10min_based
+Male,Inactive,Light phase,SUS,1,Many position changes,2,20-40 min,20,40,FALSE,2,4,4,42,0.09523809523809523,15,10min_based
+Male,Inactive,Light phase,SUS,1,Many position changes,3,40-80 min,40,80,FALSE,4,8,1,42,0.023809523809523808,15,10min_based
+Male,Inactive,Light phase,SUS,1,Many position changes,4,80-160 min,80,160,FALSE,8,16,0,42,0,15,10min_based
+Male,Inactive,Light phase,SUS,1,Many position changes,5,160-320 min,160,320,FALSE,16,32,0,42,0,15,10min_based
+Male,Inactive,Light phase,SUS,1,Many position changes,6,320-640 min,320,640,FALSE,32,64,0,42,0,15,10min_based
+Male,Inactive,Light phase,SUS,1,Many position changes,7,640-1280 min,640,1280,TRUE,64,128,0,42,0,15,10min_based
+Male,Inactive,Light phase,CON,2,"No position change, co-located",1,10-20 min,10,20,FALSE,1,2,0,48,0,12,10min_based
+Male,Inactive,Light phase,CON,2,"No position change, co-located",2,20-40 min,20,40,FALSE,2,4,0,48,0,12,10min_based
+Male,Inactive,Light phase,CON,2,"No position change, co-located",3,40-80 min,40,80,FALSE,4,8,5,48,0.10416666666666667,12,10min_based
+Male,Inactive,Light phase,CON,2,"No position change, co-located",4,80-160 min,80,160,FALSE,8,16,32,48,0.6666666666666666,12,10min_based
+Male,Inactive,Light phase,CON,2,"No position change, co-located",5,160-320 min,160,320,FALSE,16,32,11,48,0.22916666666666666,12,10min_based
+Male,Inactive,Light phase,CON,2,"No position change, co-located",6,320-640 min,320,640,FALSE,32,64,0,48,0,12,10min_based
+Male,Inactive,Light phase,CON,2,"No position change, co-located",7,640-1280 min,640,1280,TRUE,64,128,0,48,0,12,10min_based
+Male,Inactive,Light phase,RES,2,"No position change, co-located",1,10-20 min,10,20,FALSE,1,2,0,103,0,26,10min_based
+Male,Inactive,Light phase,RES,2,"No position change, co-located",2,20-40 min,20,40,FALSE,2,4,3,103,0.02912621359223301,26,10min_based
+Male,Inactive,Light phase,RES,2,"No position change, co-located",3,40-80 min,40,80,FALSE,4,8,27,103,0.2621359223300971,26,10min_based
+Male,Inactive,Light phase,RES,2,"No position change, co-located",4,80-160 min,80,160,FALSE,8,16,69,103,0.6699029126213593,26,10min_based
+Male,Inactive,Light phase,RES,2,"No position change, co-located",5,160-320 min,160,320,FALSE,16,32,4,103,0.038834951456310676,26,10min_based
+Male,Inactive,Light phase,RES,2,"No position change, co-located",6,320-640 min,320,640,FALSE,32,64,0,103,0,26,10min_based
+Male,Inactive,Light phase,RES,2,"No position change, co-located",7,640-1280 min,640,1280,TRUE,64,128,0,103,0,26,10min_based
+Male,Inactive,Light phase,SUS,2,"No position change, co-located",1,10-20 min,10,20,FALSE,1,2,0,57,0,15,10min_based
+Male,Inactive,Light phase,SUS,2,"No position change, co-located",2,20-40 min,20,40,FALSE,2,4,1,57,0.017543859649122806,15,10min_based
+Male,Inactive,Light phase,SUS,2,"No position change, co-located",3,40-80 min,40,80,FALSE,4,8,12,57,0.21052631578947367,15,10min_based
+Male,Inactive,Light phase,SUS,2,"No position change, co-located",4,80-160 min,80,160,FALSE,8,16,40,57,0.7017543859649122,15,10min_based
+Male,Inactive,Light phase,SUS,2,"No position change, co-located",5,160-320 min,160,320,FALSE,16,32,4,57,0.07017543859649122,15,10min_based
+Male,Inactive,Light phase,SUS,2,"No position change, co-located",6,320-640 min,320,640,FALSE,32,64,0,57,0,15,10min_based
+Male,Inactive,Light phase,SUS,2,"No position change, co-located",7,640-1280 min,640,1280,TRUE,64,128,0,57,0,15,10min_based
+Male,Inactive,Light phase,CON,3,Few position changes,1,10-20 min,10,20,FALSE,1,2,35,47,0.7446808510638298,12,10min_based
+Male,Inactive,Light phase,CON,3,Few position changes,2,20-40 min,20,40,FALSE,2,4,12,47,0.2553191489361702,12,10min_based
+Male,Inactive,Light phase,CON,3,Few position changes,3,40-80 min,40,80,FALSE,4,8,0,47,0,12,10min_based
+Male,Inactive,Light phase,CON,3,Few position changes,4,80-160 min,80,160,FALSE,8,16,0,47,0,12,10min_based
+Male,Inactive,Light phase,CON,3,Few position changes,5,160-320 min,160,320,FALSE,16,32,0,47,0,12,10min_based
+Male,Inactive,Light phase,CON,3,Few position changes,6,320-640 min,320,640,FALSE,32,64,0,47,0,12,10min_based
+Male,Inactive,Light phase,CON,3,Few position changes,7,640-1280 min,640,1280,TRUE,64,128,0,47,0,12,10min_based
+Male,Inactive,Light phase,RES,3,Few position changes,1,10-20 min,10,20,FALSE,1,2,70,104,0.6730769230769231,26,10min_based
+Male,Inactive,Light phase,RES,3,Few position changes,2,20-40 min,20,40,FALSE,2,4,34,104,0.3269230769230769,26,10min_based
+Male,Inactive,Light phase,RES,3,Few position changes,3,40-80 min,40,80,FALSE,4,8,0,104,0,26,10min_based
+Male,Inactive,Light phase,RES,3,Few position changes,4,80-160 min,80,160,FALSE,8,16,0,104,0,26,10min_based
+Male,Inactive,Light phase,RES,3,Few position changes,5,160-320 min,160,320,FALSE,16,32,0,104,0,26,10min_based
+Male,Inactive,Light phase,RES,3,Few position changes,6,320-640 min,320,640,FALSE,32,64,0,104,0,26,10min_based
+Male,Inactive,Light phase,RES,3,Few position changes,7,640-1280 min,640,1280,TRUE,64,128,0,104,0,26,10min_based
+Male,Inactive,Light phase,SUS,3,Few position changes,1,10-20 min,10,20,FALSE,1,2,41,57,0.7192982456140351,15,10min_based
+Male,Inactive,Light phase,SUS,3,Few position changes,2,20-40 min,20,40,FALSE,2,4,16,57,0.2807017543859649,15,10min_based
+Male,Inactive,Light phase,SUS,3,Few position changes,3,40-80 min,40,80,FALSE,4,8,0,57,0,15,10min_based
+Male,Inactive,Light phase,SUS,3,Few position changes,4,80-160 min,80,160,FALSE,8,16,0,57,0,15,10min_based
+Male,Inactive,Light phase,SUS,3,Few position changes,5,160-320 min,160,320,FALSE,16,32,0,57,0,15,10min_based
+Male,Inactive,Light phase,SUS,3,Few position changes,6,320-640 min,320,640,FALSE,32,64,0,57,0,15,10min_based
+Male,Inactive,Light phase,SUS,3,Few position changes,7,640-1280 min,640,1280,TRUE,64,128,0,57,0,15,10min_based
+Male,Inactive,Light phase,CON,4,"No position change, apart",1,10-20 min,10,20,FALSE,1,2,1,43,0.023255813953488372,12,10min_based
+Male,Inactive,Light phase,CON,4,"No position change, apart",2,20-40 min,20,40,FALSE,2,4,3,43,0.06976744186046512,12,10min_based
+Male,Inactive,Light phase,CON,4,"No position change, apart",3,40-80 min,40,80,FALSE,4,8,3,43,0.06976744186046512,12,10min_based
+Male,Inactive,Light phase,CON,4,"No position change, apart",4,80-160 min,80,160,FALSE,8,16,23,43,0.5348837209302325,12,10min_based
+Male,Inactive,Light phase,CON,4,"No position change, apart",5,160-320 min,160,320,FALSE,16,32,13,43,0.3023255813953488,12,10min_based
+Male,Inactive,Light phase,CON,4,"No position change, apart",6,320-640 min,320,640,FALSE,32,64,0,43,0,12,10min_based
+Male,Inactive,Light phase,CON,4,"No position change, apart",7,640-1280 min,640,1280,TRUE,64,128,0,43,0,12,10min_based
+Male,Inactive,Light phase,RES,4,"No position change, apart",1,10-20 min,10,20,FALSE,1,2,3,102,0.029411764705882353,26,10min_based
+Male,Inactive,Light phase,RES,4,"No position change, apart",2,20-40 min,20,40,FALSE,2,4,6,102,0.058823529411764705,26,10min_based
+Male,Inactive,Light phase,RES,4,"No position change, apart",3,40-80 min,40,80,FALSE,4,8,29,102,0.28431372549019607,26,10min_based
+Male,Inactive,Light phase,RES,4,"No position change, apart",4,80-160 min,80,160,FALSE,8,16,57,102,0.5588235294117647,26,10min_based
+Male,Inactive,Light phase,RES,4,"No position change, apart",5,160-320 min,160,320,FALSE,16,32,7,102,0.06862745098039216,26,10min_based
+Male,Inactive,Light phase,RES,4,"No position change, apart",6,320-640 min,320,640,FALSE,32,64,0,102,0,26,10min_based
+Male,Inactive,Light phase,RES,4,"No position change, apart",7,640-1280 min,640,1280,TRUE,64,128,0,102,0,26,10min_based
+Male,Inactive,Light phase,SUS,4,"No position change, apart",1,10-20 min,10,20,FALSE,1,2,2,53,0.03773584905660377,15,10min_based
+Male,Inactive,Light phase,SUS,4,"No position change, apart",2,20-40 min,20,40,FALSE,2,4,4,53,0.07547169811320754,15,10min_based
+Male,Inactive,Light phase,SUS,4,"No position change, apart",3,40-80 min,40,80,FALSE,4,8,14,53,0.2641509433962264,15,10min_based
+Male,Inactive,Light phase,SUS,4,"No position change, apart",4,80-160 min,80,160,FALSE,8,16,29,53,0.5471698113207547,15,10min_based
+Male,Inactive,Light phase,SUS,4,"No position change, apart",5,160-320 min,160,320,FALSE,16,32,4,53,0.07547169811320754,15,10min_based
+Male,Inactive,Light phase,SUS,4,"No position change, apart",6,320-640 min,320,640,FALSE,32,64,0,53,0,15,10min_based
+Male,Inactive,Light phase,SUS,4,"No position change, apart",7,640-1280 min,640,1280,TRUE,64,128,0,53,0,15,10min_based

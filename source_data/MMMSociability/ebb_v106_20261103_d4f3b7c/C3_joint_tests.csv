@@ -1,0 +1,13 @@
+model_id,estimand,rows,F,df1,df2,p_raw,test,df_method,status,construct,sex
+TR_POOLED|crossing_rate,Q2b,g_RS:c2:sex_c; g_RS:c3:sex_c; g_RS:c4:sex_c,0.254402133500322,3,186.640483378387,0.858131806664167,KR joint F,Kenward-Roger,OK,crossing_rate,""
+TR_BY_SEX|crossing_rate|Female,TR_by_sex,g_RS:c2; g_RS:c3; g_RS:c4,0.867321083873906,3,96.7356193484496,0.460870810213343,KR joint F,Kenward-Roger,OK,crossing_rate,Female
+TR_BY_SEX|crossing_rate|Male,TR_by_sex,g_RS:c2; g_RS:c3; g_RS:c4,0.219167384587856,3,89.7239624827449,0.882863919846177,KR joint F,Kenward-Roger,OK,crossing_rate,Male
+TR_POOLED|shared_zone_use,Q2b,g_RS:c2:sex_c; g_RS:c3:sex_c; g_RS:c4:sex_c,0.327666750712926,3,232.303103304627,0.805357354832571,KR joint F,Kenward-Roger,OK,shared_zone_use,""
+TR_BY_SEX|shared_zone_use|Female,TR_by_sex,g_RS:c2; g_RS:c3; g_RS:c4,1.00913047462693,3,120.570740535228,0.391264558658772,KR joint F,Kenward-Roger,OK,shared_zone_use,Female
+TR_BY_SEX|shared_zone_use|Male,TR_by_sex,g_RS:c2; g_RS:c3; g_RS:c4,0.426963989685735,3,108.7580651536,0.73406994352067,KR joint F,Kenward-Roger,OK,shared_zone_use,Male
+TR_POOLED|occupancy_dispersion,Q2b,g_RS:c2:sex_c; g_RS:c3:sex_c; g_RS:c4:sex_c,0.759055772968114,3,246.298232595301,0.518042287290733,KR joint F,Kenward-Roger,OK,occupancy_dispersion,""
+TR_BY_SEX|occupancy_dispersion|Female,TR_by_sex,g_RS:c2; g_RS:c3; g_RS:c4,1.75740678650723,3,131.090863994083,0.158499997927872,KR joint F,Kenward-Roger,OK,occupancy_dispersion,Female
+TR_BY_SEX|occupancy_dispersion|Male,TR_by_sex,g_RS:c2; g_RS:c3; g_RS:c4,0.494248399689305,3,114.546692382239,0.686979385423641,KR joint F,Kenward-Roger,OK,occupancy_dispersion,Male
+TR_POOLED|fragmentation,Q2b,g_RS:c2:sex_c; g_RS:c3:sex_c; g_RS:c4:sex_c,0.575935063282278,3,231.276963990896,0.631368944761166,KR joint F,Kenward-Roger,OK,fragmentation,""
+TR_BY_SEX|fragmentation|Female,TR_by_sex,g_RS:c2; g_RS:c3; g_RS:c4,0.101925980329131,3,124.035206010685,0.958777077401224,KR joint F,Kenward-Roger,OK,fragmentation,Female
+TR_BY_SEX|fragmentation|Male,TR_by_sex,g_RS:c2; g_RS:c3; g_RS:c4,0.462013201370053,3,107.495119307089,0.70939422349796,KR joint F,Kenward-Roger,OK,fragmentation,Male

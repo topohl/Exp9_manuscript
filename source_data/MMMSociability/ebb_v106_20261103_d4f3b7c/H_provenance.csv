@@ -1,0 +1,33 @@
+key,value
+bundle_id,ebb_v106_20261103_d4f3b7c
+status,FROZEN
+generated_at,2026-11-03T17:41:52+0100
+generator,Analysis/16b_canonical_behavior_bundle.R
+mmm_git_commit,d4f3b7c7a762f4ccdb147146e6853e14610b0472
+mmm_branch,refactor/rfid-four-domain-characterization
+stage29_run_commit,8a776b99aa718e33ad3748f88987bd3751ba92f8
+config_id,E9_SIS_RFID_BEHAVIOR_CANONICAL
+config_version,1.0.6
+config_sha256,4793b168b08550974e7c6f2200b051b06a2f4f9f518c4d19aad59512d5e96702
+stage29_started_at,2026-11-03T17:34:08+0100
+r_version,R version 4.5.1 (2025-06-13 ucrt)
+packages,lme4 2.0.1; lmerTest 3.2.1; pbkrtest 0.5.5; glmmTMB 1.1.14; clubSandwich 0.7.0; sandwich 3.1.1; data.table 1.18.2.1; Matrix 1.7.5; reformulas 0.4.4
+active_window,"first full active phase after each cage change: [anchor, anchor + 43,200 s) on the RFID logger clock"
+primary_population,animals not on Analysis/con_animals.csv (outcome_group RES or SUS)
+stage29_finished_at,2026-11-03T17:39:40+0100
+stage29_run_mode,RELEASE
+stage29_output_dir,S:/Lab_Member/Tobi/Experiments/Exp9_Social-Stress/Analysis/Behavior/RFID/analysis_ready/pipeline/29_canonical_behavior_releases/v106_dv2_8a776b9
+data_version,v2_cage_label_correction_2026-09-28
+data_version_tag,dv2
+data_manifest_sha256,bb33a111980913f4ddf97c40872ccdd96dd73accdbdc5c5867954b51aad2c571
+preprocessed_dir,S:/Lab_Member/Tobi/Experiments/Exp9_Social-Stress/Analysis/Behavior/RFID/MMMSociability/data_versions/v2_cage_label_correction_2026-09-28/preprocessed_data
+analytic_parent_config_version,1.0.0
+analytic_parent_config_sha256,33d22430b0e6d3a45a28bea8546a185c523aedf72055ddf5ae208cff51f8950e
+analytic_identity_ok,TRUE
+change_class,"v1.0.6: outcome version ov6 (ISS input audit: batch 3 baseline corticosterone, weighings, OQ751 novel object); no analytic change; changed after outcome inspection (erratum E17)"
+supersedes_bundle,ebb_v105_20261102_5f0403e
+manuscript_facing,TRUE
+errata_doc,docs/BEHAVIOR_CONFIG_v1.0.0_ERRATA.md
+errata_doc_sha256,f5106722f122d107b76a486f07c89fe63149a5f3e56de450bedbb780d4eecc49
+errata_doc_git_blob,e7fff1a0125e3c8b0caee265704ab34b79fb157c
+release_record,docs/STAGE29_RELEASE_v1.0.6_ov6.md
