@@ -84,7 +84,7 @@ at both levels. The agreement is real and partial, not a one-to-one mapping.
   `results/figures/manuscript_candidates/wgcna_theme_composition_v2/`. The
   composition run and export commits are in the bundle's `input_manifest.csv`
   and manifest rows.
-- **v1**: run f45209c, exported at 363e6f5, imported 2026-10-12 (b099591);
+- **v1**: run f45209c, exported at 363e6f5, imported 2026-10-12 (f3befff);
   frozen in `source_data/pRoteomics/wgcna_theme_composition_candidate/`,
   rendered to `.../wgcna_theme_composition_v1/`. Kept unchanged.
 
