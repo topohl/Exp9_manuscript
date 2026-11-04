@@ -228,7 +228,7 @@ f9_external_main <- function(panel, svg_path, csv_path, w_mm, h_mm) {
   k <- k[order(k$level, -k$NES), , drop = FALSE]
   k$legend_text_moved <- paste0(
     "expected pairings only; each unit against the mean of its siblings unless a pair is named; grey point = ",
-    "signature-family FDR >= 0.05; the complete specificity inventory is in Extended Data Fig. 5d - stated in the ",
+    "signature-family FDR >= 0.05; the complete specificity inventory is in Extended Data Fig. 6d - stated in the ",
     "figure legend, not on the artwork")
   write_csv_safe(k[, c("internal_contrast", "external_signature", "level", "NES",
                        "signature_FDR", "signature_fdr_family",

@@ -105,9 +105,9 @@ for (cf in c("figures/contracts/figure_contract.yml",
   ## panels at the same results/ paths. Figure 2 and the proteomics Extended
   ## Data pages are rendered here too (figures/scripts/figure_02_panels.R and
   ## figures/scripts/extended_data_proteomics_panels.R) and promoted from those renders.
-  LOCALLY_RENDERED <- c("figure_02", "figure_03", "extended_data_05", "extended_data_06",
-                        "extended_data_07", "extended_data_08",   # the eight Extended Data of 2026-10-20
-                        "extended_data_09")                       # the stress analyses (2026-10-29)
+  LOCALLY_RENDERED <- c("figure_02", "figure_03", "extended_data_06", "extended_data_07",
+                        "extended_data_08", "extended_data_09",   # the proteomic Extended Data (numbers of 2026-11-04)
+                        "extended_data_10")                       # the stress analyses (2026-10-29)
   if (!is.null(y$figures))
     y$figures <- Filter(function(f)
       (!identical(f$analysis_repository, "topohl/MMMSociability") ||

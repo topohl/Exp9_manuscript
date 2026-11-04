@@ -2,8 +2,8 @@
 
 # Explicit manuscript entry point for the promoted proteomics Extended Data.
 #
-# Extended Data 5 to 8 (numbering of 2026-10-20): spatial validation, CA2-SLM
-# QC, enrichment atlases and spatial networks; Extended Data 9 (2026-10-29): the
+# Extended Data 6 to 9 (numbering of 2026-11-04): spatial validation, CA2-SLM
+# QC, enrichment atlases and spatial networks; Extended Data 10 (added 2026-10-29): the
 # stress analyses. This layer validates the declared
 # panel assets, hashes them, republishes their source data into the manuscript
 # namespace and assembles - exactly as it does for Figures 1 to 3. It computes

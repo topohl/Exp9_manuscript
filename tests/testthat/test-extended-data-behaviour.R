@@ -89,8 +89,8 @@ testthat::test_that("the contract declares the panels the renderer writes, from 
   # one figure since 2026-10-20; a-g since the 2026-10-29 redesign: secondary features, feature correlations, the model
   # ladder, beyond movement, sex (per-sex rho, interactions) and Figure 1c's domain heatmap for the first active phase
   testthat::expect_identical(vapply(fig$panels, function(x) as.character(x$id), character(1)),
-                             paste0("04", letters[1:7]))
-  testthat::expect_identical(as.character(fig$canonical_publication_id), "extended_data_04")
+                             paste0("05", letters[1:7]))
+  testthat::expect_identical(as.character(fig$canonical_publication_id), "extended_data_05")
   {
     testthat::expect_identical(as.character(fig$behaviour_bundle_id), B$pin$bundle_id)
     testthat::expect_identical(as.character(fig$figure_support_bundle_id), B$fsb$bundle_id)
@@ -105,7 +105,7 @@ testthat::test_that("the contract declares the panels the renderer writes, from 
   }
 })
 
-testthat::test_that("ED4 a draws the secondary features per animal from fsb E7, the animals of ebb A2", {
+testthat::test_that("ED5 a draws the secondary features per animal from fsb E7, the animals of ebb A2", {
   B <- ed_bundles()
   as <- B$C2[B$C2$model_id == "stage09_association", ]
   testthat::expect_setequal(as$construct, c("Movement_mean", "Movement_rmssd", "Entropy_acf1"))
@@ -121,7 +121,7 @@ testthat::test_that("ED4 a draws the secondary features per animal from fsb E7, 
   testthat::expect_false(anyNA(E7[, c("Movement_rmssd", "Entropy_acf1")]))
 })
 
-testthat::test_that("ED4 g: Figure 1c's heatmap for the first active phase holds every domain but the HMM row", {
+testthat::test_that("ED5 g: Figure 1c's heatmap for the first active phase holds every domain but the HMM row", {
   B <- ed_bundles()
   D1 <- fsb_bundle_table("D1_domain_heatmap_cells", B$fsb)
   g <- D1[D1$heatmap_id == "cc1_a1" & D1$variant == "picked", ]
@@ -133,7 +133,7 @@ testthat::test_that("ED4 g: Figure 1c's heatmap for the first active phase holds
   testthat::expect_false(any(is.na(g$hedges_g[g$cell_status == "estimated"])))
 })
 
-testthat::test_that("ED4 f: the interactions per SD are the stored Stage 09 terms rescaled, with the stored PR3 P and q", {
+testthat::test_that("ED5 f: the interactions per SD are the stored Stage 09 terms rescaled, with the stored PR3 P and q", {
   B <- ed_bundles(); ix <- B$C2[B$C2$model_id == "stage09_feature_x_sex", ]; pr3 <- B$EM[B$EM$family_id == "PR3", ]
   E8 <- B$E8[match(ix$construct, B$E8$feature), ]
   testthat::expect_equal(E8$estimate_per_sd, ix$estimate * E8$feature_sd, tolerance = 1e-9)
@@ -141,7 +141,7 @@ testthat::test_that("ED4 f: the interactions per SD are the stored Stage 09 term
   testthat::expect_true(all(E8$ci_low_per_sd < 0 & E8$ci_high_per_sd > 0))
 })
 
-testthat::test_that("the early-window coverage the ED4 legend states is the Stage 09 aggregate (fsb E3)", {
+testthat::test_that("the early-window coverage the ED5 legend states is the Stage 09 aggregate (fsb E3)", {
   B <- ed_bundles()
   testthat::skip_if(is.null(B$E3), "the pinned figure-support bundle has no E3 (fsb_v5 on)")
   testthat::expect_identical(nrow(B$E3), 1L)
@@ -154,8 +154,8 @@ testthat::test_that("the Extended Data namespace resolves and still fails closed
   # the manuscript layer derives the Extended Data stubs from the contract's numbers
   source(repo_path("R", "manuscript_figure_utils.R"))
   paths <- output_namespace_manuscript_figure_paths("/tmp/root", "ED_behaviour_models")
-  testthat::expect_true(grepl("extended_data_04$", paths$figures))
-  testthat::expect_true(grepl("extended_data_04$", paths$source_data))
+  testthat::expect_true(grepl("extended_data_05$", paths$figures))
+  testthat::expect_true(grepl("extended_data_05$", paths$source_data))
   testthat::expect_true(grepl("figure_01$", output_namespace_manuscript_figure_paths("/tmp/root", "01")$figures))
   testthat::expect_error(output_namespace_manuscript_figure_paths("/tmp/root", "07"), "must be one of")
   testthat::expect_error(output_namespace_manuscript_figure_paths("/tmp/root", "ED_nonsense"), "must be one of")

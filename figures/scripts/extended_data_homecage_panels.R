@@ -10,7 +10,7 @@
 # Notes: Rendering only. Reads stored bundle cells; computes no statistic.
 # ================================================================
 #
-# Extended Data 10: the home-cage record (added 2026-10-30; user request after the figure review: the raw home-cage
+# Extended Data 4: the home-cage record (added 2026-10-30 as Extended Data 10; user request after the figure review: the raw home-cage
 # data, movement after every cage change, and whether the early association is specific to the first regrouping).
 #
 # Every value comes from the bundles Figure 1 is drawn from:
@@ -22,7 +22,7 @@
 # Nothing here is fitted, resampled or corrected; every printed value is a stored cell. The only arithmetic is
 # layout: the light-phase spans of the actogram from its stored hour labels.
 #
-# Panels (house profile of Figure 1 and Extended Data 4: 5 / 5.5-pt text, group colours, explanatory text in the legend):
+# Panels (house profile of Figure 1 and Extended Data 5: 5 / 5.5-pt text, group colours, explanatory text in the legend):
 #   a  animals per batch, sex and later group (RFID-tracked in brackets when fewer)
 #   b  one cage per sex, first active phase after CC1, position changes per minute for each animal
 #   c  group actogram over the four cage-change epochs, by sex (light phases shaded)
@@ -287,10 +287,10 @@ PF <- bh_panel(pf_all, 1, 1, data = data.frame(Condition = S1c$condition, `Cage 
 # ---------------------------------------------------------------- write out
 BOX <- local({
   e <- yaml::read_yaml(repo_path("figures", "contracts", "figure_contract.yml"))$figures[["ED_homecage"]]
-  stats::setNames(lapply(e$panels, function(p) c(w = as.numeric(p$w), h = as.numeric(p$h))), vapply(e$panels, function(p) sub("^10", "ed10", p$id), ""))
+  stats::setNames(lapply(e$panels, function(p) c(w = as.numeric(p$w), h = as.numeric(p$h))), vapply(e$panels, function(p) sub("^04", "ed04", p$id), ""))
 })
-PANELS <- list(ed10a = PA, ed10b = PB, ed10c = PC, ed10d = PD, ed10e = PE, ed10f = PF)
-if (!setequal(names(BOX), names(PANELS))) stop("The contract's ED10 panels differ from the panels this script draws.", call. = FALSE)
+PANELS <- list(ed04a = PA, ed04b = PB, ed04c = PC, ed04d = PD, ed04e = PE, ed04f = PF)
+if (!setequal(names(BOX), names(PANELS))) stop("The contract's ED4 panels differ from the panels this script draws.", call. = FALSE)
 for (id in names(PANELS)) { PANELS[[id]]$w_mm <- BOX[[id]][["w"]]; PANELS[[id]]$h_mm <- BOX[[id]][["h"]] }
 written <- vapply(names(PANELS), function(id) bh_save_svg(PANELS[[id]], file.path(OUT, paste0("extended_data_homecage_", id, ".svg"))),
                   character(1))
@@ -299,7 +299,7 @@ tables <- vapply(names(PANELS), function(id) {
   utils::write.csv(bh_source_table(PANELS[[id]]$data), f, row.names = FALSE, na = "")
   f
 }, character(1))
-stale <- setdiff(list.files(OUT, pattern = "^extended_data_homecage_ed10[a-z]", full.names = TRUE), c(written, tables))
+stale <- setdiff(list.files(OUT, pattern = "^extended_data_homecage_ed[0-9]{2}[a-z]", full.names = TRUE), c(written, tables))
 if (length(stale)) invisible(file.remove(stale))
 
 cat("Home-cage Extended Data panels ->", OUT, "\n")

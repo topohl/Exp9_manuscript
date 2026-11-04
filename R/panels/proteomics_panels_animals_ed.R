@@ -1,7 +1,7 @@
 # Extended Data panels added on 2026-10-30 (pRoteomics describe_proteomic_animals and couple_network_edges_to_outcomes,
-# both on the primary tree): quality control across every unit and the design of the nine animals (Extended Data 6e-g),
-# every animal's values of the Figure 3e-g exemplar proteins (Extended Data 7c-e, under each curve), and the edge-behaviour coupling on the
-# current outcomes (Extended Data 8c).
+# both on the primary tree): quality control across every unit and the design of the nine animals (Extended Data 7e-g),
+# every animal's values of the Figure 3e-g exemplar proteins (Extended Data 8c-e, under each curve), and the edge-behaviour coupling on the
+# current outcomes (Extended Data 9c).
 #
 # DOWNSTREAM ONLY. These read the tables computed in pRoteomics (and, for 6g, the frozen behaviour bundle); no model, no
 # test, no P value here. hs_input() is defined in R/panels/proteomics_panels_stress_ed.R.
@@ -18,7 +18,7 @@ ha_unit_label <- function(u) {
 }
 HA_GROUPS <- c("CON", "RES", "SUS")
 
-# 6e. Missingness before imputation of every acquisition, in every unit
+# 7e. Missingness before imputation of every acquisition, in every unit
 hf_ed_missing_all <- function(panel, svg_path, csv_path, w_mm, h_mm) {
   fam <- hf_fam()
   m <- hs_input(panel, "acquisition_missingness")
@@ -61,7 +61,7 @@ hf_ed_missing_all <- function(panel, svg_path, csv_path, w_mm, h_mm) {
   invisible(list(status = "ok"))
 }
 
-# 6f. Within-compartment PCA: the share of each PC explained by anatomy, animal, group, plate and hemisphere
+# 7f. Within-compartment PCA: the share of each PC explained by anatomy, animal, group, plate and hemisphere
 hf_ed_pca_terms <- function(panel, svg_path, csv_path, w_mm, h_mm) {
   fam <- hf_fam()
   t <- hs_input(panel, "compartment_pca_terms")
@@ -100,7 +100,7 @@ hf_ed_pca_terms <- function(panel, svg_path, csv_path, w_mm, h_mm) {
   invisible(list(status = "ok"))
 }
 
-# 6g. The nine animals: group, behaviour batch, MS plate, and where each sits among the males on the ISS and early movement
+# 7g. The nine animals: group, behaviour batch, MS plate, and where each sits among the males on the ISS and early movement
 hf_ed_animal_design <- function(panel, svg_path, csv_path, w_mm, h_mm) {
   fam <- hf_fam()
   d <- hs_input(panel, "proteomic_animal_design")
@@ -133,7 +133,7 @@ hf_ed_animal_design <- function(panel, svg_path, csv_path, w_mm, h_mm) {
   invisible(list(status = "ok"))
 }
 
-# 7c-e (lower part). Every animal's value of the seven exemplar proteins of Figure 3e-g (log2, centred on the three
+# 8c-e (lower part). Every animal's value of the seven exemplar proteins of Figure 3e-g (log2, centred on the three
 # controls), drawn by f9_ed_gsea_curve under its running enrichment when the panel declares the table (2026-10-30).
 HA_LFC_LIMIT <- 0.5   # display cap of the centred log2 values (|value| > 0.5 takes full colour; values in the source data)
 ha_exemplar_heat <- function(x, fam = hf_fam()) {
@@ -159,7 +159,7 @@ ha_exemplar_heat <- function(x, fam = hf_fam()) {
                    plot.margin = ggplot2::margin(2.2, 0.5, 0.5, 0.5, "mm"))
 }
 
-# 8c. Network edges against the current behaviour outcomes (rerun 2026-10-30): an underpowered null
+# 9c. Network edges against the current behaviour outcomes (rerun 2026-10-30): an underpowered null
 hf_ed_coupling <- function(panel, svg_path, csv_path, w_mm, h_mm) {
   fam <- hf_fam()
   u <- hs_input(panel, "edge_outcome_correlations")

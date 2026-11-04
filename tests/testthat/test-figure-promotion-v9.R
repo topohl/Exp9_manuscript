@@ -153,13 +153,13 @@ testthat::test_that("Figure 2 and the proteomics Extended Data are registered fr
                                    "canonical_publication_registry.csv"),
                          stringsAsFactors = FALSE, colClasses = "character")
   sha <- function(p) unname(tools::sha256sum(p))
-  # Extended Data numbers of 2026-10-20 (renumbered by first citation); Figure 2 a-l and ED5 a-f since 2026-10-28
+  # Extended Data numbers of 2026-11-04 (renumbered by first citation); Figure 2 a-l and ED6 a-f since 2026-10-28
   panels <- list(figure_02 = paste0("2", letters[1:12]),
-                 extended_data_05 = paste0("05", letters[1:6]),
-                 extended_data_06 = paste0("06", letters[1:7]),   # e-g added 2026-10-30
-                 extended_data_07 = paste0("07", letters[1:5]),
-                 extended_data_08 = paste0("08", letters[1:3]),
-                 extended_data_09 = paste0("09", letters[1:5]))   # the stress analyses, since 2026-10-29
+                 extended_data_06 = paste0("06", letters[1:6]),
+                 extended_data_07 = paste0("07", letters[1:7]),   # e-g added 2026-10-30
+                 extended_data_08 = paste0("08", letters[1:5]),
+                 extended_data_09 = paste0("09", letters[1:3]),
+                 extended_data_10 = paste0("10", letters[1:5]))   # the stress analyses, since 2026-10-29
   for (pid in names(panels)) {
     r <- reg[reg$publication_id == pid, , drop = FALSE]
     testthat::expect_identical(nrow(r), 1L, info = pid)
@@ -195,14 +195,14 @@ testthat::test_that("Figure 2 and the proteomics Extended Data are registered fr
     paste0(pid, panel, "_source_data.csv")), stringsAsFactors = FALSE)
   for (p in c("f", "g", "h", "i"))   # the GO programme panels, on the fixed NES limit
     testthat::expect_equal(unique(rd("figure_02", p)$colour_limit), 2)
-  testthat::expect_equal(unique(rd("extended_data_05", "c")$colour_limit), 1)
-  testthat::expect_equal(unique(rd("extended_data_08", "a")$colour_limit), 0.6)
+  testthat::expect_equal(unique(rd("extended_data_06", "c")$colour_limit), 1)
+  testthat::expect_equal(unique(rd("extended_data_09", "a")$colour_limit), 0.6)
   for (p in c("a", "b"))
-    testthat::expect_equal(unique(rd("extended_data_07", p)$shared_NES_scale_limit), 2)
-  # ED7 c-e: the curves of the frozen Figure 3 export, on the shared strip limit (the per-animal
+    testthat::expect_equal(unique(rd("extended_data_08", p)$shared_NES_scale_limit), 2)
+  # ED8 c-e: the curves of the frozen Figure 3 export, on the shared strip limit (the per-animal
   # exemplar values below each curve are rows of their own)
   curves <- do.call(rbind, lapply(c("c", "d", "e"), function(p) {
-    d <- rd("extended_data_07", p)
+    d <- rd("extended_data_08", p)
     d <- d[d$row_type == "curve", c("shared_NES_strip_limit", "curve_source", "set_size", "leading_edge_n")]
     testthat::expect_equal(nrow(d), 1L)
     d

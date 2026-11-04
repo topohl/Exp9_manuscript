@@ -10,7 +10,7 @@
 # Notes: Rendering only. Reads stored bundle cells; computes no statistic.
 # ================================================================
 #
-# Extended Data 4: early behaviour and the later integrated stress score (ISS), beyond Figure 1. Figure 1 shows one model and one
+# Extended Data 5: early behaviour and the later integrated stress score (ISS), beyond Figure 1. Figure 1 shows one model and one
 # association; this page shows what a reader needs to judge them: the two secondary features as animals, how the early
 # features relate to each other, the complete a-priori model set with its permutation tests, whether any other
 # behavioural domain adds to mean movement, and everything the study can say about sex. Redesigned 2026-10-29 (user
@@ -411,10 +411,10 @@ PG <- bh_panel(pg, 1, 1, data = data.frame(Window = gcell$window_label, Sex = gc
 # native pt == printed pt.
 BOX <- local({
   e <- yaml::read_yaml(repo_path("figures", "contracts", "figure_contract.yml"))$figures[["ED_behaviour_models"]]
-  stats::setNames(lapply(e$panels, function(p) c(w = as.numeric(p$w), h = as.numeric(p$h))), vapply(e$panels, function(p) sub("^04", "ed04", p$id), ""))
+  stats::setNames(lapply(e$panels, function(p) c(w = as.numeric(p$w), h = as.numeric(p$h))), vapply(e$panels, function(p) sub("^05", "ed05", p$id), ""))
 })
-PANELS <- list(ed04a = PA, ed04b = PB, ed04c = PC, ed04d = PD, ed04e = PE, ed04f = PF, ed04g = PG)
-if (!setequal(names(BOX), names(PANELS))) stop("The contract's ED4 panels differ from the panels this script draws.", call. = FALSE)
+PANELS <- list(ed05a = PA, ed05b = PB, ed05c = PC, ed05d = PD, ed05e = PE, ed05f = PF, ed05g = PG)
+if (!setequal(names(BOX), names(PANELS))) stop("The contract's ED5 panels differ from the panels this script draws.", call. = FALSE)
 for (id in names(PANELS)) { PANELS[[id]]$w_mm <- BOX[[id]][["w"]]; PANELS[[id]]$h_mm <- BOX[[id]][["h"]] }
 written <- vapply(names(PANELS), function(id) bh_save_svg(PANELS[[id]], file.path(OUT, paste0("extended_data_behaviour_", id, ".svg"))),
                   character(1))
@@ -425,7 +425,7 @@ tables <- vapply(names(PANELS), function(id) {
   utils::write.csv(bh_source_table(PANELS[[id]]$data), f, row.names = FALSE, na = "")
   f
 }, character(1))
-stale <- setdiff(list.files(OUT, pattern = "^extended_data_behaviour_ed04[a-z]", full.names = TRUE), c(written, tables))
+stale <- setdiff(list.files(OUT, pattern = "^extended_data_behaviour_ed[0-9]{2}[a-z]", full.names = TRUE), c(written, tables))
 if (length(stale)) invisible(file.remove(stale))
 
 cat("Behavioural Extended Data panels ->", OUT, "\n")

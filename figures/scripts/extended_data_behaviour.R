@@ -5,7 +5,7 @@
 # behavioural analysis is frozen upstream and imported with hashes. This
 # validates the declared panel assets and materialises them.
 #
-# One figure, Extended Data 4: the two secondary early features, the complete
+# One figure, Extended Data 5: the two secondary early features, the complete
 # a-priori model registry, and everything the study can say about sex. Phase 6A
 # had split them into two figures; on 2026-10-20 they were merged again, because
 # the registry page had a single panel.

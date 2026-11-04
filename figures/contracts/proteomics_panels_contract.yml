@@ -99,7 +99,7 @@ panels:
     narrative: >-
       do internally observed spatial identities agree with an external
       hippocampal reference? Story-driving expected pairings only, blocked by
-      anatomical level. The complete specificity inventory lives in Extended Data 5d.
+      anatomical level. The complete specificity inventory lives in Extended Data 6d.
     primary_source: results/source_data/04_differential_expression_enrichment/control_spatial_identity_validation/global/figure2e_source_data.csv
 
   # ----- Figure 2 re-layout of 2026-10-27: the author's hand-drawn schematic,

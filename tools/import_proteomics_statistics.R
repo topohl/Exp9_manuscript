@@ -5,7 +5,7 @@
 #   protein_statistics.csv            Figure 3e-g leading-edge proteins: log2 fold change, moderated t, raw P, BH FDR (limma, 3 vs 3);
 #                                     df.total and limma's 95% interval, recovered exactly from those (see below)
 #   term_statistics.csv               Figure 3e-g card terms: gene-set size, and NES, raw P and BH FDR of SUS - RES
-#   control_signature_statistics.csv  Figure 2e / ED5d pairings: signature genes mapped onto the ranking (the GSEA set size), NES, raw P, signature FDR
+#   control_signature_statistics.csv  Figure 2e / ED6d pairings: signature genes mapped onto the ranking (the GSEA set size), NES, raw P, signature FDR
 # The GO programme panels of Figure 2 (2f-2i, since 2026-10-27) carry set size, NES, raw P and BH FDR in their own source
 # data (pRoteomics map_anatomical_programmes), so they need no table here; the former 2h table was retired with that panel.
 # Rows are selected and copied as stored; only the protein df and interval are derived (exactly). Files are read at their
@@ -105,7 +105,7 @@ gate("protein rows: df.total is that of the compartment's fit (neuropil 60-64, s
      paste(round(range(PROT$df_total), 2), collapse = "-"))
 PROT <- PROT[, c(setdiff(names(PROT), c("df_total", "ci_low", "ci_high", "test", "source_file")), "df_total", "ci_low", "ci_high", "test", "source_file")]
 
-# ---------------------------------------------------------------- Figure 2e / ED5d: control-only GSEA against external signatures
+# ---------------------------------------------------------------- Figure 2e / ED6d: control-only GSEA against external signatures
 ri <- rd(repo_path("provenance", "source_manifests", "render_inputs_manifest.csv"))
 pi_path <- repo_path("provenance", "source_manifests", "primary_inputs.csv")
 pi <- if (file.exists(pi_path)) rd(pi_path) else data.frame(declared_path = character(), sha256 = character())
@@ -116,9 +116,9 @@ recorded <- function(rel) {   # the SHA-256 of the copy the figures read: the pr
 CS <- "results/source_data/04_differential_expression_enrichment/control_spatial_identity_validation/global/"
 e2 <- read_input(paste0(CS, "figure2e_source_data.csv"), recorded(paste0(CS, "figure2e_source_data.csv")))
 SIG <- e2[, c("internal_contrast", "external_signature", "expected_match", "mapped_unique_genes", "NES", "p_value", "signature_FDR", "signature_fdr_family")]
-d5 <- rd(repo_path("figures", "extended_data", "source_data", "extended_data_05", "extended_data_05d_source_data.csv"))
+d5 <- rd(repo_path("figures", "extended_data", "source_data", "extended_data_06", "extended_data_06d_source_data.csv"))
 m5 <- merge(d5, SIG, by = c("internal_contrast", "external_signature"), suffixes = c("", "_arc"))
-gate("ED5d: all 30 pairings found; NES and signature FDR = the figure's", nrow(m5) == 30L && num_eq(m5$NES, m5$NES_arc) && num_eq(m5$signature_FDR, m5$signature_FDR_arc), nrow(m5))
+gate("ED6d: all 30 pairings found; NES and signature FDR = the figure's", nrow(m5) == 30L && num_eq(m5$NES, m5$NES_arc) && num_eq(m5$signature_FDR, m5$signature_FDR_arc), nrow(m5))
 
 # ---------------------------------------------------------------- write
 if (dir.exists(OUT)) unlink(OUT, recursive = TRUE)

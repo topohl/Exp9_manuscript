@@ -121,8 +121,9 @@ testthat::test_that("the pre-restructure freeze manifest is complete", {
   # Identities created after the freeze (Extended Data 10-12, drawn from the SISanalyzer bundle) cannot be in it.
   # the freeze predates the renumbering of 2026-10-20, so an identity is looked up under the id it had
   # then; a merged identity lists each of its former ids, separated by ";"
-  # Extended Data 10 (the home-cage record, added 2026-10-30) is also newer than the freeze.
-  keep <- r$status == "CANONICAL" & r$originating_analysis != "SISanalyzer" & r$contract_key != "ED_homecage"
+  # The stress analyses (added 2026-10-29) and the home-cage record (added 2026-10-30) are also newer than the freeze.
+  keep <- r$status == "CANONICAL" & r$originating_analysis != "SISanalyzer" &
+    !r$contract_key %in% c("ED_homecage", "ED_stress_analyses")
   canon <- unlist(strsplit(ifelse(nzchar(r$previous_publication_id[keep]),
                                   r$previous_publication_id[keep], r$publication_id[keep]), ";", fixed = TRUE))
   testthat::expect_true(all(canon %in% m$publication_id[!is.na(m$publication_id)]))
@@ -140,7 +141,7 @@ testthat::test_that("the spatial-identity panels are promoted without the comple
   # The former identity panel c drew 14 of 2,826 FDR-supported positive GO
   # terms under a complete-inventory caption and is deliberately absent.
   testthat::expect_identical(
-    vapply(f$panels, function(p) as.character(p$id), character(1)), paste0("05", letters[1:6]))
+    vapply(f$panels, function(p) as.character(p$id), character(1)), paste0("06", letters[1:6]))
   testthat::expect_true(nzchar(as.character(f$withheld_panel %||% "")))
 
   src <- paste(readLines(repo_path("R", "proteomics_panels_extended_data.R"), warn = FALSE),
