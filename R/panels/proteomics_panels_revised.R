@@ -634,6 +634,14 @@ f9_ed_ca2_missingness <- function(panel, svg_path, csv_path, w_mm, h_mm) {
     "animals are the biological replicates (n = 3 per group); hemispheres are ",
     "paired within animal so the unilateral nature of both QC failures is ",
     "visible without reading the caption")
+  # (2026-11-04) the animal means per group and the exact permutation tests of pRoteomics (describe_proteomic_animals),
+  # appended as group / test rows
+  gf <- as.character(unlist(panel$input_dependencies)); gf <- gf[grepl("ca2_slm_missingness_by_group", gf)]
+  if (length(gf)) {
+    gt <- hv_read_csv(repo_path(gf[1])); s$row_type <- "acquisition"
+    cols <- union(names(s), names(gt)); s[setdiff(cols, names(s))] <- NA; gt[setdiff(cols, names(gt))] <- NA
+    s <- rbind(s[, cols], gt[, cols])
+  }
   write_csv_safe(s, csv_path)
   hv_save_panel(p, svg_path, w_mm, h_mm)
   invisible(list(status = "ok"))

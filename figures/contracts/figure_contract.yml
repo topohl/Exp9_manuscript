@@ -258,6 +258,7 @@ figures:
         input_dependencies:
           - results/tables/03_qc_exploration/00b_joint_compartment_qc/global/joint_primary_pca_scores.csv
           - results/tables/03_qc_exploration/00b_joint_compartment_qc/global/joint_primary_pca_variance_explained.csv
+          - results/tables/03_qc_exploration/00b_joint_compartment_qc/global/joint_pc_metadata_associations.csv
         scientific_contract: global_structure
         biological_unit: animal
         hemisphere_handling: canonical_animal_level_bilaterally_aggregated
@@ -1084,6 +1085,7 @@ figures:
         primary_source: results/source_data/manuscript_candidates/final_truth_v9/extended_data/v9_ed_ca2_missing_source_data.csv
         input_dependencies:
           - results/tables/11_spatial_systems/ca2_slm_robustness/CA2_SLM_sample_context.csv
+          - results/source_data/spatial_validation/describe_proteomic_animals/ca2_slm_missingness_by_group.csv
         scientific_contract: ca2_qc
         biological_unit: animal
         hemisphere_handling: canonical_animal_level_bilaterally_aggregated

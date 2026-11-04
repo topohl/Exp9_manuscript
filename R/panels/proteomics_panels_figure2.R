@@ -333,8 +333,25 @@ hf_pca_compact <- function(panel, svg_path, csv_path, w_mm, h_mm) {
       legend.title = ggplot2::element_text(size = HF_MIN_PT, colour = "black"),
       legend.text = ggplot2::element_text(size = HF_MIN_PT, colour = "black"),
       plot.margin = ggplot2::margin(1, 1, 1, 1, "mm"))
-  write_csv_safe(d[, intersect(c("Sample", "PC1", "PC2", "dataset", "region", "layer", "region_layer",
-                                 "animal_id"), names(d))], csv_path)
+  sc <- d[, intersect(c("Sample", "PC1", "PC2", "dataset", "region", "layer", "region_layer", "animal_id"), names(d))]
+  # (2026-11-04) the share of PC1 and PC2 explained by each design factor, as pRoteomics' joint QC stored it (eta squared of
+  # a one-way fit, its P and FDR), with the PC's share of the total variance; appended as variance_share rows
+  deps <- as.character(unlist(panel$input_dependencies))
+  ef <- deps[grepl("joint_pc_metadata_associations", deps)]
+  if (length(ef)) {
+    eta <- hv_read_csv(repo_path(ef[1]))
+    eta <- eta[eta$PC %in% c("PC1", "PC2") & eta$metadata_term %in% c("compartment", "region", "layer", "region_x_layer",
+                                                                  "experimental_group", "animal", "plate"), , drop = FALSE]
+    vf <- deps[grepl("variance_explained", deps)]
+    vv <- if (length(vf)) hv_read_csv(repo_path(vf[1])) else NULL
+    eta <- data.frame(row_type = "variance_share", PC = eta$PC, metadata_term = eta$metadata_term, n = eta$n, n_levels = eta$n_levels,
+                      eta_squared = eta$eta_squared, p_value = eta$p_value, FDR = eta$FDR,
+                      PC_variance_explained = if (is.null(vv)) NA_real_ else vv$variance_explained[match(eta$PC, vv$PC)], stringsAsFactors = FALSE)
+    sc$row_type <- "acquisition"
+    cols <- union(names(sc), names(eta)); sc[setdiff(cols, names(sc))] <- NA; eta[setdiff(cols, names(eta))] <- NA
+    sc <- rbind(sc[, cols], eta[, cols])
+  }
+  write_csv_safe(sc, csv_path)
   hv_save_panel(p, svg_path, w_mm, h_mm)
   invisible(list(status = "ok"))
 }

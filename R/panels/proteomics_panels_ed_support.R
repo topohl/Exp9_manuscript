@@ -486,6 +486,10 @@ s5_ed_network_distance <- function(panel, svg_path, csv_path, w_mm, h_mm) {
     hv_theme()
   d$exact_permutation_p <- nt$exact_p[match(as.character(d$dataset), nt$dataset)]
   d$min_attainable_p <- nt$min_attainable_p[match(as.character(d$dataset), nt$dataset)]
+  # (2026-11-04) the observed statistic of the whole-network test, as pRoteomics stored it
+  d$test_statistic <- nt$statistic[match(as.character(d$dataset), nt$dataset)]
+  d$observed_statistic <- nt$observed[match(as.character(d$dataset), nt$dataset)]
+  d$n_assignments <- nt$n_assignments[match(as.character(d$dataset), nt$dataset)]
   d$reading <- paste0("each point is one animal-level network replicate; CON ",
                       "animals use a leave-one-CON-out centroid so no animal ",
                       "is compared against a centroid containing itself; ",
