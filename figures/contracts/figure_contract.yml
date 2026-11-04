@@ -23,10 +23,10 @@ figures:
     behaviour_bundle_id: ebb_v106_20261103_d4f3b7c
     behaviour_config_version: "1.0.6"
     behaviour_config_sha256: 4793b168b08550974e7c6f2200b051b06a2f4f9f518c4d19aad59512d5e96702
-    figure_support_bundle_id: fsb_v12_20261103_4a73168
+    figure_support_bundle_id: fsb_v13_20261104_cac8b03
     figure_support_frozen_at: 4a73168248cf868d50e72255b726cbc04ee3ba44
     source_data_frozen_in: source_data/MMMSociability/ebb_v106_20261103_d4f3b7c
-    figure_support_source_data_frozen_in: source_data/MMMSociability/fsb_v12_20261103_4a73168
+    figure_support_source_data_frozen_in: source_data/MMMSociability/fsb_v13_20261104_cac8b03
     rendering_repository_computes_statistics: false
     visual_lineage: >-
       The layout Tobias assembled by hand on 2026-10-12 from the pipelines' panels and
@@ -58,10 +58,10 @@ figures:
         source_data_mode: copy_csv
         figure_source: results/figures/manuscript/figure_01_panels/figure_01a.svg
         source_data: results/figures/manuscript/figure_01_panels/figure_01a_source_data.csv
-        primary_source: source_data/MMMSociability/fsb_v12_20261103_4a73168/T1_design_ages.csv
+        primary_source: source_data/MMMSociability/fsb_v13_20261104_cac8b03/T1_design_ages.csv
         input_dependencies:
-          - source_data/MMMSociability/fsb_v12_20261103_4a73168/T1_design_ages.csv
-          - source_data/MMMSociability/fsb_v12_20261103_4a73168/T1b_design_ages_by_animal.csv
+          - source_data/MMMSociability/fsb_v13_20261104_cac8b03/T1_design_ages.csv
+          - source_data/MMMSociability/fsb_v13_20261104_cac8b03/T1b_design_ages_by_animal.csv
         required_columns: [event_order, event_id, event_label, source, definition, n_animals, age_min, age_max, unit]
         expected_rows: 8
         scientific_contract: design_schematic_temporal_precedence
@@ -80,10 +80,10 @@ figures:
         source_data_mode: copy_csv
         figure_source: results/figures/manuscript/figure_01_panels/figure_01b.svg
         source_data: results/figures/manuscript/figure_01_panels/figure_01b_source_data.csv
-        primary_source: source_data/MMMSociability/fsb_v12_20261103_4a73168/F2_combz_components.csv
+        primary_source: source_data/MMMSociability/fsb_v13_20261104_cac8b03/F2_combz_components.csv
         input_dependencies:
-          - source_data/MMMSociability/fsb_v12_20261103_4a73168/F2_combz_components.csv
-          - source_data/MMMSociability/fsb_v12_20261103_4a73168/F2b_combz_definition.csv
+          - source_data/MMMSociability/fsb_v13_20261104_cac8b03/F2_combz_components.csv
+          - source_data/MMMSociability/fsb_v13_20261104_cac8b03/F2b_combz_definition.csv
           - source_data/MMMSociability/ebb_v106_20261103_d4f3b7c/A2b_combz_thresholds.csv
         required_columns: [AnimalNum, Sex, Batch, Group, component, signed_z, present, CombZ, susceptibility_threshold, below_threshold, heatmap_order_within_sex]
         expected_rows: 702
@@ -104,9 +104,9 @@ figures:
         source_data_mode: copy_csv
         figure_source: results/figures/manuscript/figure_01_panels/figure_01c.svg
         source_data: results/figures/manuscript/figure_01_panels/figure_01c_source_data.csv
-        primary_source: source_data/MMMSociability/fsb_v12_20261103_4a73168/D1_domain_heatmap_cells.csv
+        primary_source: source_data/MMMSociability/fsb_v13_20261104_cac8b03/D1_domain_heatmap_cells.csv
         input_dependencies:
-          - source_data/MMMSociability/fsb_v12_20261103_4a73168/D1_domain_heatmap_cells.csv
+          - source_data/MMMSociability/fsb_v13_20261104_cac8b03/D1_domain_heatmap_cells.csv
         required_columns: [heatmap_id, variant, row_key, row_label, display_tier, PhaseClass, Sex, contrast, cell_status, hedges_g, marker, marker_class]
         expected_rows: 504
         scientific_contract: descriptive_effect_sizes_with_stored_post_hoc_markers
@@ -130,8 +130,8 @@ figures:
         primary_source: source_data/MMMSociability/ebb_v106_20261103_d4f3b7c/A2_prediction_animals.csv
         input_dependencies:
           - source_data/MMMSociability/ebb_v106_20261103_d4f3b7c/A2_prediction_animals.csv
-          - source_data/MMMSociability/fsb_v12_20261103_4a73168/E1_movement_combz_spearman_by_sex.csv
-          - source_data/MMMSociability/fsb_v12_20261103_4a73168/E2_movement_combz_fit_lines.csv
+          - source_data/MMMSociability/fsb_v13_20261104_cac8b03/E1_movement_combz_spearman_by_sex.csv
+          - source_data/MMMSociability/fsb_v13_20261104_cac8b03/E2_movement_combz_fit_lines.csv
         required_columns: [AnimalNum, Group, Sex, observed_CombZ, heldout_prediction, Movement_mean, crossing_rate_equiv_per_h]
         expected_rows: 111
         scientific_contract: descriptive_sex_stratified_association_no_model_fitted_here
@@ -1569,10 +1569,10 @@ figures:
     behaviour_bundle_id: ebb_v106_20261103_d4f3b7c
     behaviour_config_version: "1.0.6"
     behaviour_config_sha256: 4793b168b08550974e7c6f2200b051b06a2f4f9f518c4d19aad59512d5e96702
-    figure_support_bundle_id: fsb_v12_20261103_4a73168
+    figure_support_bundle_id: fsb_v13_20261104_cac8b03
     figure_support_frozen_at: 4a73168248cf868d50e72255b726cbc04ee3ba44
     source_data_frozen_in: source_data/MMMSociability/ebb_v106_20261103_d4f3b7c
-    figure_support_source_data_frozen_in: source_data/MMMSociability/fsb_v12_20261103_4a73168
+    figure_support_source_data_frozen_in: source_data/MMMSociability/fsb_v13_20261104_cac8b03
     historical_generation: bundle_render
     rendering_repository_computes_statistics: false
     scientific_contract_summary: >-
@@ -1596,10 +1596,10 @@ figures:
         source_data_mode: copy_csv
         figure_source: results/figures/manuscript/extended_data_behaviour_panels/extended_data_behaviour_ed05a.svg
         source_data: results/figures/manuscript/extended_data_behaviour_panels/extended_data_behaviour_ed05a_source_data.csv
-        primary_source: source_data/MMMSociability/fsb_v12_20261103_4a73168/E7_animal_features.csv
+        primary_source: source_data/MMMSociability/fsb_v13_20261104_cac8b03/E7_animal_features.csv
         input_dependencies:
-          - source_data/MMMSociability/fsb_v12_20261103_4a73168/E7_animal_features.csv
-          - source_data/MMMSociability/fsb_v12_20261103_4a73168/E7b_secondary_fit_lines.csv
+          - source_data/MMMSociability/fsb_v13_20261104_cac8b03/E7_animal_features.csv
+          - source_data/MMMSociability/fsb_v13_20261104_cac8b03/E7b_secondary_fit_lines.csv
           - source_data/MMMSociability/ebb_v106_20261103_d4f3b7c/C2_estimates.csv
           - source_data/MMMSociability/ebb_v106_20261103_d4f3b7c/E_multiplicity.csv
         scientific_contract: secondary_feature_associations_per_animal_display
@@ -1618,9 +1618,9 @@ figures:
         source_data_mode: copy_csv
         figure_source: results/figures/manuscript/extended_data_behaviour_panels/extended_data_behaviour_ed05b.svg
         source_data: results/figures/manuscript/extended_data_behaviour_panels/extended_data_behaviour_ed05b_source_data.csv
-        primary_source: source_data/MMMSociability/fsb_v12_20261103_4a73168/E6_feature_correlations.csv
+        primary_source: source_data/MMMSociability/fsb_v13_20261104_cac8b03/E6_feature_correlations.csv
         input_dependencies:
-          - source_data/MMMSociability/fsb_v12_20261103_4a73168/E6_feature_correlations.csv
+          - source_data/MMMSociability/fsb_v13_20261104_cac8b03/E6_feature_correlations.csv
         scientific_contract: descriptive_feature_correlations_no_test
         biological_unit: AnimalID
         hemisphere_handling: not_applicable_behavioural
@@ -1638,9 +1638,9 @@ figures:
         source_data_mode: copy_csv
         figure_source: results/figures/manuscript/extended_data_behaviour_panels/extended_data_behaviour_ed05c.svg
         source_data: results/figures/manuscript/extended_data_behaviour_panels/extended_data_behaviour_ed05c_source_data.csv
-        primary_source: source_data/MMMSociability/fsb_v12_20261103_4a73168/E5_ladder_registered.csv
+        primary_source: source_data/MMMSociability/fsb_v13_20261104_cac8b03/E5_ladder_registered.csv
         input_dependencies:
-          - source_data/MMMSociability/fsb_v12_20261103_4a73168/E5_ladder_registered.csv
+          - source_data/MMMSociability/fsb_v13_20261104_cac8b03/E5_ladder_registered.csv
           - source_data/MMMSociability/ebb_v106_20261103_d4f3b7c/C2_estimates.csv
           - source_data/MMMSociability/ebb_v106_20261103_d4f3b7c/E_multiplicity.csv
         scientific_contract: fixed_a_priori_model_registry_no_model_selected_on_performance
@@ -1664,10 +1664,10 @@ figures:
         source_data_mode: copy_csv
         figure_source: results/figures/manuscript/extended_data_behaviour_panels/extended_data_behaviour_ed05d.svg
         source_data: results/figures/manuscript/extended_data_behaviour_panels/extended_data_behaviour_ed05d_source_data.csv
-        primary_source: source_data/MMMSociability/fsb_v12_20261103_4a73168/E5b_ladder_beyond_movement.csv
+        primary_source: source_data/MMMSociability/fsb_v13_20261104_cac8b03/E5b_ladder_beyond_movement.csv
         input_dependencies:
-          - source_data/MMMSociability/fsb_v12_20261103_4a73168/E5b_ladder_beyond_movement.csv
-          - source_data/MMMSociability/fsb_v12_20261103_4a73168/E5_ladder_registered.csv
+          - source_data/MMMSociability/fsb_v13_20261104_cac8b03/E5b_ladder_beyond_movement.csv
+          - source_data/MMMSociability/fsb_v13_20261104_cac8b03/E5_ladder_registered.csv
         scientific_contract: exploratory_rungs_registered_before_fitting_labelled_exploratory
         biological_unit: AnimalID
         hemisphere_handling: not_applicable_behavioural
@@ -1684,9 +1684,9 @@ figures:
         source_data_mode: copy_csv
         figure_source: results/figures/manuscript/extended_data_behaviour_panels/extended_data_behaviour_ed05e.svg
         source_data: results/figures/manuscript/extended_data_behaviour_panels/extended_data_behaviour_ed05e_source_data.csv
-        primary_source: source_data/MMMSociability/fsb_v12_20261103_4a73168/E4b_spearman_by_sex_ci.csv
+        primary_source: source_data/MMMSociability/fsb_v13_20261104_cac8b03/E4b_spearman_by_sex_ci.csv
         input_dependencies:
-          - source_data/MMMSociability/fsb_v12_20261103_4a73168/E4b_spearman_by_sex_ci.csv
+          - source_data/MMMSociability/fsb_v13_20261104_cac8b03/E4b_spearman_by_sex_ci.csv
           - source_data/MMMSociability/ebb_v106_20261103_d4f3b7c/E_multiplicity.csv
         scientific_contract: descriptive_stratified_estimates_no_test_no_correction
         biological_unit: AnimalID
@@ -1707,9 +1707,9 @@ figures:
         source_data_mode: copy_csv
         figure_source: results/figures/manuscript/extended_data_behaviour_panels/extended_data_behaviour_ed05f.svg
         source_data: results/figures/manuscript/extended_data_behaviour_panels/extended_data_behaviour_ed05f_source_data.csv
-        primary_source: source_data/MMMSociability/fsb_v12_20261103_4a73168/E8_interaction_per_sd.csv
+        primary_source: source_data/MMMSociability/fsb_v13_20261104_cac8b03/E8_interaction_per_sd.csv
         input_dependencies:
-          - source_data/MMMSociability/fsb_v12_20261103_4a73168/E8_interaction_per_sd.csv
+          - source_data/MMMSociability/fsb_v13_20261104_cac8b03/E8_interaction_per_sd.csv
           - source_data/MMMSociability/ebb_v106_20261103_d4f3b7c/E_multiplicity.csv
         scientific_contract: formal_interaction_test_negative_result_reported_as_such
         biological_unit: AnimalID
@@ -1730,9 +1730,9 @@ figures:
         source_data_mode: copy_csv
         figure_source: results/figures/manuscript/extended_data_behaviour_panels/extended_data_behaviour_ed05g.svg
         source_data: results/figures/manuscript/extended_data_behaviour_panels/extended_data_behaviour_ed05g_source_data.csv
-        primary_source: source_data/MMMSociability/fsb_v12_20261103_4a73168/D1_domain_heatmap_cells.csv
+        primary_source: source_data/MMMSociability/fsb_v13_20261104_cac8b03/D1_domain_heatmap_cells.csv
         input_dependencies:
-          - source_data/MMMSociability/fsb_v12_20261103_4a73168/D1_domain_heatmap_cells.csv
+          - source_data/MMMSociability/fsb_v13_20261104_cac8b03/D1_domain_heatmap_cells.csv
         scientific_contract: descriptive_effect_sizes_with_stored_post_hoc_markers
         biological_unit: AnimalID
         hemisphere_handling: not_applicable_behavioural
@@ -1760,10 +1760,10 @@ figures:
     behaviour_bundle_id: ebb_v106_20261103_d4f3b7c
     behaviour_config_version: "1.0.6"
     behaviour_config_sha256: 4793b168b08550974e7c6f2200b051b06a2f4f9f518c4d19aad59512d5e96702
-    figure_support_bundle_id: fsb_v12_20261103_4a73168
+    figure_support_bundle_id: fsb_v13_20261104_cac8b03
     figure_support_frozen_at: 4a73168248cf868d50e72255b726cbc04ee3ba44
     source_data_frozen_in: source_data/MMMSociability/ebb_v106_20261103_d4f3b7c
-    figure_support_source_data_frozen_in: source_data/MMMSociability/fsb_v12_20261103_4a73168
+    figure_support_source_data_frozen_in: source_data/MMMSociability/fsb_v13_20261104_cac8b03
     historical_generation: bundle_render
     rendering_repository_computes_statistics: false
     scientific_contract_summary: >-
@@ -1784,9 +1784,9 @@ figures:
         source_data_mode: copy_csv
         figure_source: results/figures/manuscript/extended_data_homecage_panels/extended_data_homecage_ed04a.svg
         source_data: results/figures/manuscript/extended_data_homecage_panels/extended_data_homecage_ed04a_source_data.csv
-        primary_source: source_data/MMMSociability/fsb_v12_20261103_4a73168/S6_cohort_table.csv
+        primary_source: source_data/MMMSociability/fsb_v13_20261104_cac8b03/S6_cohort_table.csv
         input_dependencies:
-          - source_data/MMMSociability/fsb_v12_20261103_4a73168/S6_cohort_table.csv
+          - source_data/MMMSociability/fsb_v13_20261104_cac8b03/S6_cohort_table.csv
         scientific_contract: cohort_counts_display
         biological_unit: AnimalID
         hemisphere_handling: not_applicable_behavioural
@@ -1803,9 +1803,9 @@ figures:
         source_data_mode: copy_csv
         figure_source: results/figures/manuscript/extended_data_homecage_panels/extended_data_homecage_ed04b.svg
         source_data: results/figures/manuscript/extended_data_homecage_panels/extended_data_homecage_ed04b_source_data.csv
-        primary_source: source_data/MMMSociability/fsb_v12_20261103_4a73168/S4_cage_raster.csv
+        primary_source: source_data/MMMSociability/fsb_v13_20261104_cac8b03/S4_cage_raster.csv
         input_dependencies:
-          - source_data/MMMSociability/fsb_v12_20261103_4a73168/S4_cage_raster.csv
+          - source_data/MMMSociability/fsb_v13_20261104_cac8b03/S4_cage_raster.csv
         scientific_contract: raw_series_display
         biological_unit: AnimalID
         hemisphere_handling: not_applicable_behavioural
@@ -1822,9 +1822,9 @@ figures:
         source_data_mode: copy_csv
         figure_source: results/figures/manuscript/extended_data_homecage_panels/extended_data_homecage_ed04c.svg
         source_data: results/figures/manuscript/extended_data_homecage_panels/extended_data_homecage_ed04c_source_data.csv
-        primary_source: source_data/MMMSociability/fsb_v12_20261103_4a73168/S3_actogram.csv
+        primary_source: source_data/MMMSociability/fsb_v13_20261104_cac8b03/S3_actogram.csv
         input_dependencies:
-          - source_data/MMMSociability/fsb_v12_20261103_4a73168/S3_actogram.csv
+          - source_data/MMMSociability/fsb_v13_20261104_cac8b03/S3_actogram.csv
         scientific_contract: group_series_display
         biological_unit: AnimalID
         hemisphere_handling: not_applicable_behavioural
@@ -1842,11 +1842,11 @@ figures:
         source_data_mode: copy_csv
         figure_source: results/figures/manuscript/extended_data_homecage_panels/extended_data_homecage_ed04d.svg
         source_data: results/figures/manuscript/extended_data_homecage_panels/extended_data_homecage_ed04d_source_data.csv
-        primary_source: source_data/MMMSociability/fsb_v12_20261103_4a73168/S2_animal_series.csv
+        primary_source: source_data/MMMSociability/fsb_v13_20261104_cac8b03/S2_animal_series.csv
         input_dependencies:
-          - source_data/MMMSociability/fsb_v12_20261103_4a73168/S2_animal_series.csv
-          - source_data/MMMSociability/fsb_v12_20261103_4a73168/S2b_group_series.csv
-          - source_data/MMMSociability/fsb_v12_20261103_4a73168/S5_registered_tests.csv
+          - source_data/MMMSociability/fsb_v13_20261104_cac8b03/S2_animal_series.csv
+          - source_data/MMMSociability/fsb_v13_20261104_cac8b03/S2b_group_series.csv
+          - source_data/MMMSociability/fsb_v13_20261104_cac8b03/S5_registered_tests.csv
           - source_data/MMMSociability/ebb_v106_20261103_d4f3b7c/E_multiplicity.csv
         scientific_contract: registered_null_trajectory_display
         biological_unit: AnimalID
@@ -1865,10 +1865,10 @@ figures:
         source_data_mode: copy_csv
         figure_source: results/figures/manuscript/extended_data_homecage_panels/extended_data_homecage_ed04e.svg
         source_data: results/figures/manuscript/extended_data_homecage_panels/extended_data_homecage_ed04e_source_data.csv
-        primary_source: source_data/MMMSociability/fsb_v12_20261103_4a73168/S1_association_by_cage_change.csv
+        primary_source: source_data/MMMSociability/fsb_v13_20261104_cac8b03/S1_association_by_cage_change.csv
         input_dependencies:
-          - source_data/MMMSociability/fsb_v12_20261103_4a73168/S1_association_by_cage_change.csv
-          - source_data/MMMSociability/fsb_v12_20261103_4a73168/S1b_association_contrasts.csv
+          - source_data/MMMSociability/fsb_v13_20261104_cac8b03/S1_association_by_cage_change.csv
+          - source_data/MMMSociability/fsb_v13_20261104_cac8b03/S1b_association_contrasts.csv
         scientific_contract: posthoc_descriptive_intervals
         biological_unit: AnimalID
         hemisphere_handling: not_applicable_behavioural
@@ -1885,9 +1885,9 @@ figures:
         source_data_mode: copy_csv
         figure_source: results/figures/manuscript/extended_data_homecage_panels/extended_data_homecage_ed04f.svg
         source_data: results/figures/manuscript/extended_data_homecage_panels/extended_data_homecage_ed04f_source_data.csv
-        primary_source: source_data/MMMSociability/fsb_v12_20261103_4a73168/S1c_rank_stability.csv
+        primary_source: source_data/MMMSociability/fsb_v13_20261104_cac8b03/S1c_rank_stability.csv
         input_dependencies:
-          - source_data/MMMSociability/fsb_v12_20261103_4a73168/S1c_rank_stability.csv
+          - source_data/MMMSociability/fsb_v13_20261104_cac8b03/S1c_rank_stability.csv
         scientific_contract: posthoc_descriptive_intervals
         biological_unit: AnimalID
         hemisphere_handling: not_applicable_behavioural

@@ -96,8 +96,8 @@ bundles:
   fsb:
     pin: config/figure_support_bundle.yml
     reader: R/figure_support_bundle.R
-    bundle_id: fsb_v12_20261103_4a73168
-    manifest_sha256: 744f67362e9323daf6518fba3d9337cb779055867dff2dad735908aaa0b0e170
+    bundle_id: fsb_v13_20261104_cac8b03
+    manifest_sha256: b2b0839357fbd8585584228ba0aa9d61bef529a19b01fa2dfe6956fd7778b097
 libraries:
   - R/panels/behaviour_figure_style.R
   - R/panels/behaviour_figure1_panels.R

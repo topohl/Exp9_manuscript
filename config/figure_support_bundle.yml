@@ -1,11 +1,11 @@
-bundle_id: fsb_v12_20261103_4a73168
-manifest_sha256: 744f67362e9323daf6518fba3d9337cb779055867dff2dad735908aaa0b0e170
+bundle_id: fsb_v13_20261104_cac8b03
+manifest_sha256: b2b0839357fbd8585584228ba0aa9d61bef529a19b01fa2dfe6956fd7778b097
 registry_status: FROZEN
-mmm_git_commit: 4a73168248cf868d50e72255b726cbc04ee3ba44
+mmm_git_commit: cac8b0347a18d6723a97b9186cf25971aef45382
 stage29_bundle_id: ebb_v106_20261103_d4f3b7c
 stage29_bundle_manifest_sha256: 046d4622d6212df143ab063f88e48c725251ce85fd5a20bcd8bd9eaf84549196
 combz_table_sha256: e93d63837c82d6275f8d662d050c9b552dc8d828b2c8ec7ce0a21f69a55d4bad
-scientific_recomputation: none; descriptive cage means and the frozen CombZ standardisation
+scientific_recomputation: 'none; descriptive cage means and the frozen CombZ standardisation
   reproduced exactly; no model. The standardised values are the stored canonical component
   z-scores exactly as they enter CombZ (the upstream within-sex CON standardisation
   is carried through verbatim, not re-derived from raw measures); CombZ is recomposed
@@ -16,22 +16,24 @@ scientific_recomputation: none; descriptive cage means and the frozen CombZ stan
   of the Stage 14 domain-heatmap source table and M1-M4 are the stored Stage 14 HMM
   figure tables of the corrected-outcome run promoted 2026-10-19 (display labels joined,
   a rank, the Wald interval from the stored estimate and SE, and dwell-time counts
-  in fixed bins); no model is fitted, no test run, nothing smoothed and no p or q
-  value produced here. E1 is a verbatim copy of Stage 09's sex-stratified correlation
-  table (rho, p and BH q computed there); E2 / E2b / E2c are verbatim copies of the
-  hash-gated post hoc run 29c (registry POSTHOC_MOVEMENT_COMBZ_FIT v1.5), whose display
-  line and band were fitted there once; E3 is a verbatim copy of Stage 09's early-window
-  coverage summary (slot counts, group-blind); E4 / E4b are verbatim copies of the
-  hash-gated post hoc run 29d (registry POSTHOC_REPORTING_STATISTICS v1.3), where
-  the t, df and per-sex Spearman intervals were computed once; E5-E8 are verbatim
+  in fixed bins; v13: D1 carries a large-sample interval of each stored Hedges g,
+  appended after its provenance cells); no model is fitted, no test run, nothing smoothed
+  and no p or q value produced here. E1 is a verbatim copy of Stage 09''s sex-stratified
+  correlation table (rho, p and BH q computed there); E2 / E2b / E2c are verbatim
+  copies of the hash-gated post hoc run 29c (registry POSTHOC_MOVEMENT_COMBZ_FIT v1.5),
+  whose display line and band were fitted there once; E3 is a verbatim copy of Stage
+  09''s early-window coverage summary (slot counts, group-blind); E4-E4d are verbatim
+  copies of the hash-gated post hoc run 29d (registry POSTHOC_REPORTING_STATISTICS
+  v1.4), where the t, df, the per-sex Spearman intervals, the ladder increments over
+  mean movement and the bin-free agreement were computed once; E5-E8 are verbatim
   copies of the hash-gated post hoc run 29e (registry POSTHOC_PREDICTION_LADDER v1.2),
   where the ladder permutations, the exploratory domain rungs, the correlations, the
   display lines and the interactions per SD were computed once; S1-S6 are verbatim
   copies of the hash-gated post hoc run 29f (registry POSTHOC_CAGE_CHANGE_SERIES v1.2),
   where the per-cage-change correlations, their bootstrap intervals, the contrasts,
   rank stability and the home-cage display tables were computed once; T1 / T1b are
-  ages by date arithmetic from the pinned planning workbook. Nothing is fitted here.
-created_at: 2026-11-03T18:42:04+0100
+  ages by date arithmetic from the pinned planning workbook. Nothing is fitted here.'
+created_at: 2026-11-04T21:51:33+0100
 producer: topohl/MMMSociability Analysis/16c_figure_support_bundle.R
-imported_at: 2026-11-03T18:45:46+0100
+imported_at: 2026-11-04T21:58:07+0100
 importer: tools/import_figure_support_bundle.R
