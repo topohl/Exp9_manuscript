@@ -65,6 +65,7 @@ panels:
     primary_source: results/tables/03_qc_exploration/00b_joint_compartment_qc/global/joint_primary_pca_scores.csv
     input_dependencies:
       - results/tables/03_qc_exploration/00b_joint_compartment_qc/global/joint_primary_pca_variance_explained.csv
+      - results/tables/03_qc_exploration/00b_joint_compartment_qc/global/joint_pc_metadata_associations.csv   # 2026-11-04: variance shares
 
   - id: v9_fingerprint
     renderer: f9_fingerprint
@@ -482,6 +483,8 @@ panels:
     main_or_ed: ed_unique
     narrative: pre-imputation missingness per CA2-SLM sample, by stress group.
     primary_source: results/tables/11_spatial_systems/ca2_slm_robustness/CA2_SLM_sample_context.csv
+    input_dependencies:
+      - results/source_data/spatial_validation/describe_proteomic_animals/ca2_slm_missingness_by_group.csv   # 2026-11-04
   - id: v9_ed_ca2_displacement
     renderer: s5_ed_ca2_displacement
     role: ca2_qc
