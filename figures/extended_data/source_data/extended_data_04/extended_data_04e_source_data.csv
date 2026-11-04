@@ -1,7 +1,39 @@
-"Feature","Sex","n","Spearman rho","CI low (95%)","CI high (95%)","Interval"
-"Mean movement","Female",58,-0.450026930005231,-0.659150470138422,-0.180081936324302,"95% percentile bootstrap interval (post hoc; Stage 09 method: 5000 resamples of animals, seed 123)"
-"Movement RMSSD","Female",58,-0.26561875173029,-0.507462006512833,0.0207631225852674,"95% percentile bootstrap interval (post hoc; Stage 09 method: 5000 resamples of animals, seed 123)"
-"Entropy ACF1","Female",58,-0.33230797625273,-0.551368814424291,-0.0751255349008367,"95% percentile bootstrap interval (post hoc; Stage 09 method: 5000 resamples of animals, seed 123)"
-"Mean movement","Male",53,-0.425296859205596,-0.625893336132475,-0.170889994658939,"95% percentile bootstrap interval (post hoc; Stage 09 method: 5000 resamples of animals, seed 123)"
-"Movement RMSSD","Male",53,-0.253749395258829,-0.495542614096936,0.0227945108227677,"95% percentile bootstrap interval (post hoc; Stage 09 method: 5000 resamples of animals, seed 123)"
-"Entropy ACF1","Male",53,-0.0378971133688115,-0.318685578159879,0.239027788007334,"95% percentile bootstrap interval (post hoc; Stage 09 method: 5000 resamples of animals, seed 123)"
+"table","Condition","Cage change","Level","n","Spearman rho","CI low (95%, bootstrap)","CI high (95%, bootstrap)","Finite draws","Sex","Contrast","Estimate","Bootstrap sign P","Multiplicity"
+"association","SIS","CC1","all",87,-0.448571899134257,-0.615139499968606,-0.263654029530395,5000,,,,,
+"association","SIS","CC1","within_batch",87,-0.157197599675686,-0.36682430727123,0.0621803871954338,5000,,,,,
+"association","SIS","CC2","all",87,-0.134930075107634,-0.33084146006806,0.0723576395584957,5000,,,,,
+"association","SIS","CC2","within_batch",87,0.0286784405974692,-0.188757647362777,0.249894467394916,5000,,,,,
+"association","SIS","CC3","all",87,-0.229823147854726,-0.419627561291796,-0.0284110753272193,5000,,,,,
+"association","SIS","CC3","within_batch",87,-0.106173964555372,-0.301680181971317,0.12310401261116,5000,,,,,
+"association","SIS","CC4","all",87,-0.271142419893628,-0.453319483448479,-0.0785755498027339,5000,,,,,
+"association","SIS","CC4","within_batch",87,-0.219519752139247,-0.429815264960821,0.0203757406537241,5000,,,,,
+"association","CON","CC1","all",24,-0.336233176653313,-0.643630272958976,-0.00871650708340173,5000,,,,,
+"association","CON","CC1","within_batch",24,-0.231354647782716,-0.664780154683276,0.220170388749013,5000,,,,,
+"association","CON","CC2","all",24,-0.304347826086956,-0.603173260627289,0.0641990034736101,5000,,,,,
+"association","CON","CC2","within_batch",24,-0.377391304347826,-0.733177317550842,0.00351325025750626,5000,,,,,
+"association","CON","CC3","all",24,-0.520869565217391,-0.772331737862478,-0.178665384792256,5000,,,,,
+"association","CON","CC3","within_batch",24,-0.266086956521739,-0.721321448664123,0.13625695132025,5000,,,,,
+"association","CON","CC4","all",24,-0.370757320573682,-0.635409610857872,-0.0411794465150846,5000,,,,,
+"association","CON","CC4","within_batch",24,-0.123505112726112,-0.566145425711775,0.340914076621948,5000,,,,,
+"by_sex","SIS","CC1",,46,-0.478936659414086,-0.710334913808013,-0.188869686144897,,"Female",,,,
+"by_sex","SIS","CC1",,41,-0.401933882518982,-0.625973969252271,-0.136350780840457,,"Male",,,,
+"by_sex","SIS","CC2",,46,-0.097937031715749,-0.383659124694044,0.202300607684963,,"Female",,,,
+"by_sex","SIS","CC2",,41,-0.166071278654234,-0.449565361215045,0.12581587146294,,"Male",,,,
+"by_sex","SIS","CC3",,46,-0.263237426728662,-0.50269134662586,0.00533099823111169,,"Female",,,,
+"by_sex","SIS","CC3",,41,-0.122331623940475,-0.411242004556133,0.169902061025519,,"Male",,,,
+"by_sex","SIS","CC4",,46,-0.252251141469027,-0.499699274070566,0.0310504071182165,,"Female",,,,
+"by_sex","SIS","CC4",,41,-0.226674798316356,-0.503187953880281,0.0814615282032015,,"Male",,,,
+"by_sex","CON","CC1",,12,-0.301756243503677,-0.751088376889111,0.24157425389208,,"Female",,,,
+"by_sex","CON","CC1",,12,-0.454545454545455,-0.828571428571429,0.0287769784172662,,"Male",,,,
+"by_sex","CON","CC2",,12,-0.412587412587413,-0.807829181494662,0.207142857142857,,"Female",,,,
+"by_sex","CON","CC2",,12,-0.34965034965035,-0.778571428571428,0.292972990271376,,"Male",,,,
+"by_sex","CON","CC3",,12,-0.370629370629371,-0.809187279151943,0.300578335917835,,"Female",,,,
+"by_sex","CON","CC3",,12,-0.629370629370629,-0.89247311827957,-0.283674597727446,,"Male",,,,
+"by_sex","CON","CC4",,12,-0.10157633790906,-0.52541643918864,0.393502830907108,,"Female",,,,
+"by_sex","CON","CC4",,12,-0.503496503496504,-0.815602836879433,-0.00353356890459364,,"Male",,,,
+"contrasts",,,"all",,,-0.400826251350784,-0.067045446546451,,,"rho(SIS, CC1) - mean(rho(SIS, CC2), rho(SIS, CC3), rho(SIS, CC4))",-0.236606684848928,0.006,"none (descriptive)"
+"contrasts",,,"all",,,-0.490596229650906,0.245824125636298,,,"rho(SIS, CC1) - rho(CON, CC1)",-0.112338722480944,0.546,"none (descriptive)"
+"contrasts",,,"all",,,-0.264050948209653,0.351420750783818,,,"rho(CON, CC1) - mean(rho(CON, CC2), rho(CON, CC3), rho(CON, CC4))",0.0624250606393636,0.6968,"none (descriptive)"
+"contrasts",,,"within_batch",,,-0.276684987588807,0.149367022867718,,,"rho(SIS, CC1) - mean(rho(SIS, CC2), rho(SIS, CC3), rho(SIS, CC4))",-0.058192507643303,0.5832,"none (descriptive)"
+"contrasts",,,"within_batch",,,-0.420930513380577,0.554079215357684,,,"rho(SIS, CC1) - rho(CON, CC1)",0.0741570481070301,0.7792,"none (descriptive)"
+"contrasts",,,"within_batch",,,-0.326677976435442,0.476545635645428,,,"rho(CON, CC1) - mean(rho(CON, CC2), rho(CON, CC3), rho(CON, CC4))",0.0243064767491759,0.7168,"none (descriptive)"
