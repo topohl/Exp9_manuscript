@@ -69,6 +69,21 @@ test_that("every statistics row has a 95% CI around its estimate, or a declared 
   expect_error(stats_tables(m), "no CI and no declared reason")
 })
 
+test_that("every tested row declares its sidedness, and a raw P without an adjusted P says why", {
+  map <- utils::read.csv(repo_path("figures", "contracts", "stats_map.csv"), stringsAsFactors = FALSE,
+                         colClasses = "character", na.strings = "")
+  all <- do.call(rbind, lapply(stats_tables(map), function(x) x[, c("P", "Adjusted P", "Sided", "Correction")]))
+  tested <- !is.na(all$P) | !is.na(all$`Adjusted P`)
+  expect_false(any(is.na(all$Sided[tested])))
+  expect_true(all(is.na(all$Sided[!tested]) & is.na(all$Correction[!tested])))
+  expect_false(any(!is.na(all$P) & is.na(all$`Adjusted P`) & is.na(all$Correction)))
+  i <- which(!is.na(map$p) & !is.na(map$p_adj))[1]
+  m <- map[i, ]; m$sided <- NA
+  expect_error(stats_tables(m), "no declared sidedness")
+  m <- map[i, ]; m$p_adj <- NA; m$family <- NA
+  expect_error(stats_tables(m), "no adjusted P and no reason")
+})
+
 test_that("stats.xlsx has an about sheet and one sheet per map sheet", {
   map <- utils::read.csv(repo_path("figures", "contracts", "stats_map.csv"), stringsAsFactors = FALSE,
                          colClasses = "character", na.strings = "")

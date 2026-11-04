@@ -89,9 +89,13 @@ wb_source_data <- function(pid, sd_dir, out_file, info, build) {
 #   estimate ... note        a column name; "=text" (a literal, may use {column}); "@<csv>[<filter>]$<column>" (one
 #                            cell of another table; {column} placeholders allowed); estimate "count()" or
 #                            "count(<col>)" counts rows or distinct values
+#   ci_none                  why a row has no 95% CI
+#   sided                    one- or two-sided, or the kind of test where neither applies (omnibus F, GSEA)
 # A row whose quantity has no placeholder must match exactly one source row (count() aside).
+# A row with a P declares its sidedness; a raw P without an adjusted P declares in family why ("none (...)").
+# Rows without any P get no sidedness and no correction.
 
-STATS_FIELDS <- c(estimate = "Estimate", ci_low = "CI low", ci_high = "CI high", n = "n", test = "Test",
+STATS_FIELDS <- c(estimate = "Estimate", ci_low = "CI low", ci_high = "CI high", n = "n", test = "Test", sided = "Sided",
                   statistic = "Statistic", df = "df", p = "P", p_adj = "Adjusted P", family = "Correction", note = "Note")
 
 stats_vars <- function() {
@@ -190,6 +194,12 @@ stats_rows <- function(m, vars) {
       if (length(v) != 1L) NA else v
     })
     names(vals) <- unname(STATS_FIELDS)
+    tested <- !is.na(vals[["P"]]) || !is.na(vals[["Adjusted P"]])
+    if (!tested) vals[["Sided"]] <- vals[["Correction"]] <- NA
+    if (tested && is.na(vals[["Sided"]]))
+      stop("stats map: '", stats_fill(m$quantity, r), "' has a P but no declared sidedness (sided)", call. = FALSE)
+    if (!is.na(vals[["P"]]) && is.na(vals[["Adjusted P"]]) && is.na(vals[["Correction"]]))
+      stop("stats map: '", stats_fill(m$quantity, r), "' has a raw P but no adjusted P and no reason in family", call. = FALSE)
     # A row has a 95% CI, or the map declares why it has none (ci_none): the CI cells then read "n/a" and the reason goes to Note.
     no_ci <- c(is.na(vals[["CI low"]]), is.na(vals[["CI high"]]))
     if (xor(no_ci[1], no_ci[2])) stop("stats map: '", m$quantity, "' has only one CI bound", call. = FALSE)
@@ -242,8 +252,8 @@ wb_stats <- function(tables, out_file, build, vars = stats_vars()) {
               paste0(build$commit, if (isTRUE(build$clean)) "" else " (uncommitted changes)"),
               format(Sys.time(), "%Y-%m-%d %H:%M %Z"),
               paste(basename(vars[c("ebb", "fsb", "s30b", "ctp")]), collapse = "; "),
-              paste("Estimate with its 95% CI (n/a where none is defined, the reason in Note); n; test; statistic and df; P (raw) and the adjusted P with its",
-                    "correction family. Source names the file and filter each row was read from."),
+              paste("Estimate with its 95% CI (n/a where none is defined, the reason in Note); n; test; sidedness; statistic and df; P (raw) and the",
+                    "adjusted P with its correction family, or why there is none. Source names the file and filter each row was read from."),
               "The source data workbooks (source_data/<figure>.xlsx) hold every plotted value."),
     stringsAsFactors = FALSE)
   openxlsx::writeData(wb, "about", about, colNames = FALSE)
