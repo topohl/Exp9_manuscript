@@ -55,6 +55,7 @@ The **entry point** is what you run: it selects and validates the promoted artef
 | `figures/candidates/figure4_wgcna_candidate.R` | candidate or exploratory renderer (not published) |
 | `figures/candidates/immunostaining_candidates.R` | candidate or exploratory renderer (not published) |
 | `figures/candidates/immunostaining_panel.R` | candidate or exploratory renderer (not published) |
+| `figures/candidates/tracking_qc_candidate.R` | candidate or exploratory renderer (not published) |
 | `figures/candidates/wgcna_theme_composition_candidate.R` | candidate or exploratory renderer (not published) |
 | `figures/audits/annotation_audit.R` | audit or report on the rendered layer |
 | `figures/audits/claim_audit.R` | audit or report on the rendered layer |

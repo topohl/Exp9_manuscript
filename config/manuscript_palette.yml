@@ -89,6 +89,16 @@ claimability:
 
 # ------------------------------------------------------------ typography
 # Point sizes are FINAL-SIZE points on a 183 mm wide canvas.
+# ------------------------------------------------------------- video overlays
+# Markers drawn on video stills (tracking quality control): a landmark as tracked
+# and as the analysis uses it, and the reference geometry (cup point, contact
+# distance). Chosen to stand out on the grey arena and the dark mouse; none is
+# used for a data variable elsewhere.
+overlay:
+  tracked: "#FF8C1A"     # orange
+  analysed: "#29B6F6"    # light blue
+  reference: "#FFFFFF"   # white
+
 typography:
   family: "Arial"
   panel_label_pt: 8
