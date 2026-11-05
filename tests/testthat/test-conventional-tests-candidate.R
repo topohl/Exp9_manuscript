@@ -129,7 +129,12 @@ testthat::test_that("the validation page draws the stored manual and automated p
   keep <- X$val[X$val$same_quantity & is.finite(X$val$sleap) & is.finite(X$val$boris), ]
   testthat::expect_identical(nrow(V$points), nrow(keep))
   testthat::expect_identical(V$agree$pearson_r, X$agree$pearson_r[match(CT_VAL$metric, X$agree$metric)])
-  testthat::expect_true(all(V$agree$n == 20L))
+  # 20 batch 1 animals per pair, less the documented exclusions (OQ752 phase 2: its manual record is the phase-1 trial)
+  testthat::expect_true(all(V$agree$n + X$agree$n_excluded[match(V$agree$metric, X$agree$metric)] == 20L))
+  testthat::expect_setequal(X$agree$metric[X$agree$n_excluded > 0], c("S2 novel", "S2 familiar", "S2 preference"))
+  ex <- !is.na(X$val$excluded) & nzchar(X$val$excluded)
+  testthat::expect_identical(sort(unique(X$val$Animal[ex])), "OQ752")
+  testthat::expect_true(all(is.na(X$val$boris[ex])))
 })
 
 testthat::test_that("the automated validation values are the values the tests analyse, and the calibrated pairs are marked", {
