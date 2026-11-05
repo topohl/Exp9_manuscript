@@ -1,60 +1,52 @@
 "table","Sex","id","label","name","comparison","d","adj_p","significant"
-"heatmap","Female","soc2_total","Contact, novelty (s)","Total contact (s), novelty phase","RES - CON",0.409,0.556,FALSE
-"heatmap","Female","soc2_total","Contact, novelty (s)","Total contact (s), novelty phase","SUS - CON",0.198,0.792,FALSE
-"heatmap","Female","soc2_total","Contact, novelty (s)","Total contact (s), novelty phase","RES - SUS",0.21,0.862,FALSE
-"heatmap","Female","soc2_total","Contact, novelty (s)","Total contact (s), novelty phase","SIS - CON",0.328,0.557,FALSE
-"heatmap","Male","soc2_total","Contact, novelty (s)","Total contact (s), novelty phase","RES - CON",1.353,0.0078,TRUE
-"heatmap","Male","soc2_total","Contact, novelty (s)","Total contact (s), novelty phase","SUS - CON",0.44,0.941,FALSE
-"heatmap","Male","soc2_total","Contact, novelty (s)","Total contact (s), novelty phase","RES - SUS",0.914,0.0449,TRUE
-"heatmap","Male","soc2_total","Contact, novelty (s)","Total contact (s), novelty phase","SIS - CON",0.941,0.156,FALSE
-"heatmap","Female","soc2_novel","Contact with new mouse (s), novelty phase","Contact with new mouse (s), novelty phase","RES - CON",0.16,0.858,FALSE
-"heatmap","Female","soc2_novel","Contact with new mouse (s), novelty phase","Contact with new mouse (s), novelty phase","SUS - CON",0.048,0.933,FALSE
-"heatmap","Female","soc2_novel","Contact with new mouse (s), novelty phase","Contact with new mouse (s), novelty phase","RES - SUS",0.112,0.906,FALSE
-"heatmap","Female","soc2_novel","Contact with new mouse (s), novelty phase","Contact with new mouse (s), novelty phase","SIS - CON",0.117,0.828,FALSE
-"heatmap","Male","soc2_novel","Contact with new mouse (s), novelty phase","Contact with new mouse (s), novelty phase","RES - CON",1.071,0.0466,TRUE
-"heatmap","Male","soc2_novel","Contact with new mouse (s), novelty phase","Contact with new mouse (s), novelty phase","SUS - CON",0.337,0.941,FALSE
-"heatmap","Male","soc2_novel","Contact with new mouse (s), novelty phase","Contact with new mouse (s), novelty phase","RES - SUS",0.734,0.133,FALSE
-"heatmap","Male","soc2_novel","Contact with new mouse (s), novelty phase","Contact with new mouse (s), novelty phase","SIS - CON",0.759,0.337,FALSE
-"heatmap","Female","soc2_pref","Novelty D2","Social novelty preference (D2)","RES - CON",-0.381,0.539,FALSE
-"heatmap","Female","soc2_pref","Novelty D2","Social novelty preference (D2)","SUS - CON",-0.398,0.514,FALSE
-"heatmap","Female","soc2_pref","Novelty D2","Social novelty preference (D2)","RES - SUS",0.017,0.957,FALSE
-"heatmap","Female","soc2_pref","Novelty D2","Social novelty preference (D2)","SIS - CON",-0.392,0.416,FALSE
-"heatmap","Male","soc2_pref","Novelty D2","Social novelty preference (D2)","RES - CON",0.28,0.527,FALSE
-"heatmap","Male","soc2_pref","Novelty D2","Social novelty preference (D2)","SUS - CON",0.182,0.79,FALSE
-"heatmap","Male","soc2_pref","Novelty D2","Social novelty preference (D2)","RES - SUS",0.098,0.76,FALSE
-"heatmap","Male","soc2_pref","Novelty D2","Social novelty preference (D2)","SIS - CON",0.244,0.593,FALSE
-"heatmap","Female","soc1_speed","Speed while moving (cm/s)","Speed while moving (cm/s)","RES - CON",0.136,0.882,FALSE
+"heatmap","Female","soc2_total","Contact, novelty (s)","Total contact (s), novelty phase","RES - CON",0.462,0.611,FALSE
+"heatmap","Female","soc2_total","Contact, novelty (s)","Total contact (s), novelty phase","SUS - CON",0.267,0.823,FALSE
+"heatmap","Female","soc2_total","Contact, novelty (s)","Total contact (s), novelty phase","RES - SUS",0.195,0.854,FALSE
+"heatmap","Female","soc2_total","Contact, novelty (s)","Total contact (s), novelty phase","SIS - CON",0.387,0.614,FALSE
+"heatmap","Male","soc2_total","Contact, novelty (s)","Total contact (s), novelty phase","RES - CON",1.342,0.00865,TRUE
+"heatmap","Male","soc2_total","Contact, novelty (s)","Total contact (s), novelty phase","SUS - CON",0.439,0.941,FALSE
+"heatmap","Male","soc2_total","Contact, novelty (s)","Total contact (s), novelty phase","RES - SUS",0.903,0.0493,TRUE
+"heatmap","Male","soc2_total","Contact, novelty (s)","Total contact (s), novelty phase","SIS - CON",0.936,0.163,FALSE
+"heatmap","Female","soc2_pref","Novelty D2","Social novelty preference (D2)","RES - CON",-0.337,0.539,FALSE
+"heatmap","Female","soc2_pref","Novelty D2","Social novelty preference (D2)","SUS - CON",-0.343,0.633,FALSE
+"heatmap","Female","soc2_pref","Novelty D2","Social novelty preference (D2)","RES - SUS",0.006,0.985,FALSE
+"heatmap","Female","soc2_pref","Novelty D2","Social novelty preference (D2)","SIS - CON",-0.343,0.556,FALSE
+"heatmap","Male","soc2_pref","Novelty D2","Social novelty preference (D2)","RES - CON",0.269,0.551,FALSE
+"heatmap","Male","soc2_pref","Novelty D2","Social novelty preference (D2)","SUS - CON",0.183,0.789,FALSE
+"heatmap","Male","soc2_pref","Novelty D2","Social novelty preference (D2)","RES - SUS",0.086,0.788,FALSE
+"heatmap","Male","soc2_pref","Novelty D2","Social novelty preference (D2)","SIS - CON",0.238,0.593,FALSE
+"heatmap","Female","soc1_speed","Speed while moving (cm/s)","Speed while moving (cm/s)","RES - CON",0.136,0.943,FALSE
 "heatmap","Female","soc1_speed","Speed while moving (cm/s)","Speed while moving (cm/s)","SUS - CON",0.836,0.355,FALSE
-"heatmap","Female","soc1_speed","Speed while moving (cm/s)","Speed while moving (cm/s)","RES - SUS",-0.7,0.476,FALSE
-"heatmap","Female","soc1_speed","Speed while moving (cm/s)","Speed while moving (cm/s)","SIS - CON",0.397,0.519,FALSE
+"heatmap","Female","soc1_speed","Speed while moving (cm/s)","Speed while moving (cm/s)","RES - SUS",-0.7,0.494,FALSE
+"heatmap","Female","soc1_speed","Speed while moving (cm/s)","Speed while moving (cm/s)","SIS - CON",0.397,0.614,FALSE
 "heatmap","Male","soc1_speed","Speed while moving (cm/s)","Speed while moving (cm/s)","RES - CON",0.738,0.193,FALSE
 "heatmap","Male","soc1_speed","Speed while moving (cm/s)","Speed while moving (cm/s)","SUS - CON",-0.183,0.941,FALSE
-"heatmap","Male","soc1_speed","Speed while moving (cm/s)","Speed while moving (cm/s)","RES - SUS",0.922,0.0449,TRUE
+"heatmap","Male","soc1_speed","Speed while moving (cm/s)","Speed while moving (cm/s)","RES - SUS",0.922,0.0493,TRUE
 "heatmap","Male","soc1_speed","Speed while moving (cm/s)","Speed while moving (cm/s)","SIS - CON",0.36,0.54,FALSE
-"heatmap","Female","soc1_total","Total contact (s)","Total contact (s)","RES - CON",0.64,0.476,FALSE
-"heatmap","Female","soc1_total","Total contact (s)","Total contact (s)","SUS - CON",0.115,0.854,FALSE
-"heatmap","Female","soc1_total","Total contact (s)","Total contact (s)","RES - SUS",0.526,0.476,FALSE
-"heatmap","Female","soc1_total","Total contact (s)","Total contact (s)","SIS - CON",0.427,0.519,FALSE
-"heatmap","Male","soc1_total","Total contact (s)","Total contact (s)","RES - CON",0.774,0.193,FALSE
-"heatmap","Male","soc1_total","Total contact (s)","Total contact (s)","SUS - CON",-0.161,0.941,FALSE
-"heatmap","Male","soc1_total","Total contact (s)","Total contact (s)","RES - SUS",0.935,0.0449,TRUE
-"heatmap","Male","soc1_total","Total contact (s)","Total contact (s)","SIS - CON",0.388,0.505,FALSE
-"heatmap","Female","soc1_familiar","Contact with empty cup (s)","Contact with empty cup (s)","RES - CON",-0.338,0.689,FALSE
-"heatmap","Female","soc1_familiar","Contact with empty cup (s)","Contact with empty cup (s)","SUS - CON",-0.254,0.792,FALSE
-"heatmap","Female","soc1_familiar","Contact with empty cup (s)","Contact with empty cup (s)","RES - SUS",-0.084,0.914,FALSE
-"heatmap","Female","soc1_familiar","Contact with empty cup (s)","Contact with empty cup (s)","SIS - CON",-0.307,0.576,FALSE
-"heatmap","Male","soc1_familiar","Contact with empty cup (s)","Contact with empty cup (s)","RES - CON",0.138,0.77,FALSE
-"heatmap","Male","soc1_familiar","Contact with empty cup (s)","Contact with empty cup (s)","SUS - CON",-0.788,0.63,FALSE
-"heatmap","Male","soc1_familiar","Contact with empty cup (s)","Contact with empty cup (s)","RES - SUS",0.926,0.0449,TRUE
-"heatmap","Male","soc1_familiar","Contact with empty cup (s)","Contact with empty cup (s)","SIS - CON",-0.206,0.725,FALSE
-"heatmap","Female","soc1_pref","Preference D2","Social preference (D2)","RES - CON",0.661,0.354,FALSE
-"heatmap","Female","soc1_pref","Preference D2","Social preference (D2)","SUS - CON",0.185,0.634,FALSE
-"heatmap","Female","soc1_pref","Preference D2","Social preference (D2)","RES - SUS",0.476,0.23,FALSE
-"heatmap","Female","soc1_pref","Preference D2","Social preference (D2)","SIS - CON",0.469,0.416,FALSE
-"heatmap","Male","soc1_pref","Preference D2","Social preference (D2)","RES - CON",0.307,0.527,FALSE
-"heatmap","Male","soc1_pref","Preference D2","Social preference (D2)","SUS - CON",0.602,0.242,FALSE
-"heatmap","Male","soc1_pref","Preference D2","Social preference (D2)","RES - SUS",-0.294,0.602,FALSE
-"heatmap","Male","soc1_pref","Preference D2","Social preference (D2)","SIS - CON",0.421,0.495,FALSE
+"heatmap","Female","soc1_total","Total contact (s)","Total contact (s)","RES - CON",0.706,0.326,FALSE
+"heatmap","Female","soc1_total","Total contact (s)","Total contact (s)","SUS - CON",0.199,0.861,FALSE
+"heatmap","Female","soc1_total","Total contact (s)","Total contact (s)","RES - SUS",0.506,0.494,FALSE
+"heatmap","Female","soc1_total","Total contact (s)","Total contact (s)","SIS - CON",0.5,0.569,FALSE
+"heatmap","Male","soc1_total","Total contact (s)","Total contact (s)","RES - CON",0.753,0.193,FALSE
+"heatmap","Male","soc1_total","Total contact (s)","Total contact (s)","SUS - CON",-0.156,0.941,FALSE
+"heatmap","Male","soc1_total","Total contact (s)","Total contact (s)","RES - SUS",0.91,0.0493,TRUE
+"heatmap","Male","soc1_total","Total contact (s)","Total contact (s)","SIS - CON",0.379,0.528,FALSE
+"heatmap","Female","soc1_familiar","Contact with empty cup (s)","Contact with empty cup (s)","RES - CON",-0.097,0.943,FALSE
+"heatmap","Female","soc1_familiar","Contact with empty cup (s)","Contact with empty cup (s)","SUS - CON",0.063,0.911,FALSE
+"heatmap","Female","soc1_familiar","Contact with empty cup (s)","Contact with empty cup (s)","RES - SUS",-0.16,0.863,FALSE
+"heatmap","Female","soc1_familiar","Contact with empty cup (s)","Contact with empty cup (s)","SIS - CON",-0.035,0.973,FALSE
+"heatmap","Male","soc1_familiar","Contact with empty cup (s)","Contact with empty cup (s)","RES - CON",0.067,0.909,FALSE
+"heatmap","Male","soc1_familiar","Contact with empty cup (s)","Contact with empty cup (s)","SUS - CON",-0.873,0.374,FALSE
+"heatmap","Male","soc1_familiar","Contact with empty cup (s)","Contact with empty cup (s)","RES - SUS",0.939,0.0493,TRUE
+"heatmap","Male","soc1_familiar","Contact with empty cup (s)","Contact with empty cup (s)","SIS - CON",-0.277,0.611,FALSE
+"heatmap","Female","soc1_pref","Preference D2","Social preference (D2)","RES - CON",0.552,0.539,FALSE
+"heatmap","Female","soc1_pref","Preference D2","Social preference (D2)","SUS - CON",-0.001,0.998,FALSE
+"heatmap","Female","soc1_pref","Preference D2","Social preference (D2)","RES - SUS",0.553,0.161,FALSE
+"heatmap","Female","soc1_pref","Preference D2","Social preference (D2)","SIS - CON",0.328,0.556,FALSE
+"heatmap","Male","soc1_pref","Preference D2","Social preference (D2)","RES - CON",0.378,0.534,FALSE
+"heatmap","Male","soc1_pref","Preference D2","Social preference (D2)","SUS - CON",0.633,0.242,FALSE
+"heatmap","Male","soc1_pref","Preference D2","Social preference (D2)","RES - SUS",-0.255,0.713,FALSE
+"heatmap","Male","soc1_pref","Preference D2","Social preference (D2)","SIS - CON",0.478,0.363,FALSE
 "heatmap","Female","nor_novel","Contact, novel (s)","Contact with novel object (s)","RES - CON",0.593,0.376,FALSE
 "heatmap","Female","nor_novel","Contact, novel (s)","Contact with novel object (s)","SUS - CON",0.205,0.978,FALSE
 "heatmap","Female","nor_novel","Contact, novel (s)","Contact with novel object (s)","RES - SUS",0.389,0.706,FALSE
@@ -64,8 +56,8 @@
 "heatmap","Male","nor_novel","Contact, novel (s)","Contact with novel object (s)","RES - SUS",1.016,0.0363,TRUE
 "heatmap","Male","nor_novel","Contact, novel (s)","Contact with novel object (s)","SIS - CON",-0.095,0.883,FALSE
 "heatmap","Female","nor_d2","D2","Novel-object preference (D2)","RES - CON",0.308,0.539,FALSE
-"heatmap","Female","nor_d2","D2","Novel-object preference (D2)","SUS - CON",-0.225,0.634,FALSE
-"heatmap","Female","nor_d2","D2","Novel-object preference (D2)","RES - SUS",0.533,0.23,FALSE
+"heatmap","Female","nor_d2","D2","Novel-object preference (D2)","SUS - CON",-0.225,0.687,FALSE
+"heatmap","Female","nor_d2","D2","Novel-object preference (D2)","RES - SUS",0.533,0.161,FALSE
 "heatmap","Female","nor_d2","D2","Novel-object preference (D2)","SIS - CON",0.088,0.787,FALSE
 "heatmap","Male","nor_d2","D2","Novel-object preference (D2)","RES - CON",0.179,0.607,FALSE
 "heatmap","Male","nor_d2","D2","Novel-object preference (D2)","SUS - CON",-0.559,0.242,FALSE
@@ -128,12 +120,12 @@
 "heatmap","Male","oft_centre_entries","Centre entries (n)","Centre entries (n)","RES - SUS",0.682,0.391,FALSE
 "heatmap","Male","oft_centre_entries","Centre entries (n)","Centre entries (n)","SIS - CON",0.787,0.0639,FALSE
 "heatmap","Female","oft_centre_pct","Centre (%)","Time in centre (%)","RES - CON",-0.057,0.879,FALSE
-"heatmap","Female","oft_centre_pct","Centre (%)","Time in centre (%)","SUS - CON",-0.431,0.514,FALSE
+"heatmap","Female","oft_centre_pct","Centre (%)","Time in centre (%)","SUS - CON",-0.431,0.633,FALSE
 "heatmap","Female","oft_centre_pct","Centre (%)","Time in centre (%)","RES - SUS",0.373,0.32,FALSE
 "heatmap","Female","oft_centre_pct","Centre (%)","Time in centre (%)","SIS - CON",-0.204,0.703,FALSE
-"heatmap","Male","oft_centre_pct","Centre (%)","Time in centre (%)","RES - CON",0.347,0.527,FALSE
+"heatmap","Male","oft_centre_pct","Centre (%)","Time in centre (%)","RES - CON",0.347,0.534,FALSE
 "heatmap","Male","oft_centre_pct","Centre (%)","Time in centre (%)","SUS - CON",0.05,0.895,FALSE
-"heatmap","Male","oft_centre_pct","Centre (%)","Time in centre (%)","RES - SUS",0.297,0.602,FALSE
+"heatmap","Male","oft_centre_pct","Centre (%)","Time in centre (%)","RES - SUS",0.297,0.713,FALSE
 "heatmap","Male","oft_centre_pct","Centre (%)","Time in centre (%)","SIS - CON",0.233,0.593,FALSE
 "heatmap","Female","epm_stationary_time","Stationary (s)","Time stationary (s)","RES - CON",0.066,0.94,FALSE
 "heatmap","Female","epm_stationary_time","Stationary (s)","Time stationary (s)","SUS - CON",-1.067,0.0387,TRUE
@@ -177,9 +169,9 @@
 "heatmap","Male","epm_closed_time","Closed arms (s)","Time in closed arms (s)","SIS - CON",-0.633,0.178,FALSE
 "heatmap","Female","epm_open_pct","Open arms (%)","Open-arm share of time (%)","RES - CON",0.277,0.539,FALSE
 "heatmap","Female","epm_open_pct","Open arms (%)","Open-arm share of time (%)","SUS - CON",0.871,0.118,FALSE
-"heatmap","Female","epm_open_pct","Open arms (%)","Open-arm share of time (%)","RES - SUS",-0.595,0.23,FALSE
-"heatmap","Female","epm_open_pct","Open arms (%)","Open-arm share of time (%)","SIS - CON",0.508,0.416,FALSE
-"heatmap","Male","epm_open_pct","Open arms (%)","Open-arm share of time (%)","RES - CON",0.416,0.527,FALSE
+"heatmap","Female","epm_open_pct","Open arms (%)","Open-arm share of time (%)","RES - SUS",-0.595,0.161,FALSE
+"heatmap","Female","epm_open_pct","Open arms (%)","Open-arm share of time (%)","SIS - CON",0.508,0.556,FALSE
+"heatmap","Male","epm_open_pct","Open arms (%)","Open-arm share of time (%)","RES - CON",0.416,0.534,FALSE
 "heatmap","Male","epm_open_pct","Open arms (%)","Open-arm share of time (%)","SUS - CON",0.595,0.242,FALSE
 "heatmap","Male","epm_open_pct","Open arms (%)","Open-arm share of time (%)","RES - SUS",-0.179,0.722,FALSE
-"heatmap","Male","epm_open_pct","Open arms (%)","Open-arm share of time (%)","SIS - CON",0.488,0.495,FALSE
+"heatmap","Male","epm_open_pct","Open arms (%)","Open-arm share of time (%)","SIS - CON",0.488,0.363,FALSE
