@@ -318,7 +318,7 @@ CT_VAL <- data.frame(
 ct_validation_data <- function(X) {
   v <- X$val[X$val$same_quantity & X$val$metric %in% CT_VAL$metric & is.finite(X$val$sleap) & is.finite(X$val$boris), , drop = FALSE]
   v$title <- CT_VAL$title[match(v$metric, CT_VAL$metric)]; v$block <- CT_VAL$block[match(v$metric, CT_VAL$metric)]
-  a <- X$agree[match(CT_VAL$metric, X$agree$metric), c("metric", "n", "pearson_r", "ccc")]
+  a <- X$agree[match(CT_VAL$metric, X$agree$metric), c("metric", "n", "pearson_r", "ccc", "calibrated_on_these_animals")]
   a$title <- CT_VAL$title; a$block <- CT_VAL$block
   list(points = v, agree = a)
 }
@@ -327,13 +327,22 @@ ct_validation_block <- function(X, block, ncol, x_title = NULL, y_title = NULL) 
   P <- X$P; T <- P$typography; V <- ct_validation_data(X)
   lev <- CT_VAL$title[CT_VAL$block == block]
   pts <- V$points[V$points$block == block, ]; pts$panel <- factor(pts$title, lev)
-  ann <- V$agree[V$agree$block == block, ]; ann$panel <- factor(ann$title, lev); ann$txt <- sprintf("r = %.2f", ann$pearson_r)
+  ann <- V$agree[V$agree$block == block, ]; ann$panel <- factor(ann$title, lev)
+  ann$txt <- sprintf("r = %.2f\nCCC = %.2f", ann$pearson_r, ann$ccc)
+  # measures whose settings were chosen on these animals (a calibration fit) in the palette's caveat tone
+  pts$tuned <- ann$calibrated_on_these_animals[match(pts$title, ann$title)] %in% TRUE
   mirror <- data.frame(panel = pts$panel, boris = pts$sleap, sleap = pts$boris)   # same range on both axes
+  rng <- do.call(rbind, lapply(split(c(pts$sleap, pts$boris), rep(as.character(pts$panel), 2)), range))
+  ann$x <- rng[as.character(ann$panel), 1] + .02 * (rng[as.character(ann$panel), 2] - rng[as.character(ann$panel), 1])
+  ann$y <- rng[as.character(ann$panel), 2]                                         # top left of the shared range
   ggplot2::ggplot(pts, ggplot2::aes(boris, sleap)) +
     ggplot2::geom_blank(data = mirror) +
     ggplot2::geom_abline(slope = 1, intercept = 0, linetype = "22", linewidth = P$line$reference_pt * .75, colour = "grey55") +
-    ggplot2::geom_point(shape = 16, size = CT_PT, alpha = .75, colour = CT_MEAN) +
-    ggplot2::geom_text(data = ann, ggplot2::aes(x = -Inf, y = Inf, label = txt), inherit.aes = FALSE, hjust = -.3, vjust = 1.5, size = ct_tx(T$annotation_pt), family = T$family) +
+    ggplot2::geom_point(ggplot2::aes(colour = tuned), shape = 16, size = CT_PT, alpha = .8) +
+    ggplot2::scale_colour_manual(values = c(`FALSE` = P$evidence$supported, `TRUE` = P$claimability$claimable_with_caveat), guide = "none") +
+    ggplot2::geom_label(data = ann, ggplot2::aes(x = x, y = y, label = txt), inherit.aes = FALSE, hjust = 0, vjust = 1, lineheight = .95,
+                        size = ct_tx(T$annotation_pt), family = T$family, fill = "white", alpha = .85, label.size = 0,
+                        label.padding = grid::unit(.6, "pt")) +
     ggplot2::scale_x_continuous(labels = ct_num, n.breaks = 4) + ggplot2::scale_y_continuous(labels = ct_num) +
     ggplot2::facet_wrap(~panel, ncol = ncol, scales = "free") + ggplot2::labs(x = x_title, y = y_title, title = block) + ct_theme(P) +
     ggplot2::theme(aspect.ratio = 1)
