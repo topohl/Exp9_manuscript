@@ -149,11 +149,11 @@ fe <- ggplot(G[is.finite(radius)], aes(batch, radius, colour = cup)) +
   scale_colour_manual(values = c(left = QUIET, right = INK), name = "Cup") + scale_y_continuous(limits = c(2, 5.5)) +
   facet_grid(. ~ sex, scales = "free_x", space = "free_x") + labs(x = NULL, y = "Apparent cup radius (cm)") + th + lgd
 
-# the repair as released plus what its head check changes; then the restoration on top
+# the repair as released plus what its head check and pose change; then the restoration on top
 rc <- head[rec, on = .(Code, phase), nomatch = 0]; stopifnot(nrow(rc) == 348)
 ch <- rbind(rc[, .(Code, phase, step = "Landmark repair", change = (novel_after_s + familiar_after_s) - (novel_before_s + familiar_before_s) +
-                     (left_head_check + right_head_check) - (left_released + right_released))],
-            head[, .(Code, phase, step = "Head length restored", change = (left_final + right_final) - (left_head_check + right_head_check))])
+                     (left_repaired + right_repaired) - (left_released + right_released))],
+            head[, .(Code, phase, step = "Head length restored", change = (left_final + right_final) - (left_repaired + right_repaired))])
 ch <- meta[ch, on = "Code"]; ch[, `:=`(step = factor(step, c("Landmark repair", "Head length restored")), Group = factor(Group, c("CON", "RES", "SUS")))]
 SD1$f_contact_change <- ch[, .(step, Code, phase, Sex, Group, change_s = change)]
 ff <- ggplot(ch, aes(Group, change, colour = Group)) + geom_hline(yintercept = 0, linewidth = P$line$reference_pt, colour = "grey55") +
