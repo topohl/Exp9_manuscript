@@ -72,9 +72,9 @@ nose <- rep[landmark == "nose"]; body <- rep[landmark == "bodycentre"]
 pct <- function(x) { p <- 100 * x / total_s; fifelse(p < .01, "<0.01%", sprintf("%.2f%%", p)) }
 steps <- data.table(
   step = c("Pose\nestimation", "Outside\nthe arena", "Skeleton\ncheck", "Rebuild", "Bridge\ngaps", "On top of\na cup", "Short\nhead", "Contact"),
-  detail = c("11 body\nlandmarks", "nose\nremoved", "nose\nremoved", "nose, body centre\nfrom neighbours", "up to\n0.2 s", "not\ncontact",
-             "restored to\nmedian length", "nose within\n6 cm"),
-  seconds = c(total_s, sum(nose$outside_s), sum(nose$flagged_s), sum(nose$reconstructed_s) + sum(body$reconstructed_s),
+  detail = c("11 body\nlandmarks", "nose\nremoved", "nose\nremoved", sprintf("from the head;\n%s s refused", format(round(sum(head$nose_refused_s)), big.mark = ",")),
+             "up to\n0.2 s", "not\ncontact", "restored to\nmedian length", "nose within\n6 cm"),
+  seconds = c(total_s, sum(nose$outside_s), sum(nose$flagged_s), sum(head$nose_rebuilt_s) + sum(body$reconstructed_s),
               sum(rel$interpolated_time_s), sum(rec$on_cup_s), sum(head$nose_restored_s), NA))
 steps[, amount := fifelse(is.na(seconds), "", sprintf("%s s\n(%s)", format(round(seconds), big.mark = ","), pct(seconds)))]
 steps[1, amount := sprintf("%d recordings\n%.1f h", nrow(rec), seconds / 3600)]
@@ -99,9 +99,10 @@ still <- function(file, title) {
 key <- ggplot() +
   annotate("point", x = 0, y = 0, shape = 16, size = 1.6, colour = OV$tracked) +
   annotate("point", x = 3.2, y = 0, shape = 1, size = 2.2, stroke = .7, colour = OV$analysed) +
-  annotate("point", x = 6.9, y = 0, shape = 3, size = 1.6, colour = "grey30") +
-  annotate("text", x = c(.3, 3.5, 7.2), y = 0, hjust = 0, size = tx(T$legend_text_pt), family = T$family,
-           label = c("as tracked", "as analysed", "cup point, 6-cm contact distance")) +
+  annotate("point", x = 6.9, y = 0, shape = 0, size = 1.3, stroke = .5, colour = "grey30") +
+  annotate("point", x = 8.9, y = 0, shape = 3, size = 1.6, colour = "grey30") +
+  annotate("text", x = c(.3, 3.5, 7.2, 9.2), y = 0, hjust = 0, size = tx(T$legend_text_pt), family = T$family,
+           label = c("nose as tracked", "as analysed", "ears", "cup point, 6-cm contact distance")) +
   coord_cartesian(xlim = c(-.3, 14), ylim = c(-1, 1)) + theme_void()
 st <- fread(IN$stills)
 SD1$b_stills <- st[, .(still, kind, batch, Code, phase, frame, nose_status, head_ratio, tracked_x, tracked_y, used_x, used_y, cup_x, cup_y, px_per_cm,
@@ -128,7 +129,7 @@ fc <- ggplot(Bs, aes(N, marker, fill = calls)) + geom_col(width = .65, position 
   scale_x_continuous(expand = c(0, 0)) + facet_wrap(~ set, ncol = 1, scales = "free") + labs(x = "Frames", y = NULL) + th + lgd +
   theme(axis.line.y = element_blank(), axis.ticks.y = element_blank(), legend.direction = "vertical", legend.position = "right")
 
-D <- rbind(rec[, .(batch, phase, Code, value = nose_rebuilt_s, step = "Nose rebuilt (repair)")],
+D <- rbind(head[, .(batch, phase, Code, value = nose_rebuilt_s, step = "Nose rebuilt (repair)")],
            head[, .(batch, phase, Code, value = nose_restored_s, step = "Nose restored (short head)")])
 D <- meta[D, on = "Code"]; stopifnot(!anyNA(D$sex))
 SD1$d_per_recording <- D[, .(step, batch, phase, Code, Sex, Group, seconds = value)]
@@ -148,8 +149,11 @@ fe <- ggplot(G[is.finite(radius)], aes(batch, radius, colour = cup)) +
   scale_colour_manual(values = c(left = QUIET, right = INK), name = "Cup") + scale_y_continuous(limits = c(2, 5.5)) +
   facet_grid(. ~ sex, scales = "free_x", space = "free_x") + labs(x = NULL, y = "Apparent cup radius (cm)") + th + lgd
 
-ch <- rbind(rec[, .(Code, phase, step = "Landmark repair", change = (novel_after_s + familiar_after_s) - (novel_before_s + familiar_before_s))],
-            head[, .(Code, phase, step = "Head length restored", change = (left_after + right_after) - (left_before + right_before))])
+# the repair as released plus what its head check changes; then the restoration on top
+rc <- head[rec, on = .(Code, phase), nomatch = 0]; stopifnot(nrow(rc) == 348)
+ch <- rbind(rc[, .(Code, phase, step = "Landmark repair", change = (novel_after_s + familiar_after_s) - (novel_before_s + familiar_before_s) +
+                     (left_head_check + right_head_check) - (left_released + right_released))],
+            head[, .(Code, phase, step = "Head length restored", change = (left_final + right_final) - (left_head_check + right_head_check))])
 ch <- meta[ch, on = "Code"]; ch[, `:=`(step = factor(step, c("Landmark repair", "Head length restored")), Group = factor(Group, c("CON", "RES", "SUS")))]
 SD1$f_contact_change <- ch[, .(step, Code, phase, Sex, Group, change_s = change)]
 ff <- ggplot(ch, aes(Group, change, colour = Group)) + geom_hline(yintercept = 0, linewidth = P$line$reference_pt, colour = "grey55") +
