@@ -40,7 +40,7 @@
 "values","OR568","Female","B4","SIS","RES","epm_open_pct",19.3444444444444,,,,
 "values","00654","Female","B6","SIS","RES","epm_open_pct",21.8666666666667,,,,
 "values","00656","Female","B6","SIS","SUS","epm_open_pct",32.3555555555556,,,,
-"values","00662","Female","B6","SIS","SUS","epm_open_pct",26.9156965587821,,,,
+"values","00662","Female","B6","SIS","SUS","epm_open_pct",23.4666666666667,,,,
 "values","00663","Female","B6","SIS","SUS","epm_open_pct",36.6,,,,
 "values","00675","Female","B6","SIS","RES","epm_open_pct",17.4111111111111,,,,
 "values","00676","Female","B6","SIS","RES","epm_open_pct",21.5888888888889,,,,
@@ -303,7 +303,7 @@
 "values","OQ771","Male","B1","SIS","SUS","epm_open_pct",30.7222222222222,,,,
 "values","OQ772","Male","B1","SIS","RES","epm_open_pct",11.6444444444444,,,,
 "values","OQ773","Male","B1","SIS","RES","epm_open_pct",10.1777777777778,,,,
-"values","OR104","Male","B2","SIS","RES","epm_open_pct",16.8,,,,
+"values","OR104","Male","B2","SIS","RES","epm_open_pct",13.75234082397,,,,
 "values","OR105","Male","B2","SIS","RES","epm_open_pct",24.7444444444444,,,,
 "values","OR106","Male","B2","SIS","RES","epm_open_pct",24.3333333333333,,,,
 "values","OR111","Male","B2","SIS","SUS","epm_open_pct",32.1333333333333,,,,
@@ -578,9 +578,9 @@
 "values","OR628","Male","B5","SIS","SUS","soc2_pref",0.466516389593312,,,,
 "values","OR629","Male","B5","SIS","RES","soc2_pref",0.760805084745763,,,,
 "values","OR630","Male","B5","SIS","RES","soc2_pref",0.434806629834253,,,,
-"group_means",,"Female",,,"CON","epm_open_pct",,12,15.975466258073,11.7939712544365,20.1569612617095
-"group_means",,"Female",,,"RES","epm_open_pct",,27,17.9729895646506,15.1328493175574,20.8131298117437
-"group_means",,"Female",,,"SUS","epm_open_pct",,19,22.268423143859,18.8247876620854,25.7120586256326
+"group_means",,"Female",,,"CON","epm_open_pct",,12,15.975466258073,11.8012020302021,20.1497304859439
+"group_means",,"Female",,,"RES","epm_open_pct",,27,18.0029978291814,15.1677688440297,20.8382268143331
+"group_means",,"Female",,,"SUS","epm_open_pct",,19,22.038679870611,18.6009992341656,25.4763605070564
 "group_means",,"Female",,,"CON","oft_centre_pct",,10,8.32983060403064,5.80962162544631,10.850039582615
 "group_means",,"Female",,,"RES","oft_centre_pct",,26,8.10318306773036,6.49743399257872,9.708932142882
 "group_means",,"Female",,,"SUS","oft_centre_pct",,18,6.62575602167237,4.69323482701378,8.55827721633097
@@ -593,9 +593,9 @@
 "group_means",,"Female",,,"CON","soc2_pref",,11,0.274863105640839,0.136470615454136,0.413255595827541
 "group_means",,"Female",,,"RES","soc2_pref",,27,0.218980402539007,0.12908787355241,0.308872931525604
 "group_means",,"Female",,,"SUS","soc2_pref",,19,0.178268639964807,0.0692090251772883,0.287328254752325
-"group_means",,"Male",,,"CON","epm_open_pct",,12,16.8579387346481,12.6817743368516,21.0341031324446
-"group_means",,"Male",,,"RES","epm_open_pct",,29,19.8609350968601,17.0995125736902,22.62235762003
-"group_means",,"Male",,,"SUS","epm_open_pct",,18,21.1527860587506,17.6155895629525,24.6899825545486
+"group_means",,"Male",,,"CON","epm_open_pct",,12,16.8579387346481,12.6452760137409,21.0706014555553
+"group_means",,"Male",,,"RES","epm_open_pct",,29,19.7759586085198,16.9904021476273,22.5615150694124
+"group_means",,"Male",,,"SUS","epm_open_pct",,18,21.1228185048914,17.5547080583212,24.6909289514616
 "group_means",,"Male",,,"CON","oft_centre_pct",,12,7.44711661316917,5.61185991963793,9.28237330670042
 "group_means",,"Male",,,"RES","oft_centre_pct",,29,8.54739177599284,7.33385737299147,9.76092617899421
 "group_means",,"Male",,,"SUS","oft_centre_pct",,18,7.60669543657776,6.0522394988101,9.16115137434542
