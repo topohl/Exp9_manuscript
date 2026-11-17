@@ -1108,8 +1108,9 @@ hf_input_territories <- function(panel, svg_path, csv_path, w_mm, h_mm) {
     "comparisons); the per-animal P columns are descriptive (rank of d among the animal's random sets; class-label ",
     "permutation of d(pre) - d(post)); replication_comparison rows: stressed animals with a complete ten-lamina profile ",
     "(n = ", paste(n_rep, collapse = "/"), "), BH separately; sensitivity rows: post hoc analyses (lamina-label permutation, ",
-    "cross-host pairs, without the shared DG pair, laminar-SD-matched null, without GABAergic-terminal proteins, left-out ",
-    "animal re-entered); protein_contrast rows: control-animal mean territory contrast of every synaptic protein ",
+    "cross-host pairs, without the shared DG pair, laminar-SD-matched null, without GABAergic-terminal proteins, ",
+    if (any(grepl("strict carry-over rule", sv$analysis, fixed = TRUE))) "strict DG po carry-over rule" else
+      "left-out animal re-entered", "); protein_contrast rows: control-animal mean territory contrast of every synaptic protein ",
     "(descriptive)")
   write_csv_safe(out, csv_path)
   hv_save_panel(p, svg_path, w_mm, h_mm)
@@ -1140,8 +1141,10 @@ hf_afferent_sources <- function(panel, svg_path, csv_path, w_mm, h_mm) {
   ct <- dep("afferent_source_contrasts")
   members <- dep("afferent_source_sets")
   sc <- sc[sc$group %in% grp, , drop = FALSE]
+  # primary rows only in the figure; post hoc sensitivity rows (column sensitivity, from 2026-11-16) go to the source data
   ct_all <- ct
-  ct <- ct[ct$animal_set == paste(grp, collapse = "+"), , drop = FALSE]
+  primary <- if ("sensitivity" %in% names(ct)) ct$sensitivity %in% "none" else rep(TRUE, nrow(ct))
+  ct <- ct[primary & ct$animal_set == paste(grp, collapse = "+"), , drop = FALSE]
   n_an <- length(unique(sc$AnimalID))
   if (!nrow(sc) || any(ct$n_animals != n_an)) stop("hf_afferent_sources: scores and contrasts disagree", call. = FALSE)
   sc$excess <- sc$score - sc$null_mean
@@ -1203,10 +1206,11 @@ hf_afferent_sources <- function(panel, svg_path, csv_path, w_mm, h_mm) {
   tl$origin_label <- unname(rows[tl$origin_class])
   tl$predicted_target <- paste(tl$origin_class, tl$lamina) %in% paste(pred$origin_class, pred$lamina)
   tl$row_type <- "tile"
-  cc <- ct_all[, c("animal_set", "origin_class", "minus_class", "origin_label", "lamina_a", "lamina_b", "expectation", "estimate", "std_error",
-                   "ci_low", "ci_high", "df", "t_value", "p_value", "p_adjust", "n_animals", "animals_positive", "n_proteins",
-                   "animals", "method")]
-  cc$row_type <- ifelse(cc$animal_set == paste(grp, collapse = "+"), "contrast", "replication_contrast")
+  cc <- ct_all[, intersect(c("animal_set", "origin_class", "minus_class", "origin_label", "lamina_a", "lamina_b", "expectation",
+                             "estimate", "std_error", "ci_low", "ci_high", "df", "t_value", "p_value", "p_adjust", "n_animals",
+                             "animals_positive", "n_proteins", "animals", "sensitivity", "method"), names(ct_all))]
+  cc$row_type <- ifelse(!primary, "sensitivity_contrast",
+                        ifelse(cc$animal_set == paste(grp, collapse = "+"), "contrast", "replication_contrast"))
   out <- tl[, c("origin_class", "origin_label", "lamina", "excess", "predicted_target", "row_type")]
   # the values behind each tile (control animals) and the class members, as computed in pRoteomics
   at <- sc[, c("AnimalID", "origin_class", "origin_label", "lamina", "n_proteins", "score", "null_mean", "excess")]
@@ -1218,15 +1222,16 @@ hf_afferent_sources <- function(panel, svg_path, csv_path, w_mm, h_mm) {
   out$group <- ifelse(is.na(out$animal_set), paste(grp, collapse = "+"), out$animal_set)
   out$group[out$row_type == "class_member"] <- NA
   out$animal_set <- NULL
-  n_rep <- unique(ct_all$n_animals[ct_all$animal_set != paste(grp, collapse = "+")])
+  n_rep <- unique(ct_all$n_animals[primary & ct_all$animal_set != paste(grp, collapse = "+")])
   out$legend_text_moved <- paste0(
     "control animals only (n = ", n_an, "); proteins grouped by the cell type whose mRNA they are enriched in (whole-mouse-brain ",
     "10x reference, other animals; class_member rows, thresholds in Methods); tile: mean over animals of the class score ",
     "minus the abundance-matched random-set score (animal_tile rows: the control animals' values); outlined: the target ",
     "lamina of each pre-declared afferent contrast (perforant path, Schaffer collaterals, mossy fibres); contrast rows: ",
     "one-sample t test over animals, BH over the 8 pre-declared contrasts; replication_contrast rows: stressed animals with ",
-    "a complete ten-lamina profile (n = ", paste(n_rep, collapse = "/"), "), BH separately; full colour beyond ",
-    intToUtf8(0xb1), lim, " (uncapped values here)")
+    "a complete ten-lamina profile (n = ", paste(n_rep, collapse = "/"), "), BH separately; ",
+    if (!all(primary)) "sensitivity_contrast rows: post hoc, strict DG po carry-over rule (pRoteomics); " else "",
+    "full colour beyond ", intToUtf8(0xb1), lim, " (uncapped values here)")
   write_csv_safe(out, csv_path)
   hv_save_panel(p, svg_path, w_mm, h_mm)
   invisible(list(status = "ok"))
@@ -1250,8 +1255,10 @@ hf_inhibitory_share <- function(panel, svg_path, csv_path, w_mm, h_mm) {
   if (length(f) != 1L) stop("hf_inhibitory_share: input inhibitory_share_contrasts not declared once", call. = FALSE)
   ct <- hv_read_csv(repo_path(f))
   an <- an[an$group %in% grp, , drop = FALSE]
+  # primary rows only in the figure; post hoc sensitivity rows (column sensitivity, from 2026-11-16) go to the source data
   ct_all <- ct
-  ct <- ct[ct$group %in% paste(grp, collapse = "+"), , drop = FALSE]
+  primary <- if ("sensitivity" %in% names(ct)) ct$sensitivity %in% "none" else rep(TRUE, nrow(ct))
+  ct <- ct[primary & ct$group %in% paste(grp, collapse = "+"), , drop = FALSE]
   if (any(ct$n_animals != length(unique(an$AnimalID)))) stop("hf_inhibitory_share: animals disagree", call. = FALSE)
   lam <- c("CA1_so", "CA1_sr", "CA1_slm", "CA2_so", "CA2_sr", "CA2_slm", "CA3_so", "CA3_sr", "DG_mo", "DG_po")
   reg <- sub("_.*", "", lam)
@@ -1310,8 +1317,9 @@ hf_inhibitory_share <- function(panel, svg_path, csv_path, w_mm, h_mm) {
   cc <- ct_all[, intersect(c("group", "lamina_a", "lamina_b", "comparison_type", "estimate", "std_error", "ci_low",
                              "ci_high", "df", "t_value", "p_value", "p_adjust", "n_animals", "animals_positive",
                              "estimate_gad2_vgat_only", "pooled_std_error", "pooled_df", "pooled_p_value",
-                             "pooled_p_adjust", "animals", "method"), names(ct_all))]
-  cc$row_type <- ifelse(cc$group == paste(grp, collapse = "+"), "lamina_comparison", "replication_lamina_comparison")
+                             "pooled_p_adjust", "animals", "sensitivity", "method"), names(ct_all))]
+  cc$row_type <- ifelse(!primary, "sensitivity_lamina_comparison",
+                        ifelse(cc$group == paste(grp, collapse = "+"), "lamina_comparison", "replication_lamina_comparison"))
   all_cols <- union(names(out), names(cc))
   out[setdiff(all_cols, names(out))] <- NA
   cc[setdiff(all_cols, names(cc))] <- NA
@@ -1322,7 +1330,9 @@ hf_inhibitory_share <- function(panel, svg_path, csv_path, w_mm, h_mm) {
     "ten laminae; bar: mean; brackets: comparisons with BH-adjusted P < 0.05 (paired t over the control animals, BH over ",
     "the ", nrow(ct), " pre-declared pairs); all pairs, the stressed-animal replication (every stressed animal with both ",
     "laminae of a pair; animals named), a pooled-error sensitivity, GAD2 + VGAT only and VGLUT2 relative to VGLUT1 ",
-    "(gad2_vgat_share_log2, vglut2_minus_vglut1_log2; animal rows) in the source data")
+    "(gad2_vgat_share_log2, vglut2_minus_vglut1_log2; animal rows) in the source data",
+    if (!all(primary)) paste0("; sensitivity_lamina_comparison rows: post hoc, DG mo - po under the strict DG po carry-over ",
+                              "rule and with the matching DG mo hemisphere") else "")
   write_csv_safe(out, csv_path)
   hv_save_panel(p, svg_path, w_mm, h_mm)
   invisible(list(status = "ok"))
