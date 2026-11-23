@@ -432,6 +432,7 @@ test_that("the outputs exist, are authored at their boxes and equal the receipt"
   # the receipt lists every file the generation wrote, and nothing else
   roots <- file.path("results", c("figures", "source_data", "reports", "logs"), "manuscript_candidates", GEN)
   on_disk <- unlist(lapply(roots, function(r) file.path(r, list.files(repo(r), recursive = TRUE))))
+  on_disk <- on_disk[!tolower(basename(on_disk)) %in% c("thumbs.db", "desktop.ini", ".ds_store")]   # files the OS writes
   expect_setequal(on_disk, c(rc$path, file.path("results", "reports", "manuscript_candidates", GEN, "RECEIPT.csv")))
   # per candidate: every contract panel, the assembled SVG/PNG/PDF and the manifests
   for (k in KEYS) {
