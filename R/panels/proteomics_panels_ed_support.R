@@ -496,10 +496,19 @@ s5_ed_network_distance <- function(panel, svg_path, csv_path, w_mm, h_mm) {
   d$test_statistic <- nt$statistic[match(as.character(d$dataset), nt$dataset)]
   d$observed_statistic <- nt$observed[match(as.character(d$dataset), nt$dataset)]
   d$n_assignments <- nt$n_assignments[match(as.character(d$dataset), nt$dataset)]
+  # check (2026-11-23): distances and P from the networks of every acquisition (DG po carry-over acquisitions kept)
+  ckd <- hs_input(panel, "animal_network_distance_from_CON_all_acquisitions")
+  ckt <- hs_input(panel, "network_global_multivariate_test_all_acquisitions")
+  d$distance_all_acquisitions <- ckd$distance_from_CON_centroid[
+    match(paste(d$dataset, d$AnimalID), paste(ckd$dataset, ckd$AnimalID))]
+  d$exact_permutation_p_all_acquisitions <- ckt$exact_p[match(as.character(d$dataset), ckt$dataset)]
+  if (anyNA(d$distance_all_acquisitions) || anyNA(d$exact_permutation_p_all_acquisitions))
+    stop("s5_ed_network_distance: the all-acquisition check does not cover every animal", call. = FALSE)
   d$reading <- paste0("each point is one animal-level network replicate; CON ",
                       "animals use a leave-one-CON-out centroid so no animal ",
                       "is compared against a centroid containing itself; ",
-                      "group means are shown without an inferential claim")
+                      "group means are shown without an inferential claim; DG po acquisitions with granule-cell ",
+                      "carry-over left out as in Fig. 2j-l (*_all_acquisitions: check with every acquisition)")
   write_csv_safe(d, csv_path)
   hv_save_panel(p, svg_path, w_mm, h_mm)
   invisible(list(status = "ok"))

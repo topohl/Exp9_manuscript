@@ -656,7 +656,9 @@ ED_DEFAULT_LEGEND <- list(
           max(abs(v)) <= hv_diverging_limit("correlation"))
         "inside which every value of the panel lies" else
         "and a value beyond it takes full colour"
-    }), "; the omitted diagonal is grey. ", DESCRIPTIVE),
+    }), "; the omitted diagonal is grey. DG po acquisitions with granule-cell carry-over were left out as in ",
+    "Fig. 2j (in the control animals one, A129 right); the source data also give the medians from every ",
+    "acquisition. ", DESCRIPTIVE),
   v9_ed_network_distance = paste0(
     "Animal-level network distance from the CON consensus. For each CON ",
     "animal the distance was computed to a LEAVE-ONE-CON-ANIMAL-OUT ",
@@ -666,7 +668,9 @@ ED_DEFAULT_LEGEND <- list(
     "Each facet prints the exact whole-network permutation P over all 560 assignments of the eight animals to ",
     "groups of three CON, three RES and two SUS (smallest attainable P 0.0036); the statistic is a symmetric ",
     "three-group centroid deviation and does not use the CON consensus. No ",
-    "whole-network group difference was detected."),
+    "whole-network group difference was detected. DG po acquisitions with granule-cell carry-over were left out ",
+    "as in Fig. 2j (five right-hemisphere acquisitions, of one CON, two RES and two SUS animals); with every ",
+    "acquisition the neuropil P is also 0.69 (source data)."),
   v9_ed_nulls = paste0(
     "Exact whole-network permutation over animal labels, with the smallest ",
     "attainable p shown so the null is informative rather than merely ",

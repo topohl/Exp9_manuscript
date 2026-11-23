@@ -653,6 +653,8 @@ panels:
       CON molecular-similarity matrices with facet width proportional to unit
       count; that this is not connectivity is stated in the legend.
     primary_source: results/tables/11_spatial_systems/networks/CON_spatial_molecular_similarity_matrix.csv
+    input_dependencies:
+      - results/tables/11_spatial_systems/networks/CON_spatial_molecular_similarity_matrix_all_acquisitions.csv
   - id: v9_ed_network_distance
     renderer: s5_ed_network_distance
     role: network_replicates
@@ -665,6 +667,8 @@ panels:
     primary_source: results/tables/11_spatial_systems/networks/animal_network_distance_from_CON.csv
     input_dependencies:
       - results/tables/11_spatial_systems/networks/network_global_multivariate_test.csv
+      - results/tables/11_spatial_systems/networks/animal_network_distance_from_CON_all_acquisitions.csv
+      - results/tables/11_spatial_systems/networks/network_global_multivariate_test_all_acquisitions.csv
   - id: v9_ed_nulls
     renderer: f9_ed_nulls
     role: network_null

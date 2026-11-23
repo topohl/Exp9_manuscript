@@ -568,9 +568,19 @@ f9_ed_similarity <- function(panel, svg_path, csv_path, w_mm, h_mm) {
       plot.margin = ggplot2::margin(0.5, 1, 0.5, 1, "mm"))
   out <- tile[, c("dataset", "unit_row", "unit_col", "v")]
   names(out)[4] <- "median_similarity"
+  # check (2026-11-23): the same medians from the networks of every acquisition (DG po carry-over acquisitions kept)
+  ck <- hs_input(panel, "CON_spatial_molecular_similarity_matrix_all_acquisitions")
+  ck$a <- sg_resolve_unit(ck$node_a, ck$dataset)
+  ck$b <- sg_resolve_unit(ck$node_b, ck$dataset)
+  ck_key <- c(paste(ck$dataset, ck$a, ck$b), paste(ck$dataset, ck$b, ck$a))
+  out$median_similarity_all_acquisitions <- c(ck$median_similarity, ck$median_similarity)[
+    match(paste(out$dataset, out$unit_row, out$unit_col), ck_key)]
+  if (anyNA(out$median_similarity_all_acquisitions))
+    stop("f9_ed_similarity: the all-acquisition check does not cover every cell", call. = FALSE)
   out$reading <- paste0(
     "similarity between spatial proteomic profiles, NOT anatomical ",
-    "connectivity; one cell is the same physical square in all three blocks")
+    "connectivity; one cell is the same physical square in all three blocks; DG po acquisitions with ",
+    "granule-cell carry-over left out as in Fig. 2j-l (median_similarity_all_acquisitions: check with every acquisition)")
   out$colour_limit <- hv_diverging_limit("correlation")   # the limit drawn
   write_csv_safe(out, csv_path)
   hv_save_panel(p, svg_path, w_mm, h_mm)
