@@ -41,7 +41,8 @@ testthat::test_that("2j deposits animals, tests, replication, sensitivity analys
 testthat::test_that("2k deposits tiles, the animal values behind them, contrasts, replication and class members", {
   d <- read_sd("k")
   testthat::expect_setequal(unique(d$row_type),
-                            c("tile", "animal_tile", "contrast", "replication_contrast", "class_member"))
+                            c("tile", "animal_tile", "contrast", "replication_contrast", "class_member",
+                              "sensitivity_contrast"))   # the strict DG po carry-over rule (eight-animal tree)
   check_animals(d, "contrast", "replication_contrast")
   tiles <- d[d$row_type == "tile", , drop = FALSE]
   at <- d[d$row_type == "animal_tile", , drop = FALSE]
@@ -52,7 +53,8 @@ testthat::test_that("2k deposits tiles, the animal values behind them, contrasts
 
 testthat::test_that("2l deposits the VGLUT2 and GAD2 + VGAT columns its legend names, and the replication", {
   d <- read_sd("l")
-  testthat::expect_setequal(unique(d$row_type), c("animal_lamina", "lamina_comparison", "replication_lamina_comparison"))
+  testthat::expect_setequal(unique(d$row_type), c("animal_lamina", "lamina_comparison", "replication_lamina_comparison",
+                                                  "sensitivity_lamina_comparison"))
   testthat::expect_true(all(c("gad2_vgat_share_log2", "vglut2_minus_vglut1_log2", "vglut2_acquisitions_observed",
                               "estimate_gad2_vgat_only") %in% names(d)))
   check_animals(d, "lamina_comparison", "replication_lamina_comparison")

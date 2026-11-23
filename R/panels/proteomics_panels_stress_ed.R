@@ -1,7 +1,7 @@
 # Extended Data panels of the stress analyses added on 2026-10-29 (pRoteomics test_stress_exposure,
 # test_unit_specificity, compare_external_stress_studies): published stress datasets against ours, the agreement
 # of the published datasets with each other, the CA2 microglia ratio of stress exposure, the unit specificity of
-# the CA2 SLM SUS-RES effect and the post hoc Npy lead.
+# the CA2 SLM SUS-RES effect. (The post hoc Npy lead, panel e, was dropped on 2026-11-22.)
 #
 # DOWNSTREAM ONLY. These read the statistics computed in pRoteomics; no model, no test, no p-value here.
 
@@ -43,7 +43,7 @@ hf_ed_external_concordance <- function(panel, svg_path, csv_path, w_mm, h_mm) {
   k <- stats::ave(sg$mean_rho, sg$level, sg$contrast, FUN = function(v) rank(v, ties.method = "first"))
   n <- stats::ave(sg$mean_rho, sg$level, sg$contrast, FUN = length)
   sg$yj <- sg$y + (k - (n + 1) / 2) / pmax(n, 1) * 0.5
-  om$label <- paste0("italic(P)*'=", hs_p(om$p_all_1680), "'")
+  om$label <- paste0("italic(P)*'=", hs_p(om$p_contrast_specific), "'")   # the P the BH is over (2026-11-22)
   xr <- tapply(c(sg$mean_rho, om$null_q95), c(as.character(sg$facet), as.character(om$facet)), function(v) max(abs(v)))
   om$xlab <- xr[as.character(om$facet)] * 1.12
   p <- ggplot2::ggplot() +
@@ -69,18 +69,22 @@ hf_ed_external_concordance <- function(panel, svg_path, csv_path, w_mm, h_mm) {
   out <- rbind(
     data.frame(row_type = "signature", level = sg$level, contrast = sg$contrast, signature = sg$signature,
                signature_label = unname(HS_SIGNATURES[sg$signature]), n_signatures = NA_integer_, n_units = sg$n_units,
-               mean_rho = sg$mean_rho, null_median = sg$null_median, null_q95 = sg$null_q95, p_all_1680 = sg$p_all_1680,
+               mean_rho = sg$mean_rho, null_median = sg$null_median, null_q95 = sg$null_q95, p_all = sg$p_all,
+               n_relabellings = sg$n_relabellings, n_contrast_specific = sg$n_contrast_specific,
                p_contrast_specific = sg$p_contrast_specific, q_bh = sg$q_bh, stringsAsFactors = FALSE),
     data.frame(row_type = "mean_over_signatures", level = om$level, contrast = om$contrast, signature = om$signatures,
                signature_label = NA_character_, n_signatures = om$n_signatures, n_units = NA_integer_, mean_rho = om$mean_rho,
-               null_median = om$null_median, null_q95 = om$null_q95, p_all_1680 = om$p_all_1680,
+               null_median = om$null_median, null_q95 = om$null_q95, p_all = om$p_all,
+               n_relabellings = om$n_relabellings, n_contrast_specific = om$n_contrast_specific,
                p_contrast_specific = om$p_contrast_specific, q_bh = NA_real_, stringsAsFactors = FALSE))
   out$legend_text_moved <- paste0(
     "Spearman correlation of our per-unit t (Figure 3 model) with each published dataset's statistic over shared genes, ",
     "averaged over the units matched to that dataset; GO programmes: the same on GO biological-process term means; grey: ",
     "each published dataset; diamond: mean over the datasets with that contrast; tick: 95th percentile of the mean over all ",
-    "1,680 assignments of the nine animals to three groups of three; P: one-sided share of assignments at least as large ",
-    "(contrast-specific P with the third group fixed in the source data)")
+    "560 assignments of the eight animals to groups of the observed sizes (3 CON, 3 RES, 2 SUS); P: one-sided ",
+    "contrast-specific relabelling P, the share of relabellings of the two compared groups at least as large (SUS - RES ",
+    "and SUS - CON 10, smallest attainable P 0.1; RES - CON 20; stressed - CON all 560); q_bh: BH over signature x ",
+    "contrast within level on this P; p_all: the P over all 560 assignments")
   write_csv_safe(out, csv_path)
   hv_save_panel(p, svg_path, w_mm, h_mm)
   invisible(list(status = "ok"))
@@ -145,7 +149,8 @@ hf_ed_exposure_microglia <- function(panel, svg_path, csv_path, w_mm, h_mm) {
   gl <- c("CON", "RES", "SUS")
   am$x <- match(am$location, rois) + (match(am$group, gl) - 2) * 0.22
   k <- stats::ave(seq_len(nrow(am)), am$location, am$group, FUN = seq_along)
-  am$xj <- am$x + (k - 2) * 0.05
+  nk <- stats::ave(seq_len(nrow(am)), am$location, am$group, FUN = length)
+  am$xj <- am$x + (k - (nk + 1) / 2) * 0.05   # centred for any group size (two SUS animals)
   mn <- stats::aggregate(iba1_vs_homeostatic ~ location + group + x, data = am, FUN = mean)
   main <- ts[ts$comparison == "stressed_vs_con" & ts$acquisitions == "all" & ts$location %in% rois, , drop = FALSE]
   main$xpos <- match(main$location, rois)
@@ -180,9 +185,10 @@ hf_ed_exposure_microglia <- function(panel, svg_path, csv_path, w_mm, h_mm) {
   out <- rbind(out[, all_cols], tt[, all_cols])
   out$legend_text_moved <- paste0(
     "animal mean of within-acquisition log2 Aif1 minus mean log2 P2ry12, Csf1r (every protein observed in the acquisition); ",
-    "bars: group means; numbers: stressed (RES + SUS) minus CON with the exact permutation P over the 84 labellings of the ",
-    "nine animals (BH over the declared panel, left- and right-hemisphere and without-A765 checks, and SUS - RES in the ",
-    "source data); the ratio was seen in an earlier exploration of these animals, so it is not an independent confirmation")
+    "bars: group means; numbers: stressed (RES + SUS) minus CON with the exact permutation P over the 56 labellings of the ",
+    "eight animals (3 CON against 5 stressed; smallest attainable P 1/56) (BH over the declared panel, left- and ",
+    "right-hemisphere and without-A765 checks, and SUS - RES over 10 labellings in the source data); the ratio was seen ",
+    "in an earlier analysis of the same animals, so it is not an independent confirmation")
   write_csv_safe(out, csv_path)
   hv_save_panel(p, svg_path, w_mm, h_mm)
   invisible(list(status = "ok"))
@@ -223,73 +229,22 @@ hf_ed_ca2_specificity <- function(panel, svg_path, csv_path, w_mm, h_mm) {
   out <- d[, c("dataset", "kind", "comparison", "label", "effect", "n_proteins", "n_fdr_005", "n_fdr_010", "share_p_below_005",
                "prop_true_null", "animal_block_correlation")]
   out$row_type <- "contrast_summary"
-  cp$row_type <- "figure_3a_ca2_slm_protein"
+  rb <- hs_input(panel, "CA2_SLM_DAP_robustness")   # the robustness class of each Fig. 3a CA2 SLM protein (2026-11-23)
+  cp$CA2_SLM_robustness_class <- rb$CA2_SLM_robustness_class[match(cp$ProteinGroupID, rb$ProteinGroupID)]
+  if (nrow(cp) != nrow(rb) || anyNA(cp$CA2_SLM_robustness_class))
+    stop("hf_ed_ca2_specificity: the CA2 SLM proteins and the robustness audit do not match", call. = FALSE)
+  cp$row_type <- "figure_3a_ca2_slm_protein"   # name kept: stats_map (ED7d) joins on it
   all_cols <- union(names(out), names(cp))
   out[setdiff(all_cols, names(out))] <- NA; cp[setdiff(all_cols, names(cp))] <- NA
   out <- rbind(out[, all_cols], cp[, all_cols])
   out$legend_text_moved <- paste0(
     "one limma model per compartment over all units with the animal blocked (duplicateCorrelation); bars: proteins with BH ",
     "FDR < 0.05 for the SUS - RES (dark) or stressed - CON (light) difference of a unit alone or of a direct contrast between ",
-    "units (protein-level inference); the 28 CA2 SLM proteins of Fig. 3a with their estimates in the three CA2 SLM contrasts ",
+    "units (protein-level inference); the ", nrow(cp), " CA2 SLM proteins with SUS - RES FDR < 0.05 in the Figure 3 ",
+    "model (Fig. 3a), with their robustness class and their estimates in the three CA2 SLM contrasts ",
     "(figure_3a_ca2_slm_protein rows; BH within these proteins) in the source data")
   write_csv_safe(out, csv_path)
   hv_save_panel(p, svg_path, w_mm, h_mm)
   invisible(list(status = "ok"))
 }
 
-# e. Post hoc lead: Npy lower in the three susceptible animals
-hf_ed_npy_lead <- function(panel, svg_path, csv_path, w_mm, h_mm) {
-  fam <- hf_fam()
-  an <- hs_input(panel, "stress_exposure_npy_by_animal")
-  ts <- hs_input(panel, "stress_exposure_npy_tests")
-  units <- unique(an$unit[an$unit != "score over units"])
-  lab_unit <- function(u) ifelse(grepl("microglia$", u), sub("microglia$", " microglia", u),
-                                 paste(sub("^(CA[0-9]|DG).*$", "\\1", u), toupper(sub("^(CA[0-9]|DG)", "", u))))
-  xl <- c(units, "score over units")
-  an$x <- match(an$unit, xl) + ifelse(an$unit == "score over units", 0.6, 0) + (match(an$group, c("CON", "RES", "SUS")) - 2) * 0.2
-  k <- stats::ave(seq_len(nrow(an)), an$unit, an$group, FUN = seq_along)
-  an$xj <- an$x + (k - 2) * 0.05
-  sc <- an[an$unit == "score over units", , drop = FALSE]
-  mn <- stats::aggregate(official_centred ~ group + x, data = sc, FUN = mean)
-  t1 <- ts[ts$values == "official_centred" & ts$comparison == "SUS vs CON+RES", , drop = FALSE]
-  if (nrow(t1) != 1L) stop("hf_ed_npy_lead: SUS vs CON+RES test missing", call. = FALSE)
-  # the statistic only; the test (84 labellings) and its post hoc status are in the legend (legend_text_moved)
-  txt <- sprintf("SUS − others %s [%s, %s]\nP=%s",
-                 hs_num(t1$estimate), hs_num(t1$ci_low), hs_num(t1$ci_high), hs_p(t1$p_permutation))
-  xs <- c(seq_along(units), length(xl) + 0.6)
-  p <- ggplot2::ggplot(an, ggplot2::aes(xj, official_centred)) +
-    ggplot2::geom_hline(yintercept = 0, linewidth = hv_lw("reference_pt"), colour = "grey70") +
-    ggplot2::geom_vline(xintercept = length(units) + 0.8, linewidth = hv_lw("reference_pt"), colour = "grey80") +
-    ggplot2::geom_point(ggplot2::aes(colour = group), size = 0.9, stroke = 0) +
-    ggplot2::geom_segment(data = mn, ggplot2::aes(x = x - 0.08, xend = x + 0.08, y = official_centred, yend = official_centred,
-                                                  colour = group), inherit.aes = FALSE, linewidth = 0.45) +
-    ggplot2::annotate("text", x = length(units) + 1.6, y = max(an$official_centred), label = txt, hjust = 1, vjust = 1,
-                      lineheight = 0.9, family = fam, size = hf_sz(HF_MIN_PT), colour = "black") +
-    ggplot2::scale_colour_manual(values = hv_group_colours(), name = NULL) +
-    ggplot2::scale_x_continuous(breaks = xs, labels = c(lab_unit(units), "Score"), expand = ggplot2::expansion(add = 0.5)) +
-    ggplot2::scale_y_continuous(labels = hv_minus_labels, breaks = scales::breaks_pretty(4)) +
-    ggplot2::coord_cartesian(clip = "off") +
-    ggplot2::labs(x = NULL, y = "Npy, centred on the unit (log2)") +
-    hf_theme() +
-    ggplot2::theme(axis.text = ggplot2::element_text(size = HF_MIN_PT, colour = "black"),
-                   axis.title.y = ggplot2::element_text(size = HF_MIN_PT, colour = "black"),
-                   axis.ticks.x = ggplot2::element_blank(), legend.position = "top",
-                   legend.key.size = ggplot2::unit(2, "mm"), legend.margin = ggplot2::margin(0, 0, -1, 0, "mm"),
-                   plot.margin = ggplot2::margin(1, 1, 0.5, 0.5, "mm"))
-  out <- an[, c("protein", "unit", "AnimalID", "group", "official_value", "official_centred", "observed_value", "observed_centred")]
-  out$row_type <- ifelse(out$unit == "score over units", "animal_score", "animal_unit")
-  tt <- ts
-  tt$row_type <- "test"
-  all_cols <- union(names(out), names(tt))
-  out[setdiff(all_cols, names(out))] <- NA; tt[setdiff(all_cols, names(tt))] <- NA
-  out <- rbind(out[, all_cols], tt[, all_cols])
-  out$legend_text_moved <- paste0(
-    "Npy in the units where it is observed in every acquisition: animal-level value (Figure 3 matrices) centred on the ",
-    "unit's mean over the nine animals; score: mean over these units; selected after a probe of glucocorticoid and ",
-    "neuropeptide proteins (post hoc lead, not a confirmation); exact label tests (SUS vs the other six animals, 84 ",
-    "labellings; pairwise, 20), the observed-value version and the rank among all proteins observed in the same units ",
-    "in the source data")
-  write_csv_safe(out, csv_path)
-  hv_save_panel(p, svg_path, w_mm, h_mm)
-  invisible(list(status = "ok"))
-}

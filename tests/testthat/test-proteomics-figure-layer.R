@@ -64,12 +64,12 @@ testthat::test_that("acquisition count is never presented as biological n", {
   testthat::skip_if_not(!is.null(z), "figure_02 not built")
   testthat::expect_true(all(c("n_acquisitions_in_compartment",
                               "n_biological_replicates") %in% names(z)))
-  testthat::expect_identical(unique(z$n_biological_replicates), 9L)
+  testthat::expect_identical(unique(z$n_biological_replicates), 8L)
   testthat::expect_gt(sum(unique(z$n_acquisitions_in_compartment)), 9L)
   a <- rd(file.path(TAB, "final_panel_statistical_role_audit.csv"))
   d <- a[a$panel_id == "v9_depth", ]
   testthat::expect_true(grepl("acquisition", d$replicate_unit))
-  testthat::expect_true(grepl("9 animals", d$biological_n))
+  testthat::expect_true(grepl("8 animals", d$biological_n))
 })
 
 # ---- S32: F2e source data must retain uncapped values ---------------------
@@ -184,7 +184,11 @@ testthat::test_that("the three contrasts are stated to be algebraically related"
 testthat::test_that("pipeline language never reaches a reader", {
   # the stored classification KEY may keep its name; the displayed label may not
   testthat::expect_identical(unname(f9_qc_class_label("not_claimable_due_to_QC")),
-                             "QC-sensitive")
+                             "depth-sensitive")
+  testthat::expect_identical(unname(f9_qc_class_label("supported_but_QC_sensitive")),
+                             "imputation-sensitive")
+  testthat::expect_identical(unname(f9_qc_class_label("not_in_CA2_SLM_never_at_risk")), "not screened")
+  testthat::expect_false(any(grepl("claimable", f9_qc_class_labels, ignore.case = TRUE)))
   sup <- file.path(TAB, "supplementary")
   testthat::skip_if_not(dir.exists(sup), "supplementary tables not built")
   for (f in list.files(sup, "[.]csv$", full.names = TRUE)) {
@@ -235,8 +239,10 @@ testthat::test_that("the microglia burden and the CA2-SLM framing are unchanged"
   testthat::expect_identical(mg$canonical[mg$display == "CA1"], 0L)
   testthat::expect_identical(mg$canonical[mg$display == "CA2"], 3L)
   testthat::expect_identical(mg$canonical[mg$display == "CA3"], 0L)
-  testthat::expect_identical(z$canonical[z$unit == "CA2_slm"], 28L)
-  testthat::expect_identical(z$claimable[z$unit == "CA2_slm"], 6L)
+  testthat::expect_identical(z$canonical[z$unit == "CA2_slm"], 67L)
+  testthat::expect_identical(z$claimable[z$unit == "CA2_slm"], 11L)
+  # outside CA2 SLM nothing is screened: a unit with FDR-supported proteins has no qualified count
+  testthat::expect_true(all(is.na(z$claimable[z$unit != "CA2_slm" & z$canonical > 0L])))
 })
 
 # ---- S32: vector export and the 5 pt floor ------------------------------

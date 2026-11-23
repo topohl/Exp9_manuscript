@@ -38,7 +38,7 @@ testthat::test_that("the mitochondrial theme excludes glycolysis and keeps PDH a
   # The v3 exclusion rule, documented in docs/ATLAS_PROGRAM_SELECTION_AND_NAMING_RULES.md.
   # A stale 20-term version that included glycolytic terms exists in the project's
   # history and in one report; it must never come back through the data.
-  testthat::expect_identical(nrow(m), 16L)
+  testthat::expect_identical(nrow(m), 17L)   # eight animals add GO:0006123 (nine: 16)
   testthat::expect_false("GO:0006096" %in% m$GO_ID)
   testthat::expect_false(any(grepl("glycol", m$GO_description, ignore.case = TRUE)))
   testthat::expect_true("GO:0006086" %in% m$GO_ID)   # pyruvate decarboxylation
@@ -46,7 +46,7 @@ testthat::test_that("the mitochondrial theme excludes glycolysis and keeps PDH a
   testthat::expect_true("GO:0006119" %in% m$GO_ID)   # the OXPHOS exemplar term
 })
 
-testthat::test_that("the DAP source carries the audited QC status and the 37/28/6/15 arithmetic", {
+testthat::test_that("the DAP source carries the audited QC status: 97 FDR-supported, 67 audited in CA2 SLM, 30 not screened", {
   p <- repo_rel("results", "tables", "11_spatial_systems", "atlas",
                 "protein_spatial_cell_affinity.csv")
   testthat::skip_if_not(file.exists(p), "spatial cell affinity atlas not present")
@@ -59,22 +59,21 @@ testthat::test_that("the DAP source carries the audited QC status and the 37/28/
   }
 
   f <- d[d$is_sus_res_fdr_supported %in% TRUE, , drop = FALSE]
-  testthat::expect_identical(nrow(f), 37L)
+  testthat::expect_identical(nrow(f), 97L)
 
-  ca2 <- f$sus_res_strongest_spatial_unit_canonical == "ca2_slm"
-  testthat::expect_identical(sum(ca2), 28L)
+  # the audit status, not the strongest unit: Mapk8ip1 is a CA2 SLM hit whose largest effect is in CA2 SR
+  ca2 <- f$robustness_audit_status == "audited_ca2_slm_v1"
+  testthat::expect_identical(sum(ca2), 67L)
 
   cls <- table(f$CA2_SLM_robustness_class[ca2])
-  testthat::expect_identical(as.integer(cls[["robust_to_missingness_and_QC"]]), 6L)
-  testthat::expect_identical(as.integer(cls[["not_claimable_due_to_QC"]]), 10L)
-  testthat::expect_identical(as.integer(cls[["insufficient_observed_data"]]), 12L)
+  testthat::expect_identical(as.integer(cls[["robust_to_missingness_and_QC"]]), 11L)
+  testthat::expect_identical(as.integer(cls[["supported_but_QC_sensitive"]]), 1L)
+  testthat::expect_identical(as.integer(cls[["not_claimable_due_to_QC"]]), 2L)
+  testthat::expect_identical(as.integer(cls[["insufficient_observed_data"]]), 53L)
 
-  # 9 outside CA2-SLM were never at risk and carry no audited class.
-  testthat::expect_identical(sum(!ca2), 9L)
-  testthat::expect_true(all(!nzchar(f$CA2_SLM_robustness_class[!ca2])))
-
-  # 6 audited-robust + 9 never-at-risk = the 15 the manuscript reports.
-  testthat::expect_identical(6L + sum(!ca2), 15L)
+  # the 30 outside CA2 SLM were not screened (no robustness audit there); they are never added to the robust count
+  testthat::expect_identical(sum(!ca2), 30L)
+  testthat::expect_true(all(f$robustness_audit_status[!ca2] == "not_audited_outside_CA2_SLM"))
 })
 
 testthat::test_that("the three manuscript exemplars are exact and resolve in canonical data", {

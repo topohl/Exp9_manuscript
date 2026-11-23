@@ -192,7 +192,15 @@ f9_ed_gsea_curve <- function(panel, svg_path, csv_path, w_mm, h_mm) {
   if (length(ex_path) == 1L) {
     ex <- hv_read_csv(repo_path(ex_path))
     ex <- ex[ex$dataset == prog$dataset[1], , drop = FALSE]
-    if (nrow(ex) != 63L) stop("f9_ed_gsea_curve: expected 7 proteins x 9 animals for ", prog$dataset[1], call. = FALSE)
+    n_an <- length(unique(ex$animal_id))
+    if (n_an != 8L || nrow(ex) != 7L * n_an)
+      stop("f9_ed_gsea_curve: expected 7 proteins x 8 animals for ", prog$dataset[1], call. = FALSE)
+    pz_path <- deps[basename(deps) == "protein_zoom_values.csv"]   # the heat must show the proteins of Figure 3e-g
+    if (length(pz_path) == 1L) {
+      pz <- hv_read_csv(repo_path(pz_path))
+      if (!setequal(unique(ex$gene), unique(pz$gene[pz$dataset == prog$dataset[1]])))
+        stop("f9_ed_gsea_curve: exemplar proteins differ from Figure 3e-g for ", prog$dataset[1], call. = FALSE)
+    }
     # the heatmap is freed from the column alignment (its gene labels would narrow the curve and clip the header)
     p <- patchwork::wrap_plots(hdr, top, mid, bot, patchwork::wrap_elements(full = ha_exemplar_heat(ex, fam)),
                                ncol = 1, heights = c(0.2, 0.5, 0.04, 0.3, 0.9))
@@ -387,16 +395,16 @@ f9_depth_compact <- function(panel, svg_path, csv_path, w_mm, h_mm) {
   d <- d[order(d$lab, d$val), , drop = FALSE]
 
   # Part-26. DESCRIPTIVE violin, no test. The frozen renderer drew 323 raw
-  # points whose horizontal position was a function of rank; the points are
+  # points (287 on the eight-animal tree) whose horizontal position was a function of rank; the points are
   # kept but the distribution shape is now stated by a density outline, which
   # is what the panel is actually claiming. A violin is appropriate here only
   # because every group clears the small-sample threshold at which smoothed
-  # densities become meaningless (n = 180 / 71 / 72 acquisitions), and the
+  # densities become meaningless (n = 160 / 63 / 64 acquisitions), and the
   # neuropil distribution is multimodal, which a box plot would have hidden.
   #
   # The two n are NOT the same number and are labelled separately: the violin
   # summarises ACQUISITIONS, while the biological replicate is the animal
-  # (9 animals, 3 per group). Nothing here is a between-group comparison.
+  # (8 animals: 3 CON, 3 RES, 2 SUS). Nothing here is a between-group comparison.
   acq <- table(d$lab)
   n_animals <- if ("AnimalID" %in% names(d))
     length(unique(d$AnimalID[!is.na(d$AnimalID)])) else NA_integer_
@@ -567,18 +575,17 @@ f9_compartment <- function(panel, svg_path, csv_path, w_mm, h_mm) {
 # ==========================================================================
 #
 # Sorting 18 acquisitions by value destroyed the two structural facts the page
-# depends on. (1) The hemisphere pairing: 755_L was rank 1 and 755_R rank 5, so
-# the reader could not see that BOTH QC failures are one hemisphere of an animal
-# whose other hemisphere is fine (755: 0.248 vs 0.111; 764: 0.160 vs 0.101) -
-# which is exactly the structure panel e's hemisphere-dropping analysis acts on.
-# (2) The 9 animals are the biological replicates at n = 3 per group, and group
+# depends on. (1) The hemisphere pairing: each acquisition left out for depth is one
+# hemisphere of an animal whose other hemisphere is kept (eight-animal tree: A755 left
+# 0.258 vs 0.117; A765 right 0.147 vs 0.126) - the structure panel d's leave-out acts on.
+# (2) The animals are the biological replicates (3 CON, 3 RES, 2 SUS), and group
 # was relegated to a fill colour. Animals now sit in three labelled group blocks
 # with their two hemispheres joined, so pairing and group are both positional.
 f9_ed_ca2_missingness <- function(panel, svg_path, csv_path, w_mm, h_mm) {
   fam <- hf_fam()
   s <- hv_read_csv(repo_path(panel$primary_source))
   s$AnimalID <- as.character(s$AnimalID)
-  s$flag <- ifelse(s$qc_flag == "PASS", "", as.character(s$qc_flag))
+  s$flag <- ifelse(s$left_out %in% TRUE, "left out", "")   # the depth leave-out; qc_flag stays in the source data
   grp <- c("CON", "RES", "SUS")
   s$StressGroup <- factor(as.character(s$StressGroup), levels = grp)
   s <- s[order(s$StressGroup, s$AnimalID), , drop = FALSE]
@@ -631,9 +638,9 @@ f9_ed_ca2_missingness <- function(panel, svg_path, csv_path, w_mm, h_mm) {
                    legend.position = "right",
                    legend.key.size = ggplot2::unit(2.6, "mm"))
   s$pairing_note <- paste0(
-    "animals are the biological replicates (n = 3 per group); hemispheres are ",
-    "paired within animal so the unilateral nature of both QC failures is ",
-    "visible without reading the caption")
+    "animals are the biological replicates (3 CON, 3 RES, 2 SUS); hemispheres are paired within animal, so it is ",
+    "visible that each acquisition left out for depth (A755 left, A765 right) is one hemisphere of an animal whose ",
+    "other hemisphere is kept")
   # (2026-11-04) the animal means per group and the exact permutation tests of pRoteomics (describe_proteomic_animals),
   # appended as group / test rows
   gf <- as.character(unlist(panel$input_dependencies)); gf <- gf[grepl("ca2_slm_missingness_by_group", gf)]
@@ -657,22 +664,33 @@ f9_ed_ca2_missingness <- function(panel, svg_path, csv_path, w_mm, h_mm) {
 # scale 11.13 mm per log2FC, a 2.93x anisotropy, so the identity line was drawn
 # at 18.8 degrees and the quantity the panel is about - how much effect is lost -
 # was compressed threefold against the nuisance axis. One shared axis removes
-# the anisotropy entirely and raises the resolution of the loss by ~38%. It also
-# names all 28 proteins and blocks the 6 that qualify, so the panel that
-# underwrites "28 canonical -> 6 qualified" finally identifies the survivors.
+# the anisotropy entirely and raises the resolution of the loss by ~38%.
+# 2026-11-23 (eight animals): 67 CA2-SLM proteins pass FDR < 0.05; the audit judges 14 of them (robustness-qualified,
+# imputation-sensitive, depth-sensitive), which are named and drawn; the 53 with insufficient observed data share one
+# summary row. All 67 are in the source data. The leave-out is the shallowest acquisitions (depth), not a QC call.
 f9_ed_ca2_sensitivity <- function(panel, svg_path, csv_path, w_mm, h_mm) {
   fam <- hf_fam()
   r <- hv_read_csv(repo_path(panel$primary_source))
-  z <- data.frame(
+  ORD <- c("robust_to_missingness_and_QC", "supported_but_QC_sensitive", "not_claimable_due_to_QC",
+           "insufficient_observed_data")
+  all <- data.frame(
     gene = r$gene_symbol, canonical = r$canonical_log2FC_SUS_minus_RES,
     hemi = r$effect_dropping_QC_failed_hemispheres,
     cls = r$CA2_SLM_robustness_class, stringsAsFactors = FALSE)
-  z <- z[is.finite(z$canonical) & is.finite(z$hemi), , drop = FALSE]
+  if (!all(all$cls %in% ORD)) stop("f9_ed_ca2_sensitivity: unknown robustness class", call. = FALSE)
+  all$drawn <- all$cls != "insufficient_observed_data"
+  z <- all[all$drawn, , drop = FALSE]
+  if (!all(is.finite(z$canonical) & is.finite(z$hemi)))
+    stop("f9_ed_ca2_sensitivity: a judged protein lacks an estimate", call. = FALSE)
   z$shrink <- abs(z$canonical) - abs(z$hemi)
-  ORD <- c("robust_to_missingness_and_QC", "not_claimable_due_to_QC",
-           "insufficient_observed_data")
   z$cls <- factor(z$cls, levels = ORD)
   z <- z[order(z$cls, -abs(z$canonical)), , drop = FALSE]
+  n_other <- sum(!all$drawn)
+  summary_lab <- sprintf("%d more: insufficient observed data", n_other)
+  if (n_other > 0L)
+    z <- rbind(z, data.frame(gene = summary_lab, canonical = NA_real_, hemi = NA_real_,
+                             cls = factor("insufficient_observed_data", levels = ORD), drawn = FALSE,
+                             shrink = NA_real_))
   n <- nrow(z)
   half <- ceiling(n / 2)
   z$col_id <- rep(c(1L, 2L), times = c(half, n - half))
@@ -681,41 +699,46 @@ f9_ed_ca2_sensitivity <- function(panel, svg_path, csv_path, w_mm, h_mm) {
   # gene names are each column's own axis labels, so no label can meet a segment
   z$gene_f <- factor(z$gene, levels = rev(z$gene))
   COL <- f9_qc_class_colours()
-  # the class counts of all canonical CA2-SLM proteins, carried by the key (the
-  # separate count panel was dropped)
+  # the class counts of all FDR-supported CA2-SLM proteins, carried by the key
   n_cls <- table(factor(r$CA2_SLM_robustness_class, levels = ORD))
+  zd <- z[is.finite(z$canonical), , drop = FALSE]
+  LEFT_OUT <- "shallowest acquisitions left out"
   pts <- rbind(
-    data.frame(x = z$canonical, gene_f = z$gene_f, cls = z$cls, col_id = z$col_id,
+    data.frame(x = zd$canonical, gene_f = zd$gene_f, cls = zd$cls, col_id = zd$col_id,
                which = "canonical"),
-    data.frame(x = z$hemi, gene_f = z$gene_f, cls = z$cls, col_id = z$col_id,
-               which = "QC-failed hemispheres removed"))
+    data.frame(x = zd$hemi, gene_f = zd$gene_f, cls = zd$cls, col_id = zd$col_id,
+               which = LEFT_OUT))
+  # italic gene symbols; the summary row in plain text
+  ylab <- function(b) do.call(expression, lapply(b, function(s)
+    if (identical(s, summary_lab)) s else bquote(italic(.(s)))))
 
   p <- ggplot2::ggplot(z) +
     ggplot2::geom_vline(xintercept = 0, linewidth = hv_lw("reference_pt"),
                         colour = "grey78") +
-    ggplot2::geom_segment(ggplot2::aes(x = canonical, xend = hemi, y = gene_f,
-                                       yend = gene_f, colour = cls),
+    ggplot2::geom_blank(ggplot2::aes(y = gene_f)) +
+    ggplot2::geom_segment(data = zd, ggplot2::aes(x = canonical, xend = hemi, y = gene_f,
+                                                  yend = gene_f, colour = cls),
                           linewidth = 0.42, lineend = "round", alpha = 0.75) +
     ggplot2::geom_point(data = pts, ggplot2::aes(x = x, y = gene_f, colour = cls,
                                                  shape = which),
                         size = 1.05, fill = "white", stroke = 0.4) +
-    ggplot2::scale_shape_manual(values = c("canonical" = 16,
-                                           "QC-failed hemispheres removed" = 21),
+    ggplot2::scale_y_discrete(labels = ylab) +
+    ggplot2::scale_shape_manual(values = stats::setNames(c(16, 21), c("canonical", LEFT_OUT)),
                                 name = NULL,
                                 guide = ggplot2::guide_legend(order = 2,
                                   override.aes = list(colour = "grey30"))) +
-    ggplot2::scale_colour_manual(values = COL, name = NULL,
+    ggplot2::scale_colour_manual(values = COL, name = NULL, drop = FALSE,
+                                 limits = ORD,
                                  labels = function(k) sprintf("%s (%d)",
                                    f9_qc_class_label(k), as.integer(n_cls[k])),
                                  guide = ggplot2::guide_legend(order = 1)) +
-    ggplot2::scale_x_continuous(limits = c(-3.0, 2.1), breaks = c(-2, -1, 0, 1, 2),
+    ggplot2::scale_x_continuous(limits = c(-1.0, 1.5), breaks = c(-1, -0.5, 0, 0.5, 1, 1.5),
                                 labels = hv_minus_labels, expand = c(0, 0)) +
     ggplot2::facet_wrap(~col_id, nrow = 1, scales = "free_y") +
     ggplot2::labs(x = "log2 fold change (SUS − RES)", y = NULL) +
     hf_theme(grid = "x") +
     ggplot2::theme(
-      axis.text.y = ggplot2::element_text(size = HF_MIN_PT, face = "italic",
-                                          colour = "grey20"),
+      axis.text.y = ggplot2::element_text(size = HF_MIN_PT, colour = "grey20"),
       axis.ticks.y = ggplot2::element_blank(),
       axis.line.y = ggplot2::element_blank(),
       axis.text.x = ggplot2::element_text(size = HF_MIN_PT),
@@ -727,11 +750,15 @@ f9_ed_ca2_sensitivity <- function(panel, svg_path, csv_path, w_mm, h_mm) {
       panel.spacing.x = ggplot2::unit(3.0, "mm"),
       # clear of the panel letter, which is drawn over the box's top-left corner
       plot.margin = ggplot2::margin(3, 1, 1, 1, "mm"))
-  z$reading <- paste0(
-    "an open circle to the right of its filled circle means the effect shrank ",
-    "towards zero when the QC-failed hemispheres were dropped; both endpoints ",
-    "are log2FC on one shared axis, so no aspect-ratio distortion is possible")
-  write_csv_safe(z, csv_path)
+  out <- all
+  out$cls_label <- f9_qc_class_label(out$cls)
+  out$shrink <- abs(out$canonical) - abs(out$hemi)
+  out$reading <- paste0(
+    "an open circle closer to zero than its filled circle means the effect shrank when the shallowest acquisitions ",
+    "were left out (A755 left, SUS; A765 right, CON, which does not enter SUS - RES); both endpoints are log2FC on ",
+    "one shared axis; drawn: the ", sum(all$drawn), " judged proteins; the ", n_other,
+    " with insufficient observed data are listed here only")
+  write_csv_safe(out, csv_path)
   hv_save_panel(p, svg_path, w_mm, h_mm)
   invisible(list(status = "ok"))
 }
@@ -741,7 +768,7 @@ f9_ed_ca2_sensitivity <- function(panel, svg_path, csv_path, w_mm, h_mm) {
 # ==========================================================================
 #
 # Part-26. The centrepiece of Figure 2 - its largest panel at 175 x 50 mm -
-# presented its 19 genes in ALPHABETICAL order (ADCY9, ANKRD63, ATP1A1,
+# presented its genes (19 then, 20 on the eight-animal tree) in ALPHABETICAL order (ADCY9, ANKRD63, ATP1A1,
 # ATP8A1, CAMK1D, ...), which is a random permutation with respect to the
 # spatial structure the panel exists to show. Rows are now seriated by each
 # gene's baseline peak spatial unit, so the fingerprint reads as a block
@@ -828,11 +855,15 @@ f9_fingerprint <- function(panel, svg_path, csv_path, w_mm, h_mm) {
 # would break every downstream join - but "not claimable due to QC" is pipeline
 # language and must not reach a reader. These are the publication-facing forms,
 # used in the artwork, the legends and the statistics tables alike.
+# 2026-11-23 (eight animals): the audit's fourth class, supported_but_QC_sensitive, and labels that say what each
+# class means: depth-sensitive = the effect reverses or loses more than half when the shallowest acquisitions are left
+# out; imputation-sensitive = direction kept, size materially set by imputation. Outside CA2 SLM there is no audit.
 f9_qc_class_labels <- c(
   robust_to_missingness_and_QC = "robustness-qualified",
-  not_claimable_due_to_QC      = "QC-sensitive",
+  supported_but_QC_sensitive   = "imputation-sensitive",
+  not_claimable_due_to_QC      = "depth-sensitive",
   insufficient_observed_data   = "insufficient observed data",
-  not_in_CA2_SLM_never_at_risk = "not in CA2-SLM; never at risk")
+  not_in_CA2_SLM_never_at_risk = "not screened")
 
 f9_qc_class_label <- function(x) {
   x <- as.character(x)
@@ -848,6 +879,7 @@ f9_qc_class_label <- function(x) {
 f9_qc_class_colours <- function() {
   cl <- hv_claim_colours()
   c(robust_to_missingness_and_QC = unname(cl[["claimable"]]),
+    supported_but_QC_sensitive = unname(cl[["claimable_with_caveat"]]),
     not_claimable_due_to_QC = unname(cl[["not_claimable"]]),
     insufficient_observed_data = "grey60")
 }

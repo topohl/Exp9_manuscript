@@ -71,7 +71,7 @@ test_that("out-of-layer v9 renderers are exactly the seven that are documented",
   out_of_layer <- sort(used[!grepl("^(f9_|s9f_|f3a_)", used)])
   expect_equal(out_of_layer,
                c("hf_afferent_sources", "hf_ed_animal_design", "hf_ed_ca2_specificity", "hf_ed_coupling", "hf_ed_exposure_microglia",
-                 "hf_ed_external_agreement", "hf_ed_external_concordance", "hf_ed_missing_all", "hf_ed_npy_lead", "hf_ed_pca_terms",
+                 "hf_ed_external_agreement", "hf_ed_external_concordance", "hf_ed_missing_all", "hf_ed_pca_terms",
                  "hf_inhibitory_share", "hf_input_territories", "hf_marker_classes",
                  "hf_pca_compact", "hf_programme_dots", "hf_schematic_space",
                  "hvp_ed_celltype", "s5_ed_ca2_displacement", "s5_ed_network_distance"))

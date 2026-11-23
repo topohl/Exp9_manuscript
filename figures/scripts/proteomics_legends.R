@@ -57,6 +57,7 @@ f9_eps_floor_disclosure <- function(eps = GSEA_EPS) {
   th <- hv_read_csv(repo_path(
     "source_data", "pRoteomics", "supplementary_selection_inventories",
     "pathway_enrichment_inventory.csv"))
+  th0 <- th
   seven <- c("rna_processing_splicing_rnp", "ribosome_translation",
              "chromatin_organization", "mitochondrial_respiration_oxphos",
              "synaptic_signaling_vesicle", "neuron_projection_development",
@@ -80,7 +81,16 @@ f9_eps_floor_disclosure <- function(eps = GSEA_EPS) {
   }
 
   sup <- d[is.finite(d$BH_FDR) & d$BH_FDR < 0.05, , drop = FALSE]
-  list(eps = eps, displayed = nrow(sup), floored = sum(sup$raw_p <= eps))
+  ex <- c("GO:0099536", "GO:0006397", "GO:0006119")   # the Figure 3 exemplar terms
+  k <- sum(ex %in% sup$GO_ID[sup$raw_p <= eps])
+  # the share of all FDR-supported GO occurrences (and unique GO identifiers) that the seven programme rows carry
+  all_sup <- th0[is.finite(th0$BH_FDR) & th0$BH_FDR < 0.05, , drop = FALSE]
+  in7 <- vapply(strsplit(as.character(all_sup$theme_id), ";", fixed = TRUE), function(p) any(p %in% seven), logical(1))
+  list(eps = eps, displayed = nrow(sup), floored = sum(sup$raw_p <= eps),
+       exemplars_floored = if (k == 3L) "each of the three exemplar terms" else if (k == 0L) "none of the three exemplar terms"
+                           else paste(c("one", "two")[k], "of the three exemplar terms"),
+       curated_occ = sprintf("%.1f%%", 100 * mean(in7)),
+       curated_go = sprintf("%.1f%%", 100 * length(unique(all_sup$GO_ID[in7])) / length(unique(all_sup$GO_ID))))
 }
 
 EPSF <- f9_eps_floor_disclosure()
@@ -92,7 +102,7 @@ ALGEBRA <- paste0(
   "related (SUS-RES = SUS-CON minus RES-CON) and are not independent ",
   "replications.")
 GSEA_N <- paste0(
-  "Biological n = 3 animals per group. Ranks are the stored per-gene contrast ",
+  "Biological n = 8 animals (3 CON, 3 RES, 2 SUS). Ranks are the stored per-gene contrast ",
   "statistic for that spatial unit, collapsed from protein groups by the ",
   "prespecified median rule. The FDR is the gene-set enrichment FDR ",
   "conditional on that ranking; it is not a count of independent biological ",
@@ -101,9 +111,9 @@ GSEA_N <- paste0(
   "value has a true p somewhere below it that the method does not resolve, so ",
   "its FDR bounds the evidence rather than measuring it. This applies to ",
   EPSF$floored, " of the ", EPSF$displayed, " displayed FDR-supported ",
-  "occurrences, including each of the three exemplar terms in ",
+  "occurrences, including ", EPSF$exemplars_floored, " in ",
   "at least one displayed cell. A very small gene-set FDR is a statement ",
-  "about gene ranks, never about the three animals per group.")
+  "about gene ranks, never about the two or three animals per group.")
 DESCRIPTIVE <- "Descriptive; no hypothesis test is performed in this panel."
 # The Figure 2 GSEA panels are control-only, and their floored p-values are counted
 # from their own sidecars, not from the Figure 3 atlas (2026-10-28).
@@ -125,8 +135,8 @@ GSEA_CON <- function(id, pcol, what) {
 }
 CURATED <- paste0(
   "Rows are curated recurrent GO-BP program families, not an exhaustive ",
-  "enumeration of enriched GO terms: they carry 26.7% of FDR-supported GO ",
-  "occurrences and 14.0% of unique supported GO identifiers. The remainder ",
+  "enumeration of enriched GO terms: they carry ", EPSF$curated_occ, " of FDR-supported GO ",
+  "occurrences and ", EPSF$curated_go, " of unique supported GO identifiers. The remainder ",
   "is overwhelmingly parent/child variants of the displayed branches; ",
   "semantic review of it identified no additional recurrent coherent ",
   "program. Complete constituent, overlapping and unclassified GO results ",
@@ -179,7 +189,7 @@ DRAWN_STRIP <- function(id) {
 # quantity / replicate_unit / descriptive_or_inferential / selection_dependency
 # / test / FDR_family / independent_validation / legend
 R <- function(id, quantity, replicate_unit, mode, selection, test, fdr,
-              indep, legend, biological_n = "9 animals; 3 per group")
+              indep, legend, biological_n = "8 animals; 3 CON, 3 RES, 2 SUS")
   list(id = id, quantity = quantity, replicate_unit = replicate_unit,
        mode = mode, selection = selection, test = test, fdr = fdr,
        indep = indep, legend = legend, biological_n = biological_n)
@@ -189,8 +199,8 @@ ROLES <- list(
     "spatial acquisition (nested within animal)", "descriptive", "none",
     "none", "none", "no",
     paste0("Acquisition depth by compartment. The violins summarise spatial ",
-           "acquisitions, not animals: 180 / 71 / 72 acquisitions from 9 ",
-           "animals, 3 per group. AnimalID is the biological replicate and ",
+           "acquisitions, not animals: 160 / 63 / 64 acquisitions from 8 ",
+           "animals (3 CON, 3 RES, 2 SUS). AnimalID is the biological replicate and ",
            "the acquisition count must not be read as biological n. The ",
            "violin is a descriptive density with the median and ",
            "interquartile range; the neuropil distribution is multimodal ",
@@ -223,7 +233,7 @@ ROLES <- list(
            "protein, averaged over the class markers detected in the acquisition; ",
            "nothing is imputed. Control animals only (n = 3). Small points are ",
            "acquisitions, larger points the animal means and the bar their mean; 20 ",
-           "soma, 249 neuropil and 16 microglia/PVM markers. Compartments were compared ",
+           "soma, 250 neuropil and 16 microglia/PVM markers. Compartments were compared ",
            "on the animal means with a repeated-measures linear model (compartment and ",
            "animal as factors, pooled error, df = 4), P adjusted by Benjamini-Hochberg ",
            "over the nine comparisons; brackets mark the comparisons with adjusted ",
@@ -279,17 +289,17 @@ ROLES <- list(
            "animal's values; grey bar, lowest 2.5th to highest 97.5th percentile of the animals' random sets. P above Pre and ",
            "below Post: that class against random; bracket: presynaptic against postsynaptic; one-sample t test over the ",
            "three animals (df = 2), Benjamini-Hochberg over six comparisons. Presynaptic proteins are input-organised beyond ",
-           "random and more than postsynaptic proteins, which are not more input-organised than random. Five of the six ",
-           "stressed animals replicate (Methods); the sensitivity analyses are in the source data.")),
+           "random and more than postsynaptic proteins, which are not more input-organised than random. The five ",
+           "stressed animals (three RES, two SUS) replicate (Methods); the sensitivity analyses are in the source data.")),
   R("v9_afferent_sources", "laminar location of proteins grouped by the cell type whose mRNA they are enriched in (log2 excess over matched random proteins)",
     "animal (CON only)", "inferential", "origin classes defined from a whole-mouse-brain single-cell reference by stated thresholds; pre-declared contrasts",
     "one-sample t test over animals of the excess difference between two laminae",
     "BH over the 8 pre-declared contrasts", "no - an external reference defines the classes, the test is on these data",
     paste0("Laminar location of cell-type-enriched proteins, control animals only (n = 3). Proteins were grouped by the cell type ",
            "whose mRNA they are enriched in, in a whole-mouse-brain single-cell reference of other animals (Allen Brain Cell ",
-           "atlas): entorhinal layer II or III neurons, 1.5 log2 above every hippocampal cell type (24 proteins); ",
-           "other afferent neurons (reuniens, supramammillary, septal, raphe, locus coeruleus; 86, mostly ",
-           "locus-coeruleus-enriched; descriptive); CA3 (5), granule (11), CA1 (15) and CA2 (30) cells and interneurons (28), ",
+           "atlas): entorhinal layer II or III neurons, 1.5 log2 above every hippocampal cell type (23 proteins); ",
+           "other afferent neurons (reuniens, supramammillary, septal, raphe, locus coeruleus; 89, mostly ",
+           "locus-coeruleus-enriched; descriptive); CA3 (5), granule (12), CA1 (14) and CA2 (30) cells and interneurons (26), ",
            "each above the other hippocampal types and every afferent and non-projecting type; astrocytes, vascular cells and ",
            "oligodendrocytes (30 each); at most 30 proteins per hippocampal or glial type (thresholds in Methods). The classes ",
            "do not overlap. The astrocyte and vascular rows carry two context contrasts (CA1 SLM against SR); the other rows ",
@@ -311,7 +321,7 @@ ROLES <- list(
            "animal's ten laminae; points are animals, bars their mean. Pre-declared pairs (the strata within each region, and ",
            "the same stratum across regions) were tested on the per-animal differences (paired t, df = 2), P adjusted by ",
            "Benjamini-Hochberg over 15 comparisons; brackets mark adjusted P < 0.05. No comparison across regions reached ",
-           "adjusted P < 0.05; all pairs and the replication in the stressed animals (six; five for DG mo-po) are in the ",
+           "adjusted P < 0.05; all pairs and the replication in the five stressed animals are in the ",
            "source data. VGLUT2 terminals (mainly thalamic and supramammillary) are concentrated in SLM and DG mo and are not in the ",
            "denominator, so the share there is an upper bound; GAD1 also marks interneuron somata (a GAD2 + VGAT-only ",
            "sensitivity is in the source data). Acquisitions with somatic carry-over were excluded as in j.")),
@@ -330,7 +340,7 @@ ROLES <- list(
     "animal (CON only)", "descriptive", "prespecified marker panel", "none",
     "none", "no",
     paste0("Compartment identity of prespecified marker proteins, grouped by the ",
-           "marker classes of panel d. Median of the three control animals; each ",
+           "marker classes of Figure 2d. Median of the three control animals; each ",
            "protein is centred on its median across compartments and animals, so ",
            "its intermediate compartment is close to 0 by construction. Colour ",
            "mapping saturates at 3.0 for display; cells exceeding the limit ",
@@ -350,14 +360,12 @@ ROLES <- list(
     "animal", "inferential (counts of FDR-supported tests)",
     "all FDR-supported SUS-RES proteins", "differential abundance, SUS vs RES",
     "BH within the differential-abundance family", "no",
-    paste0("Differential-abundance burden per spatial unit. The second row ",
-           "is NOT a uniform second-stage test applied to all 37 proteins: ",
-           "the 28 CA2-SLM proteins underwent the detailed missingness and ",
-           "QC qualification of ED3, of which 6 qualified, while the 9 ",
-           "FDR-supported proteins outside CA2-SLM enter unchanged because ",
-           "they were never at risk from that artefact. 'Robustness-",
-           "qualified' therefore means 'not excluded by the CA2-SLM ",
-           "missingness audit', not 'passed an additional test'.")),
+    paste0("Differential-abundance burden per spatial unit, eight animals (3 CON, 3 RES, 2 SUS). First row: proteins ",
+           "with Benjamini-Hochberg FDR < 0.05 for SUS against RES (97; CA2 SLM 67, DG PO 21, other units 9). Second row: ",
+           "the robustness audit of Extended Data Fig. 7d, which covers CA2 SLM only: of its 67 proteins, 14 could be ",
+           "judged (11 robustness-qualified, 1 imputation-sensitive, 2 depth-sensitive) and 53 had too few observed ",
+           "values. The 30 FDR-supported proteins outside CA2 SLM were not screened (dash). 'Robustness-qualified' ",
+           "means 'not excluded by the CA2 SLM audit', not 'passed an additional test'.")),
   R("v9_atlas", "median NES across mapped canonical GO terms", "animal",
     "descriptive aggregation of inferential inputs",
     "claim-eligible themes only; qc_review themes excluded",
@@ -415,7 +423,8 @@ ROLES <- list(
            "and two additional programme terms are shown for RES-CON, ",
            "SUS-CON and SUS-RES; an outline marks constituent-term BH FDR < ",
            "0.05. This is a drill-down of the same enrichment analysis, not ",
-           "independent validation. ", CARDKEY, " ", GSEA_N, " ", ALGEBRA)),
+           "independent validation. The three exemplar terms were chosen in an earlier analysis of the same ",
+           "animals; all three have FDR < 0.05 here. ", CARDKEY, " ", GSEA_N, " ", ALGEBRA)),
   R("v9_card_rna", "constituent-term NES in all three pairwise contrasts",
     "animal", "inferential inputs displayed descriptively",
     "fixed curve term plus the two highest-ranked SUS-RES terms by stored BH FDR, absolute NES and GO ID",
@@ -462,13 +471,13 @@ ROLES <- list(
     "leading-edge constituents of the enrichment result above",
     "differential abundance", "BH within the differential-abundance family",
     "no - selected from the same analysis",
-    paste0("Selected leading-edge proteins, descriptive; see panel i. ",
+    paste0("Selected leading-edge proteins, descriptive; see the card above. ",
            ALGEBRA)),
   R("v9_prot_ox", "log2 fold change", "animal", "descriptive",
     "leading-edge constituents of the enrichment result above",
     "differential abundance", "BH within the differential-abundance family",
     "no - selected from the same analysis",
-    paste0("Selected leading-edge proteins, descriptive; see panel j. ",
+    paste0("Selected leading-edge proteins, descriptive; see the card above. ",
            MICROGLIA, " ",
            ALGEBRA)),
   # the ED6 atlases are the same descriptive theme aggregation as Figure 3b and
@@ -517,7 +526,7 @@ ED_DEFAULT_LEGEND <- list(
     "Complete CON-only spatial fingerprint of external prespecified signatures ",
     "across all spatial units. Each value is a signature score: the mean ",
     "within-protein standardised control abundance (z) of the signature's ",
-    "measured member proteins. Panel f shows named proteins from the ",
+    "measured member proteins. Panel e shows named proteins from the ",
     "CON-only anatomical contrasts instead. ",
     SATURATES("z_set_mean", "a mean z-score of"), " ", DESCRIPTIVE),
   # Two corrections here. The grid is 63 cells and 30 pairings were tested, so
@@ -538,9 +547,10 @@ ED_DEFAULT_LEGEND <- list(
     "characterisation of the same data, not independent validation."),
   v9_ed_ca2_locator = "Location of CA2-SLM within the sampling scheme.",
   v9_ed_ca2_missing = paste0(
-    "Pre-imputation missingness per acquisition, hemispheres paired within ",
-    "animal. Both QC failures are a single hemisphere of an animal whose ",
-    "other hemisphere passes. ", DESCRIPTIVE),
+    "Pre-imputation missingness per acquisition, hemispheres paired within animal; eight animals (3 CON, 3 RES, ",
+    "2 SUS). The two shallowest acquisitions (pre-imputation missingness robust z > 3: A755 left, SUS; A765 right, ",
+    "CON), left out in the robustness check, are each one hemisphere of an animal whose other hemisphere is kept. ",
+    DESCRIPTIVE),
   v9_ed_ca2_displacement = paste0(
     "Relationship between missingness and the normalisation-related median ",
     "shift. The association is shown descriptively and no p-value is ",
@@ -548,14 +558,16 @@ ED_DEFAULT_LEGEND <- list(
     "an unclustered correlation test would be pseudoreplicated. ",
     DESCRIPTIVE),
   v9_ed_ca2_classes = paste0(
-    "Robustness classification of the 28 canonical CA2-SLM proteins: ",
-    "robustness-qualified, QC-sensitive, or insufficient observed data."),
+    "Robustness classification of the 67 CA2 SLM proteins with SUS-RES FDR < 0.05: 11 robustness-qualified, ",
+    "1 imputation-sensitive, 2 depth-sensitive, 53 with insufficient observed data."),
   v9_ed_ca2_sensitivity = paste0(
-    "Effect sizes with and without the two QC-failed hemispheres, on one ",
-    "shared axis: filled symbol, canonical log2 fold change; open symbol, ",
-    "with the QC-failed SUS acquisitions removed, so segment length is the ",
-    "magnitude lost. Rows are grouped by robustness class; the key gives the ",
-    "number of the 28 canonical CA2-SLM proteins in each class. ", DESCRIPTIVE),
+    "Effect sizes of the 14 CA2 SLM proteins that could be judged, of the 67 with SUS-RES FDR < 0.05, on one ",
+    "shared axis: filled symbol, canonical log2 fold change; open symbol, with the two shallowest acquisitions ",
+    "left out (only A755 left enters the SUS-RES comparison), so segment length is the magnitude lost. Rows are ",
+    "grouped by class (11 robustness-qualified, 1 imputation-sensitive, 2 depth-sensitive); the 53 with too few ",
+    "observed values form one row, and all 67 are in the Source Data. Under complete-case centring 23 CA2 SLM ",
+    "proteins reach FDR < 0.05, 20 of them among these 67; of the 14 judged here only Gcc2 and Ggct do, and none ",
+    "of the 11 robustness-qualified proteins (adjusted P 0.086-0.71). ", DESCRIPTIVE),
   v9_ed_module_fingerprint = paste0(
     "Mean CON z-score of each module's MEMBER PROTEINS across spatial units. ",
     "This is not the module eigengene, which is shown in panel b. ",
@@ -575,13 +587,13 @@ ED_DEFAULT_LEGEND <- list(
     "Worked example for one module. The active historical label is unchanged ",
     "and the proposed oligodendrocyte / myelin label is NOT activated; the ",
     "external evidence is context only. ", DESCRIPTIVE),
-  v9_ed_gsea_curve_syn = paste0("Detailed ranked enrichment; below, every animal's values of the seven exemplar proteins (log2, centred on the three controls; descriptive). ",
+  v9_ed_gsea_curve_syn = paste0("Detailed ranked enrichment; below, the values of the seven Figure 3e-g exemplar proteins in each of the eight animals (log2, centred on the mean of the three controls; descriptive). ",
                                 DRAWN_STRIP("v9_ed_gsea_curve_syn"), " ", GSEA_N,
                                 " ", ALGEBRA),
-  v9_ed_gsea_curve_rna = paste0("Detailed ranked enrichment; below, every animal's values of the seven exemplar proteins (log2, centred on the three controls; descriptive). ",
+  v9_ed_gsea_curve_rna = paste0("Detailed ranked enrichment; below, the values of the seven Figure 3e-g exemplar proteins in each of the eight animals (log2, centred on the mean of the three controls; descriptive). ",
                                 DRAWN_STRIP("v9_ed_gsea_curve_rna"), " ", GSEA_N,
                                 " ", ALGEBRA),
-  v9_ed_gsea_curve_ox = paste0("Detailed ranked enrichment; below, every animal's values of the seven exemplar proteins (log2, centred on the three controls; descriptive). ",
+  v9_ed_gsea_curve_ox = paste0("Detailed ranked enrichment; below, the values of the seven Figure 3e-g exemplar proteins in each of the eight animals (log2, centred on the mean of the three controls; descriptive). ",
                                DRAWN_STRIP("v9_ed_gsea_curve_ox"), " ", GSEA_N, " ",
                                MICROGLIA, " ", ALGEBRA),
   v9_ed_atlas_rescon = paste0(
@@ -633,8 +645,8 @@ ED_DEFAULT_LEGEND <- list(
     "consensus, so no animal is compared with a consensus containing itself; ",
     "RES and SUS animals were compared with the full CON consensus. This ",
     "construction was verified against the edge data, not against its label. ",
-    "Each facet prints the exact whole-network permutation P over animal ",
-    "labels (smallest attainable P 0.0036); the statistic is a symmetric ",
+    "Each facet prints the exact whole-network permutation P over all 560 assignments of the eight animals to ",
+    "groups of three CON, three RES and two SUS (smallest attainable P 0.0036); the statistic is a symmetric ",
     "three-group centroid deviation and does not use the CON consensus. No ",
     "whole-network group difference was detected."),
   v9_ed_nulls = paste0(
@@ -644,10 +656,12 @@ ED_DEFAULT_LEGEND <- list(
     "statistic is a symmetric three-group centroid deviation and does not ",
     "use the CON consensus reference."),
   v9_ed_coupling = paste0(
-    "Every spatial-unit-pair edge against the current, group-free behaviour outcomes (ISS, corticosterone rise, ",
-    "sucrose preference, early movement and first-night movement over the four cage changes; rerun 2026-10-30). No ",
-    "edge-behaviour association survived multiple-testing correction. With ",
-    "n = 9 animals a single correlation has very little power, so this is a ",
+    "The eight declared neuropil spatial-unit-pair edges against the current, group-free behaviour outcomes (ISS, ",
+    "corticosterone rise, sucrose preference, early movement and first-night movement over the four cage changes); ",
+    "eight animals. Two of the 40 unadjusted 95% intervals exclude zero (CA2 SLM-CA3 SR with early movement; CA1 ",
+    "SLM-CA3 SR with movement over the four cage changes), and all intervals are drawn alike because no ",
+    "edge-behaviour association survived multiple-testing correction (smallest BH-adjusted P 0.14 within an outcome, ",
+    "0.64 across all 40 tests). With n = 8 animals a single correlation has very little power, so this is a ",
     "limited-power negative result and not evidence of absence."),
   v9_ed_missing_all = paste0(
     "Every acquisition's fraction of its compartment's analysed proteins missing before imputation, in all 18 units, ",
@@ -656,7 +670,7 @@ ED_DEFAULT_LEGEND <- list(
     "Within each compartment, the share of PC1-PC5 explained (eta squared) by the spatial unit, the animal, the group, ",
     "the MS plate and the hemisphere; anatomy dominates the first components, animal and with it plate later ones. ", DESCRIPTIVE),
   v9_ed_animal_design = paste0(
-    "The nine animals: group, behavioural batch, MS plate, ISS and early movement with their ranks among the males, ",
+    "The eight animals (3 CON, 3 RES, 2 SUS): group, behavioural batch, MS plate, ISS and early movement with their ranks among the males, ",
     "and the median missing fraction of their acquisitions. ", DESCRIPTIVE)
 )
 
@@ -669,7 +683,7 @@ rows <- list(); leg <- c("# Figure legends - final_truth_v9", "",
   paste0("Generated from `figures/contracts/proteomics_panels_contract.yml`. ",
          "Figures 2 and 3 of this layer are the canonical manuscript figures ",
          "(provenance/publication_registry). Biological replicate is the animal ",
-         "(9 animals, 3 per group) throughout unless a panel states otherwise."),
+         "(eight animals: 3 CON, 3 RES, 2 SUS) throughout unless a panel states otherwise."),
   "")
 
 for (f in ct$figures) {
@@ -687,7 +701,7 @@ for (f in ct$figures) {
       figure = as.character(f$name), panel = as.character(it$label),
       panel_id = id,
       quantity = if (!is.null(r)) r$quantity else as.character(p$role %||% ""),
-      biological_n = if (!is.null(r)) r$biological_n else "9 animals; 3 per group",
+      biological_n = if (!is.null(r)) r$biological_n else "8 animals; 3 CON, 3 RES, 2 SUS",
       replicate_unit = if (!is.null(r)) r$replicate_unit else "animal",
       descriptive_or_inferential = if (!is.null(r)) r$mode else "descriptive",
       selection_dependency = if (!is.null(r)) r$selection else "none",

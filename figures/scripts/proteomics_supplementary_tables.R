@@ -70,7 +70,7 @@ st1 <- pick(b, c(contrast = "Anatomical contrast", lab = "Contrast (display)",
                  spearman_rho = "Spearman rho (left vs right)",
                  sign_agreement_fraction = "Sign agreement (fraction)"))
 if (!is.null(st1)) {
-  st1$`Biological replicates (n animals)` <- 9L
+  st1$`Biological replicates (n animals)` <- 3L   # control animals only
   st1$`Statistical test` <- "none; stored descriptive concordance metrics"
   st1$Sidedness <- "not applicable"
   st1$`Degrees of freedom` <- NA_integer_
@@ -173,17 +173,19 @@ if (!is.null(st4)) {
   st4$Compartment <- sg_compartment_label(st4$Compartment)
   st4$`Statistical test` <- "differential abundance, SUS vs RES (stored)"
   st4$`FDR method` <- "Benjamini-Hochberg"
-  st4$`Biological replicates (n animals)` <- 9L
+  st4$`Biological replicates (n animals)` <- 8L   # the model's animals; SUS vs RES compares 2 with 3
+  st4$`Robustness audit` <- dp$screen_note
 }
 emit(st4, "ST4_differential_abundance_by_spatial_unit.csv",
      "FDR-supported and robustness-qualified SUS-RES proteins per spatial unit",
-     paste0("Robustness qualification restricts CA2-SLM hits to those that ",
-            "survive the missingness and QC audit; proteins never at risk in ",
-            "CA2-SLM are retained unchanged."),
+     paste0("The robustness audit covers CA2 SLM only: of its 67 FDR-supported proteins, 11 are robustness-qualified, ",
+            "1 imputation-sensitive, 2 depth-sensitive and 53 have insufficient observed data; the 30 FDR-supported ",
+            "proteins in other units were not screened (empty)."),
      c("Spatial unit" = "display name of the spatial unit",
        "Compartment" = "neuropil, neuronal soma, or microglia-enriched ROI",
        "FDR-supported SUS-RES proteins (n)" = "proteins reaching BH FDR < 0.05 for SUS vs RES in that unit",
-       "Robustness-qualified proteins (n)" = "subset surviving the CA2-SLM robustness audit",
+       "Robustness-qualified proteins (n)" = "CA2 SLM: proteins the robustness audit qualifies; other units: not screened",
+       "Robustness audit" = "whether the unit was screened",
        "Statistical test" = "test that produced the counts",
        "FDR method" = "multiple-testing correction applied",
        "Biological replicates (n animals)" = "animals contributing",
@@ -194,23 +196,24 @@ emit(st4, "ST4_differential_abundance_by_spatial_unit.csv",
 se <- sidecar("extended_data", "v9_ed_ca2_sensitivity")
 st5 <- pick(se, c(gene = "Gene symbol",
                   canonical = "log2 fold change, SUS - RES (all data)",
-                  hemi = "log2 fold change, SUS - RES (QC-failed hemispheres dropped)",
+                  hemi = "log2 fold change, SUS - RES (two shallowest acquisitions left out)",
                   shrink = "Magnitude lost (log2 units)",
                   cls = "CA2-SLM robustness class"))
 if (!is.null(st5)) {
 if (!is.null(st5)) st5$`CA2-SLM robustness class` <-
   f9_qc_class_label(st5$`CA2-SLM robustness class`)
   st5$`Statistical test` <- "differential abundance, SUS vs RES (stored)"
-  st5$`Biological replicates (n animals)` <- 9L
+  st5$`Biological replicates (n animals)` <- 8L
 }
 emit(st5, "ST5_ca2slm_robustness_sensitivity.csv",
-     "CA2-SLM effect sizes with and without the QC-failed hemispheres",
-     paste0("Both QC failures are a single hemisphere of an animal whose other ",
-            "hemisphere passes, so the comparison is a within-animal ",
-            "sensitivity analysis rather than an exclusion of animals."),
+     "CA2 SLM effect sizes with and without the two shallowest acquisitions",
+     paste0("The two shallowest CA2 SLM acquisitions (pre-imputation missingness robust z > 3: A755 left, SUS; ",
+            "A765 right, CON) are each one hemisphere of an animal whose other hemisphere is kept, so this is a ",
+            "within-animal sensitivity analysis, not an exclusion of animals. All 67 CA2 SLM proteins with ",
+            "SUS-RES FDR < 0.05 are listed."),
      c("Gene symbol" = "protein-coding gene symbol",
        "log2 fold change, SUS - RES (all data)" = "canonical stored effect size",
-       "log2 fold change, SUS - RES (QC-failed hemispheres dropped)" = "same effect recomputed upstream without the two QC-failed acquisitions",
+       "log2 fold change, SUS - RES (two shallowest acquisitions left out)" = "same effect recomputed upstream without the two shallowest acquisitions",
        "Magnitude lost (log2 units)" = "absolute canonical effect minus absolute recomputed effect",
        "CA2-SLM robustness class" = "stored robustness classification",
        "Statistical test" = "test that produced the effect sizes",
@@ -256,20 +259,21 @@ st7a <- pick(nl, c(lab = "Compartment", n_edges = "Network edges (n)",
                    p = "Exact whole-network p",
                    floor = "Smallest attainable p"))
 cp <- sidecar("extended_data", "v9_ed_coupling")
-st7b <- pick(cp, c(edge_lab = "Spatial unit pair", out_lab = "Behavioural outcome",
+st7b <- pick(cp, c(Edge = "Spatial unit pair", outcome_label = "Behavioural outcome",
                    estimate = "Pearson r", conf.low = "95% CI lower",
                    conf.high = "95% CI upper", p.value = "p",
-                   p.adj_BH_all_edge_phenotype_tests = "BH-adjusted p"))
+                   p.adj_BH_within_outcome = "BH-adjusted p (within outcome)",
+                   p.adj_BH_all = "BH-adjusted p (all 40 tests)"))
 if (!is.null(st7a)) {
   st7a$`Statistical test` <- "exact permutation over group labels (stored)"
-  st7a$`Biological replicates (n animals)` <- 9L
+  st7a$`Biological replicates (n animals)` <- 8L
 }
 if (!is.null(st7b)) {
   st7b$`Statistical test` <- "Pearson correlation across animals (stored)"
-  st7b$`FDR method` <- "Benjamini-Hochberg over all edge-phenotype tests"
+  st7b$`FDR method` <- "Benjamini-Hochberg within outcome (8 edges) and over all 40 tests"
   st7b$Sidedness <- "two-sided"
-  st7b$`Degrees of freedom` <- 7L
-  st7b$`Biological replicates (n animals)` <- 9L
+  st7b$`Degrees of freedom` <- cp$df
+  st7b$`Biological replicates (n animals)` <- cp$n
 }
 emit(st7a, "ST7_network_whole_graph_nulls.csv",
      "Whole-network group comparison with its attainable resolution",
@@ -286,7 +290,7 @@ emit(st7a, "ST7_network_whole_graph_nulls.csv",
        "Degrees of freedom" = "degrees of freedom of the test, where defined"))
 emit(st7b, "ST8_edge_behaviour_coupling.csv",
      "Every tested neuropil spatial-unit-pair by behavioural-outcome correlation",
-     paste0("With 9 animals a single correlation has very little resolution; ",
+     paste0("With 8 animals a single correlation has very little resolution; ",
             "the complete inventory is reported so no subset can be mined."),
      c("Spatial unit pair" = "the two spatial units forming the network edge",
        "Behavioural outcome" = "per-animal behavioural or physiological outcome",
@@ -294,7 +298,8 @@ emit(st7b, "ST8_edge_behaviour_coupling.csv",
        "95% CI lower" = "lower bound of the 95% confidence interval",
        "95% CI upper" = "upper bound of the 95% confidence interval",
        "p" = "uncorrected p-value",
-       "BH-adjusted p" = "Benjamini-Hochberg adjusted p-value",
+       "BH-adjusted p (within outcome)" = "Benjamini-Hochberg adjusted p-value over the 8 edges of the outcome",
+       "BH-adjusted p (all 40 tests)" = "Benjamini-Hochberg adjusted p-value over all 40 tests",
        "Statistical test" = "test that produced the statistic",
        "FDR method" = "multiple-testing correction applied",
        "Biological replicates (n animals)" = "animals contributing",

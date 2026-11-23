@@ -733,7 +733,7 @@ hf_marker_classes <- function(panel, svg_path, csv_path, w_mm, h_mm) {
   sig$y <- max(acq$score_log2_vs_typical_protein) + step * (sig$level - 0.45)
   sig$tick <- 0.03 * rng
   sig$label <- ifelse(sig$p_adjust < 0.001, "italic(P)*'<0.001'",
-                      sprintf("italic(P)*'=%s'", formatC(signif(sig$p_adjust, 2), format = "fg", digits = 2)))
+                      sprintf("italic(P)*'=%s'", formatC(signif(sig$p_adjust, 2), format = "fg", digits = 2, flag = "#")))
   brk <- rbind(data.frame(cls = sig$cls, x = sig$lo + 0.06, xend = sig$hi - 0.06, y = sig$y, yend = sig$y),
                data.frame(cls = sig$cls, x = sig$lo + 0.06, xend = sig$lo + 0.06, y = sig$y, yend = sig$y - sig$tick),
                data.frame(cls = sig$cls, x = sig$hi - 0.06, xend = sig$hi - 0.06, y = sig$y, yend = sig$y - sig$tick))

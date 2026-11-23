@@ -104,7 +104,7 @@ f9_ed_external_full <- function(panel, svg_path, csv_path, w_mm, h_mm) {
   k$ypos <- match(k$ic, rev(ord))
   k$xpos <- match(k$external_signature, sort(unique(k$external_signature)))
   # External-signature NES is a measure no other panel colours, and every pairing
-  # is a strong enrichment (|NES| 1.25-3.69): nothing sits near zero, so it keeps
+  # is a strong enrichment (|NES| 1.25-3.69; 1.20-3.66 on the eight-animal tree): nothing sits near zero, so it keeps
   # its own symmetric limit (the data maximum, nothing cut) instead of the GO NES
   # limit, which would saturate most points
   lim <- max(abs(k$NES), na.rm = TRUE) * c(-1, 1)

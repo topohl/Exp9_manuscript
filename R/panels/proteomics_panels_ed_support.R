@@ -196,7 +196,13 @@ s5_ed_ca2_missingness <- function(panel, svg_path, csv_path, w_mm, h_mm) {
 s5_ed_ca2_displacement <- function(panel, svg_path, csv_path, w_mm, h_mm) {
   b <- hv_read_csv(repo_path(panel$primary_source))
   fam <- hv_palette()$typography$family
-  b$flag <- ifelse(b$qc_flag == "PASS", "", b$qc_flag)
+  # the acquisitions left out for depth (2026-11-23; the sample context carries left_out), not the QC flag
+  ctx_path <- grep("CA2_SLM_sample_context", as.character(unlist(panel$input_dependencies)), value = TRUE, fixed = TRUE)
+  if (length(ctx_path) != 1L) stop("s5_ed_ca2_displacement: CA2_SLM_sample_context is not declared once", call. = FALSE)
+  ctx <- hv_read_csv(repo_path(ctx_path))
+  b$left_out <- ctx$left_out[match(b$sample_id, ctx$sample_id)]
+  if (anyNA(b$left_out)) stop("s5_ed_ca2_displacement: an acquisition is missing from the sample context", call. = FALSE)
+  b$flag <- ifelse(b$left_out %in% TRUE, "left out", "")
   p <- ggplot2::ggplot(b, ggplot2::aes(fraction_missing_preimputation,
                                        mean_centred_value_of_always_observed_proteins)) +
     # group by shape as well as colour: the palette's RES (v3) is light and
@@ -204,7 +210,7 @@ s5_ed_ca2_displacement <- function(panel, svg_path, csv_path, w_mm, h_mm) {
     ggplot2::geom_point(ggplot2::aes(colour = StressGroup, shape = StressGroup),
                         size = 1.4) +
     ggplot2::geom_text(ggplot2::aes(label = flag), family = fam, size = hv_size(5),
-                       vjust = -0.9, colour = "grey25") +
+                       vjust = -0.9, hjust = "inward", colour = "grey25") +   # the deepest point sits at the right edge
     ggplot2::scale_colour_manual(values = hv_group_colours(), name = NULL) +
     ggplot2::scale_shape_manual(values = c(CON = 16, RES = 17, SUS = 15), name = NULL) +
     ggplot2::labs(x = "Fraction missing before imputation",
@@ -462,8 +468,8 @@ s5_ed_network_distance <- function(panel, svg_path, csv_path, w_mm, h_mm) {
   d$Group <- factor(d$StressGroup, levels = c("CON", "RES", "SUS"))
   # deterministic horizontal offset instead of geom_jitter
   d <- d[order(d$lab, d$Group, d$AnimalID), ]
-  d$off <- (stats::ave(seq_len(nrow(d)), paste(d$lab, d$Group),
-                       FUN = seq_along) - 2) * 0.16
+  d$off <- stats::ave(seq_len(nrow(d)), paste(d$lab, d$Group),   # centred for any group size (two SUS animals)
+                      FUN = function(i) (seq_along(i) - (length(i) + 1) / 2) * 0.16)
   d$xpos <- as.integer(d$Group) + d$off
   # the exact whole-network permutation p of each compartment, printed in its
   # facet (it replaced a separate panel that showed only these three values)

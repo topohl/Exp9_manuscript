@@ -77,7 +77,7 @@ testthat::test_that("five-state adaptation classification is exhaustive and tran
     "little detectable adaptation")
   testthat::expect_setequal(z$adaptation_pattern, expected)
   observed <- table(factor(z$adaptation_pattern, levels = expected))
-  testthat::expect_identical(as.integer(observed), c(25L, 26L, 12L, 3L, 60L))
+  testthat::expect_identical(as.integer(observed), c(29L, 31L, 9L, 2L, 55L))   # eight animals (nine: 25/26/12/3/60)
 
   res <- z$RES_CON_n_fdr > 0L
   sus <- z$SUS_CON_n_fdr > 0L
@@ -200,7 +200,7 @@ testthat::test_that("the registered Figure 3 is the promoted render", {
     stringsAsFactors = FALSE)
   b <- rd("b")
   testthat::expect_identical(nrow(b), 126L)
-  testthat::expect_identical(sum(b$n_fdr_supported > 0), 51L)
+  testthat::expect_identical(sum(b$n_fdr_supported > 0), 52L)   # eight animals (nine: 51)
   # the adaptation-state map is panel d since the layout of 2026-10-20
   c3 <- rd("d")
   classes <- c("resilience-specific remodeling",
@@ -208,14 +208,14 @@ testthat::test_that("the registered Figure 3 is the promoted render", {
                "divergent / opposing", "little detectable adaptation")
   testthat::expect_identical(
     as.integer(table(factor(c3$adaptation_pattern, levels = classes))),
-    c(25L, 26L, 12L, 3L, 60L))
+    c(29L, 31L, 9L, 2L, 55L))
   ex <- c3[!is.na(c3$exemplar), , drop = FALSE]
   testthat::expect_identical(ex$adaptation_pattern[order(ex$exemplar)],
-                             classes[c(4L, 2L, 3L)])
+                             classes[c(4L, 5L, 3L)])   # eight animals: soma CA2 RNA processing has no SUS-CON support
   # the pattern counts per compartment (the dropped bubble panel drew them)
   n_of <- function(comp) table(factor(c3$adaptation_pattern[c3$compartment == comp],
                                       levels = classes))
-  testthat::expect_identical(as.integer(n_of("Neuropil")), c(19L, 15L, 6L, 1L, 29L))
-  testthat::expect_identical(as.integer(n_of("Soma")), c(3L, 6L, 2L, 0L, 17L))
-  testthat::expect_identical(as.integer(n_of("Microglia ROI")), c(3L, 5L, 4L, 2L, 14L))
+  testthat::expect_identical(as.integer(n_of("Neuropil")), c(14L, 19L, 5L, 2L, 30L))
+  testthat::expect_identical(as.integer(n_of("Soma")), c(6L, 6L, 1L, 0L, 15L))
+  testthat::expect_identical(as.integer(n_of("Microglia ROI")), c(9L, 6L, 3L, 0L, 10L))
 })

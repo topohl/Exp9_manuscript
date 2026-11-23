@@ -129,20 +129,24 @@ testthat::test_that("SR-21: the shipped Figure 3a is the QC-aware panel", {
   # Two rows, and the second one is what the pre-QC panel never had.
   testthat::expect_true(any(grepl("FDR-supported DAPs", lab, fixed = TRUE)))
   testthat::expect_true(any(grepl("Robustness-qualified", lab, fixed = TRUE)))
-  testthat::expect_true(any(grepl("FDR-supported DAPs (37)", lab, fixed = TRUE)))
-  testthat::expect_true(any(grepl("Robustness-qualified (15)", lab, fixed = TRUE)))
+  # eight animals (2026-11-23): 97 FDR-supported, 67 of them in CA2 SLM, 11 robustness-qualified there; the six
+  # other units with FDR-supported proteins were not screened and show a dash
+  testthat::expect_true(any(grepl("FDR-supported DAPs (97)", lab, fixed = TRUE)))
+  testthat::expect_true(any(grepl("Robustness-qualified (11)", lab, fixed = TRUE)))
   nums <- suppressWarnings(as.integer(lab[grepl("^[0-9]+$", lab)]))
-  testthat::expect_identical(sum(nums, na.rm = TRUE), 52L)   # 37 + 15
-  testthat::expect_true(28L %in% nums)
-  testthat::expect_true(6L %in% nums)
+  testthat::expect_identical(sum(nums, na.rm = TRUE), 108L)   # 97 + 11
+  testthat::expect_true(67L %in% nums)
+  testthat::expect_true(11L %in% nums)
+  testthat::expect_identical(sum(lab == "–"), 6L)
   testthat::expect_false(any(grepl("hotspot", lab, ignore.case = TRUE)))
 
   sd <- path_results("source_data", "manuscript", "figure_03", "figure_03a_source_data.csv")
   testthat::skip_if_not(file.exists(sd), "Figure 3a source data not exported here")
   d <- utils::read.csv(sd, stringsAsFactors = FALSE)
   testthat::expect_true(all(c("canonical", "claimable") %in% names(d)))
-  testthat::expect_identical(sum(d$canonical), 37L)
-  testthat::expect_identical(sum(d$claimable), 15L)
+  testthat::expect_identical(sum(d$canonical), 97L)
+  testthat::expect_identical(sum(d$claimable, na.rm = TRUE), 11L)
+  testthat::expect_identical(sum(d$canonical[is.na(d$claimable)]), 30L)   # not screened
 })
 
 testthat::test_that("Figure 2 and the proteomics Extended Data are registered from their promoted renders", {
@@ -159,7 +163,7 @@ testthat::test_that("Figure 2 and the proteomics Extended Data are registered fr
                  extended_data_07 = paste0("07", letters[1:7]),   # e-g added 2026-10-30
                  extended_data_08 = paste0("08", letters[1:5]),
                  extended_data_09 = paste0("09", letters[1:3]),
-                 extended_data_10 = paste0("10", letters[1:5]))   # the stress analyses, since 2026-10-29
+                 extended_data_10 = paste0("10", letters[1:4]))   # the stress analyses, since 2026-10-29; 10e dropped 2026-11-22
   for (pid in names(panels)) {
     r <- reg[reg$publication_id == pid, , drop = FALSE]
     testthat::expect_identical(nrow(r), 1L, info = pid)
@@ -210,6 +214,6 @@ testthat::test_that("Figure 2 and the proteomics Extended Data are registered fr
   testthat::expect_equal(curves$shared_NES_strip_limit, c(2, 2, 2))
   testthat::expect_identical(unique(curves$curve_source),
     "source_data/pRoteomics/figure_03_adaptation/running_enrichment_curves.csv")
-  testthat::expect_identical(curves$set_size, c(507L, 297L, 105L))
-  testthat::expect_identical(curves$leading_edge_n, c(255L, 112L, 48L))
+  testthat::expect_identical(curves$set_size, c(513L, 299L, 107L))        # eight animals (nine: 507, 297, 105)
+  testthat::expect_identical(curves$leading_edge_n, c(249L, 90L, 55L))   # (nine: 255, 112, 48)
 })

@@ -1,5 +1,5 @@
 # Extended Data panels added on 2026-10-30 (pRoteomics describe_proteomic_animals and couple_network_edges_to_outcomes,
-# both on the primary tree): quality control across every unit and the design of the nine animals (Extended Data 7e-g),
+# both on the primary tree): quality control across every unit and the design of the proteomic animals (Extended Data 7e-g),
 # every animal's values of the Figure 3e-g exemplar proteins (Extended Data 8c-e, under each curve), and the edge-behaviour coupling on the
 # current outcomes (Extended Data 9c).
 #
@@ -54,8 +54,14 @@ hf_ed_missing_all <- function(panel, svg_path, csv_path, w_mm, h_mm) {
                    plot.margin = ggplot2::margin(1, 1, 3.5, 0.5, "mm"))
   out <- m[, c("dataset", "compartment", "unit", "acquisition", "animal_id", "group", "hemisphere", "plate", "run_order",
                "n_proteins_analysed", "n_missing", "fraction_missing", "n_quantified_all_features")]
+  n_an <- tapply(m$n_proteins_analysed, m$dataset, function(v) v[1])   # the imputation filter of each compartment
+  if (any(tapply(m$n_proteins_analysed, m$dataset, function(v) length(unique(v))) != 1L))
+    stop("hf_ed_missing_all: more than one analysed-protein count per compartment", call. = FALSE)
   out$reading <- paste0("fraction of the compartment's analysed proteins (missing in at most 70% of its acquisitions: ",
-                        "5,054 neuropil, 5,538 soma, 5,229 microglia-enriched ROI) missing before imputation; one point per acquisition")
+                        sprintf("%s neuropil, %s soma, %s microglia-enriched ROI",
+                                format(n_an[["neuron_neuropil"]], big.mark = ","), format(n_an[["neuron_soma"]], big.mark = ","),
+                                format(n_an[["microglia"]], big.mark = ",")),
+                        ") missing before imputation; one point per acquisition")
   write_csv_safe(out, csv_path)
   hv_save_panel(p, svg_path, w_mm, h_mm)
   invisible(list(status = "ok"))
@@ -93,14 +99,14 @@ hf_ed_pca_terms <- function(panel, svg_path, csv_path, w_mm, h_mm) {
                    legend.key.height = ggplot2::unit(3, "mm"), legend.margin = ggplot2::margin(0, 0, 0, -1, "mm"),
                    plot.margin = ggplot2::margin(0.5, 0.5, 0.5, 0.5, "mm"))
   out <- t[, c("dataset", "compartment", "PC", "variance_explained", "term", "eta_squared")]
-  out$reading <- paste0("PCA of the 4,242 proteins quantified in every compartment (the matrix of Figure 2c) within one ",
+  out$reading <- paste0("PCA of the 4,260 proteins quantified in every compartment (the matrix of Figure 2c) within one ",
                         "compartment's acquisitions; eta squared of a one-way fit of each PC on each term; descriptive")
   write_csv_safe(out, csv_path)
   hv_save_panel(p, svg_path, w_mm, h_mm)
   invisible(list(status = "ok"))
 }
 
-# 7g. The nine animals: group, behaviour batch, MS plate, and where each sits among the males on the ISS and early movement
+# 7g. The eight animals: group, behaviour batch, MS plate, and where each sits among the males on the ISS and early movement
 hf_ed_animal_design <- function(panel, svg_path, csv_path, w_mm, h_mm) {
   fam <- hf_fam()
   d <- hs_input(panel, "proteomic_animal_design")
@@ -172,9 +178,10 @@ hf_ed_coupling <- function(panel, svg_path, csv_path, w_mm, h_mm) {
   u$excludes_zero <- u$conf.low > 0 | u$conf.high < 0
   p <- ggplot2::ggplot(u, ggplot2::aes(estimate, ypos)) +
     ggplot2::geom_vline(xintercept = 0, linewidth = hv_lw("reference_pt"), colour = "grey55") +
-    ggplot2::geom_segment(ggplot2::aes(x = conf.low, xend = conf.high, yend = ypos, colour = excludes_zero), linewidth = hv_lw("reference_pt")) +
-    ggplot2::geom_point(ggplot2::aes(colour = excludes_zero), size = 0.8, shape = 16) +
-    ggplot2::scale_colour_manual(values = c(`TRUE` = unname(hv_evidence_colours()[["supported"]]), `FALSE` = "grey60"), guide = "none") +
+    # all intervals grey (2026-11-23): no association survives BH, so an unadjusted interval that excludes zero is not
+    # drawn as evidence; excludes_zero stays in the source data and the legend names them
+    ggplot2::geom_segment(ggplot2::aes(x = conf.low, xend = conf.high, yend = ypos), colour = "grey60", linewidth = hv_lw("reference_pt")) +
+    ggplot2::geom_point(colour = "grey60", size = 0.8, shape = 16) +
     ggplot2::scale_y_continuous(breaks = seq_along(lev), labels = lev, expand = ggplot2::expansion(add = 0.6)) +
     ggplot2::scale_x_continuous(limits = c(-1, 1), breaks = c(-1, -0.5, 0, 0.5, 1), labels = hv_minus_labels) +
     ggplot2::facet_wrap(~ out_lab, nrow = 1) +
@@ -185,10 +192,12 @@ hf_ed_coupling <- function(panel, svg_path, csv_path, w_mm, h_mm) {
                    strip.text = ggplot2::element_text(size = HF_MIN_PT, colour = "black"), strip.background = ggplot2::element_blank(),
                    panel.spacing.x = ggplot2::unit(1.6, "mm"), plot.margin = ggplot2::margin(1, 1.5, 0.5, 0.5, "mm"))
   out <- u[, c("Edge", "Outcome", "outcome_label", "n", "estimate", "conf.low", "conf.high", "statistic", "df", "p.value",
-               "p.adj_BH_within_outcome", "p.adj_BH_all")]
-  out$reading <- sprintf(paste0("nine male animals; Pearson r with the Fisher-z 95%% interval; smallest BH-adjusted P within an outcome %.2f ",
-                                "(%.2f across all 40 tests); a limited-power negative result, not evidence of absence"),
-                         min(u$p.adj_BH_within_outcome), min(u$p.adj_BH_all))
+               "p.adj_BH_within_outcome", "p.adj_BH_all", "excludes_zero")]
+  if (length(unique(u$n)) != 1L) stop("hf_ed_coupling: the edges are not on one set of animals", call. = FALSE)
+  out$reading <- sprintf(paste0("%d male animals; Pearson r with the Fisher-z 95%% interval; %d of the 40 unadjusted intervals ",
+                                "exclude zero; smallest BH-adjusted P within an outcome %.2f (%.2f across all 40 tests); ",
+                                "a limited-power negative result, not evidence of absence"),
+                         unique(u$n), sum(u$excludes_zero), min(u$p.adj_BH_within_outcome), min(u$p.adj_BH_all))
   write_csv_safe(out, csv_path)
   hv_save_panel(p, svg_path, w_mm, h_mm)
   invisible(list(status = "ok"))

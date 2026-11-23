@@ -244,7 +244,7 @@ figures:
         w: 40
         h: 38
       - id: 2c
-        reader: "Principal-component analysis of the 4,242 protein groups shared by all compartments, all 323 acquisitions: colour region, shape compartment"
+        reader: "Principal-component analysis of the 4,260 protein groups shared by all compartments, all 287 acquisitions: colour region, shape compartment"
         v9_panel_id: v9_pca
         description: >-
           the global proteome is organised by compartment and, within it, by region before any
@@ -495,8 +495,8 @@ figures:
         reader: "Proteins with FDR < 0.05 for susceptible versus resilient per spatial unit, and the number that passed the CA2 stratum lacunosum-moleculare robustness screen"
         v9_panel_id: v9_dap_track
         description: >-
-          spatial differential-abundance burden, retaining the existing canonical
-          and robustness-qualified SUS-RES counts.
+          SUS-RES proteins with FDR < 0.05 per spatial unit and, for CA2 SLM only, the number the
+          robustness audit qualifies; FDR-supported proteins in other units are marked not screened.
         producer_script: figures/scripts/figure_03_panels.R
         renderer: f3a_dap_burden
         render_mode: copy_svg
@@ -504,7 +504,8 @@ figures:
         figure_source: results/figures/manuscript_candidates/final_truth_v9/figure_03/panels/v9_dap_track.svg
         primary_source: results/source_data/manuscript_candidates/final_truth_v9/figure_03/v9_dap_track_source_data.csv
         input_dependencies:
-          - source_data/pRoteomics/figure_03/figure_03a_source_data.csv
+          - results/source_data/differential_abundance/build_sus_res_dap_atlas/sus_res_dap_counts.csv
+          - results/tables/11_spatial_systems/ca2_slm_robustness/CA2_SLM_DAP_robustness.csv
         scientific_contract: sparse_single_protein_da
         biological_unit: animal
         hemisphere_handling: canonical_animal_level_bilaterally_aggregated
@@ -1107,6 +1108,7 @@ figures:
         primary_source: results/source_data/manuscript_candidates/final_truth_v9/extended_data/v9_ed_ca2_displacement_source_data.csv
         input_dependencies:
           - results/tables/11_spatial_systems/ca2_slm_robustness/CA2_SLM_normalization_bias_context.csv
+          - results/tables/11_spatial_systems/ca2_slm_robustness/CA2_SLM_sample_context.csv
         scientific_contract: ca2_qc
         biological_unit: animal
         hemisphere_handling: canonical_animal_level_bilaterally_aggregated
@@ -1115,12 +1117,12 @@ figures:
         w: 62
         h: 56
       - id: 07d
-        reader: "Effect sizes of the 28 CA2 stratum lacunosum-moleculare proteins with and without the two QC-failed hemispheres, by robustness class"
+        reader: "Effect sizes of the 14 judged CA2 stratum lacunosum-moleculare proteins (of 67 with SUS-RES FDR < 0.05), with and without the shallowest acquisitions, by robustness class"
         v9_panel_id: v9_ed_ca2_sensitivity
         description: >-
-          canonical effect versus the effect with QC-failed hemispheres dropped;
-          the key carries the robustness-class counts (the separate count panel
-          was dropped on 2026-10-20).
+          canonical effect versus the effect with the shallowest acquisitions left out, for the 14 judged
+          proteins by name; the 53 with insufficient observed data form one summary row; the key carries the
+          class counts (the separate count panel was dropped on 2026-10-20); all 67 are in the source data.
         producer_script: figures/scripts/extended_data_proteomics_panels.R
         renderer: f9_ed_ca2_sensitivity
         render_mode: copy_svg
@@ -1178,10 +1180,10 @@ figures:
         w: 86
         h: 28
       - id: 07g
-        reader: "The nine proteomic animals: group, behaviour batch, MS plate, ISS and early movement with their ranks among the males"
+        reader: "The eight proteomic animals: group, behaviour batch, MS plate, ISS and early movement with their ranks among the males"
         v9_panel_id: v9_ed_animal_design
         description: >-
-          design table of the nine animals with their behaviour outcomes (pRoteomics describe_proteomic_animals from the frozen behaviour bundles).
+          design table of the eight animals with their behaviour outcomes (pRoteomics describe_proteomic_animals from the frozen behaviour bundles).
         producer_script: figures/scripts/extended_data_proteomics_panels.R
         renderer: hf_ed_animal_design
         render_mode: copy_svg
@@ -1273,6 +1275,7 @@ figures:
           - source_data/pRoteomics/figure_03_adaptation/selection.csv
           - source_data/pRoteomics/figure_03_adaptation/running_enrichment_curves.csv
           - results/source_data/spatial_validation/describe_proteomic_animals/exemplar_proteins_by_animal.csv
+          - source_data/pRoteomics/figure_03_adaptation/protein_zoom_values.csv
         scientific_contract: gsea_support_detailed
         biological_unit: animal
         hemisphere_handling: canonical_animal_level_bilaterally_aggregated
@@ -1296,6 +1299,7 @@ figures:
           - source_data/pRoteomics/figure_03_adaptation/selection.csv
           - source_data/pRoteomics/figure_03_adaptation/running_enrichment_curves.csv
           - results/source_data/spatial_validation/describe_proteomic_animals/exemplar_proteins_by_animal.csv
+          - source_data/pRoteomics/figure_03_adaptation/protein_zoom_values.csv
         scientific_contract: gsea_support_detailed
         biological_unit: animal
         hemisphere_handling: canonical_animal_level_bilaterally_aggregated
@@ -1319,6 +1323,7 @@ figures:
           - source_data/pRoteomics/figure_03_adaptation/selection.csv
           - source_data/pRoteomics/figure_03_adaptation/running_enrichment_curves.csv
           - results/source_data/spatial_validation/describe_proteomic_animals/exemplar_proteins_by_animal.csv
+          - source_data/pRoteomics/figure_03_adaptation/protein_zoom_values.csv
         scientific_contract: gsea_support_detailed
         biological_unit: animal
         hemisphere_handling: canonical_animal_level_bilaterally_aggregated
@@ -1391,7 +1396,7 @@ figures:
         w: 175
         h: 44
       - id: 09c
-        reader: "Correlations of every network edge with the current behaviour outcomes (rerun 2026-10-30)"
+        reader: "Correlations of the eight declared neuropil network edges with the current behaviour outcomes (eight animals)"
         v9_panel_id: v9_ed_coupling
         description: >-
           every distinct edge-behaviour correlation; an underpowered null.
@@ -1414,12 +1419,12 @@ figures:
 
   # Stress analyses (added 2026-10-29): published stress datasets against ours, how far the published datasets
   # agree with each other, stress exposure in the microglia-enriched ROIs, the unit specificity of the CA2 SLM
-  # SUS-RES difference and the post hoc Npy lead. Statistics in pRoteomics (test_stress_exposure,
+  # SUS-RES difference (the post hoc Npy lead was dropped on 2026-11-22). Statistics in pRoteomics (test_stress_exposure,
   # test_unit_specificity, compare_external_stress_studies); imported by tools/import_primary_inputs.R.
   ED_stress_analyses:
     title: Extended Data Figure 10
     width_mm: 183
-    height_mm: 156
+    height_mm: 106
     layout_mode: absolute
     manuscript_role: proteomics_extended_data
     is_numbered_manuscript_figure: true
@@ -1434,12 +1439,13 @@ figures:
       differences we see?
     panels:
       - id: 10a
-        reader: "Agreement of our SUS / RES / CON differences with 16 published hippocampal stress datasets, against the relabelling null of the nine animals"
+        reader: "Agreement of our SUS / RES / CON differences with 16 published hippocampal stress datasets, against the relabelling null of the eight animals"
         v9_panel_id: v9_ed_external_concordance
         description: >-
           Spearman correlation of our per-unit t with each published dataset's statistic, gene and
-          GO-programme level, mean over matched units; exact null over the 1,680 assignments of the nine
-          animals to three groups. Statistics computed in pRoteomics compare_external_stress_studies.
+          GO-programme level, mean over matched units; exact contrast-specific relabelling null of the eight
+          animals (10 relabellings for SUS-RES and SUS-CON, 20 for RES-CON, all 560 for stressed-CON), BH on
+          that P. Statistics computed in pRoteomics compare_external_stress_studies.
         producer_script: figures/scripts/extended_data_proteomics_panels.R
         renderer: hf_ed_external_concordance
         render_mode: copy_svg
@@ -1483,7 +1489,7 @@ figures:
         v9_panel_id: v9_ed_exposure_microglia
         description: >-
           animal means of a within-acquisition ratio in the four microglia-enriched ROIs; stressed minus CON
-          with the exact permutation P over 84 labellings. Statistics computed in pRoteomics test_stress_exposure.
+          with the exact permutation P over 56 labellings. Statistics computed in pRoteomics test_stress_exposure.
         producer_script: figures/scripts/extended_data_proteomics_panels.R
         renderer: hf_ed_exposure_microglia
         render_mode: copy_svg
@@ -1522,29 +1528,6 @@ figures:
         "y": 54
         w: 101
         h: 48
-      - id: 10e
-        reader: "Post hoc lead: Npy lower in the three susceptible animals across the units where it is fully observed"
-        v9_panel_id: v9_ed_npy_lead
-        description: >-
-          unit-centred animal-level Npy and its score over units; SUS against the other six animals with the
-          exact permutation P over 84 labellings; selected after a probe, so a described lead. Statistics
-          computed in pRoteomics test_stress_exposure.
-        producer_script: figures/scripts/extended_data_proteomics_panels.R
-        renderer: hf_ed_npy_lead
-        render_mode: copy_svg
-        source_data_mode: copy_csv
-        figure_source: results/figures/manuscript_candidates/final_truth_v9/extended_data/panels/v9_ed_npy_lead.svg
-        primary_source: results/source_data/manuscript_candidates/final_truth_v9/extended_data/v9_ed_npy_lead_source_data.csv
-        input_dependencies:
-          - results/source_data/spatial_validation/test_stress_exposure/stress_exposure_npy_by_animal.csv
-          - results/source_data/spatial_validation/test_stress_exposure/stress_exposure_npy_tests.csv
-        scientific_contract: post_hoc_lead
-        biological_unit: animal
-        hemisphere_handling: canonical_animal_level_bilaterally_aggregated
-        x: 4
-        "y": 106
-        w: 175
-        h: 46
 
   # Behavioural Extended Data, canonicalised in Phase 6A into two figures.
   #
@@ -1988,141 +1971,3 @@ figures:
       - id: 01e
         description: >-
           Cohen's d of all 24 habituation measures, four comparisons per sex.
-  # Manuscript-SUPPORTING, not a numbered manuscript figure. This is a
-  # candidate-comparison / immunostaining-planning visualisation over three
-  # already-nominated proteins. It introduces no new inferential analysis: both
-  # panels read frozen source data and every log2FC and FDR is a verified copy
-  # of the canonical differential-abundance output.
-  S_immunostaining_candidates:
-    title: Manuscript-supporting - immunostaining candidate comparison
-    manuscript_role: supporting_candidate_comparison
-    is_numbered_manuscript_figure: false
-    width_mm: 183
-    height_mm: 114
-    panels:
-      - id: SIa
-        description: Animal-level abundance of three immunostaining candidates across the ten neuropil region x layer units, by outcome group
-        producer_script: figures/candidates/immunostaining_candidates.R
-        render_mode: render_candidate_abundance
-        figure_source: results/figures/manuscript/immunostaining_candidates/immunostaining_candidates_abundance.svg
-        primary_source: results/source_data/10_biological_integration/immunostaining_candidate_comparison/immunostaining_candidates_animal_abundance.csv
-        input_dependencies:
-          - results/source_data/10_biological_integration/immunostaining_candidate_comparison/immunostaining_candidates_animal_abundance.csv
-        required_columns: [ProteinGroupID, GeneSymbol, UniProt, spatial_unit, spatial_unit_display, spatial_order, AnimalID, ExpGroup, abundance]
-        scientific_contract: descriptive_candidate_comparison_no_new_inference
-        biological_unit: animal
-        hemisphere_handling: canonical_animal_level_hemisphere_averaged_ProTigy_GCT
-        row: 1
-        col: 1
-      - id: SIb
-        description: Canonical SUS-RES log2 fold change per neuropil region x layer unit for the same three candidates, BH-FDR <= 0.05 marked
-        producer_script: figures/candidates/immunostaining_candidates.R
-        render_mode: render_candidate_sus_res
-        figure_source: results/figures/manuscript/immunostaining_candidates/immunostaining_candidates_sus_res_log2fc.svg
-        primary_source: results/source_data/10_biological_integration/immunostaining_candidate_comparison/immunostaining_candidates_sus_res_effects.csv
-        input_dependencies:
-          - results/source_data/10_biological_integration/immunostaining_candidate_comparison/immunostaining_candidates_sus_res_effects.csv
-        required_columns: [ProteinGroupID, GeneSymbol, spatial_unit, spatial_unit_display, spatial_order, contrast, log2FC, p_value, fdr_bh, fdr_supported, canonical_source_key]
-        scientific_contract: canonical_SUS_RES_DA_values_copied_and_verified_no_refit
-        biological_unit: animal
-        hemisphere_handling: canonical_animal_level_hemisphere_averaged_ProTigy_GCT
-        confidence_interval: none_available_in_canonical_DA_output
-        row: 2
-        col: 1
-
-  # The ten screened candidates. Also manuscript-SUPPORTING. The screen is
-  # selection only - it consumes the existing CA2-SLM robustness classes and
-  # WGCNA candidate tiers rather than deriving new ones - and every candidate
-  # carries an explicit evidence class that the figure prints in its facet
-  # label, because three of the ten have no FDR-supported context at all.
-  S_immunostaining_panel:
-    title: Manuscript-supporting - screened immunostaining candidate panel
-    manuscript_role: supporting_candidate_screen
-    is_numbered_manuscript_figure: false
-    width_mm: 183
-    height_mm: 178
-    panels:
-      - id: SPa
-        description: Animal-level abundance of the ten screened candidates across the ten neuropil region x layer units, by outcome group
-        producer_script: figures/candidates/immunostaining_panel.R
-        render_mode: render_panel_abundance
-        figure_source: results/figures/manuscript/immunostaining_candidate_panel/immunostaining_panel_abundance.svg
-        primary_source: results/source_data/10_biological_integration/immunostaining_candidate_panel/candidate_panel_animal_abundance.csv
-        input_dependencies:
-          - results/source_data/10_biological_integration/immunostaining_candidate_panel/candidate_panel_animal_abundance.csv
-          - results/source_data/10_biological_integration/immunostaining_candidate_panel/candidate_panel_selection.csv
-        required_columns: [ProteinGroupID, GeneSymbol, UniProt, panel_rank, evidence_class, spatial_unit, spatial_unit_display, spatial_order, AnimalID, ExpGroup, abundance]
-        scientific_contract: descriptive_candidate_screen_no_new_inference
-        biological_unit: animal
-        hemisphere_handling: canonical_animal_level_hemisphere_averaged_ProTigy_GCT
-        row: 1
-        col: 1
-      - id: SPb
-        description: Canonical SUS-RES log2 fold change for the ten screened candidates, BH-FDR <= 0.05 marked, evidence class shown per facet
-        producer_script: figures/candidates/immunostaining_panel.R
-        render_mode: render_panel_sus_res
-        figure_source: results/figures/manuscript/immunostaining_candidate_panel/immunostaining_panel_sus_res_log2fc.svg
-        primary_source: results/source_data/10_biological_integration/immunostaining_candidate_panel/candidate_panel_sus_res_effects.csv
-        input_dependencies:
-          - results/source_data/10_biological_integration/immunostaining_candidate_panel/candidate_panel_sus_res_effects.csv
-          - results/source_data/10_biological_integration/immunostaining_candidate_panel/candidate_panel_selection.csv
-        required_columns: [ProteinGroupID, GeneSymbol, spatial_unit, spatial_unit_display, spatial_order, contrast, log2FC, p_value, fdr_bh, fdr_supported, evidence_class, panel_rank]
-        scientific_contract: canonical_SUS_RES_DA_values_copied_and_verified_no_refit
-        biological_unit: animal
-        hemisphere_handling: canonical_animal_level_hemisphere_averaged_ProTigy_GCT
-        confidence_interval: none_available_in_canonical_DA_output
-        evidence_class_required: true
-        row: 2
-        col: 1
-
-  # The separation screen's panel. Manuscript-SUPPORTING, and deliberately NOT
-  # an FDR panel: at three animals per group a BH-FDR value is variance
-  # dominated, so it ranks small clean effects above large visible ones. This
-  # panel ranks on what decides whether a difference is detectable on tissue -
-  # fold change, complete separation between groups, directional consistency
-  # across units and within-group tightness. Every measure is descriptive. No
-  # p-value is derived, no model is fitted, and no candidate here is presented
-  # as a statistical result: it is a staining-planning shortlist.
-  S_immunostaining_separation:
-    title: Manuscript-supporting - separation-ranked immunostaining candidate panel
-    manuscript_role: supporting_candidate_screen
-    is_numbered_manuscript_figure: false
-    width_mm: 183
-    height_mm: 178
-    panels:
-      - id: SSa
-        description: Animal-level abundance of the ten separation-ranked candidates across the ten neuropil region x layer units, by outcome group
-        producer_script: figures/candidates/immunostaining_panel.R
-        render_mode: render_panel_abundance
-        render_selector: IMMUNO_PANEL_SET=separation
-        figure_source: results/figures/manuscript/immunostaining_separation_panel/immunostaining_separation_abundance.svg
-        primary_source: results/source_data/10_biological_integration/immunostaining_separation_screen/separation_panel_animal_abundance.csv
-        input_dependencies:
-          - results/source_data/10_biological_integration/immunostaining_separation_screen/separation_panel_animal_abundance.csv
-          - results/source_data/10_biological_integration/immunostaining_separation_screen/separation_candidate_panel.csv
-        required_columns: [ProteinGroupID, GeneSymbol, UniProt, panel_rank, spatial_unit, spatial_unit_display, spatial_order, AnimalID, ExpGroup, abundance]
-        scientific_contract: descriptive_separation_screen_no_new_inference
-        biological_unit: animal
-        hemisphere_handling: canonical_animal_level_hemisphere_averaged_ProTigy_GCT
-        row: 1
-        col: 1
-      - id: SSb
-        description: SUS-RES log2 fold change per neuropil region x layer unit for the same ten candidates, computed as the animal-level group mean difference and verified equal to the canonical differential-abundance log2FC
-        producer_script: figures/candidates/immunostaining_panel.R
-        render_mode: render_panel_sus_res
-        render_selector: IMMUNO_PANEL_SET=separation
-        figure_source: results/figures/manuscript/immunostaining_separation_panel/immunostaining_separation_sus_res_log2fc.svg
-        primary_source: results/source_data/10_biological_integration/immunostaining_separation_screen/separation_panel_sus_res_effects.csv
-        input_dependencies:
-          - results/source_data/10_biological_integration/immunostaining_separation_screen/separation_panel_sus_res_effects.csv
-          - results/source_data/10_biological_integration/immunostaining_separation_screen/separation_candidate_panel.csv
-        required_columns: [ProteinGroupID, GeneSymbol, spatial_unit, spatial_unit_display, spatial_order, contrast, log2FC, mean_SUS, mean_RES, sd_SUS, sd_RES, complete_separation, z_factor, ssmd, fully_observed, panel_rank]
-        scientific_contract: descriptive_separation_measures_no_p_value_derived
-        biological_unit: animal
-        hemisphere_handling: canonical_animal_level_hemisphere_averaged_ProTigy_GCT
-        confidence_interval: none_drawn_group_n_is_three
-        fdr_marking: absent_by_construction_this_panel_is_not_fdr_ranked
-        selection_gates: [fully_observed_only, complete_separation, abs_log2FC_ge_1, abs_ssmd_ge_1]
-        z_factor_used_as_gate: false
-        row: 2
-        col: 1

@@ -174,27 +174,68 @@ f3a_adaptation_states <- function(inventory) {
   states
 }
 
+# Figure 3a: SUS-RES proteins with BH FDR < 0.05 per unit (the Figure 3 limma model) and, in CA2 SLM only, the
+# robustness audit. Built from the imported tables of the primary pRoteomics tree (2026-11-23, eight animals; until then a
+# hand-derived frozen table): the audit covers CA2 SLM alone, so FDR-supported proteins in other units are "not screened"
+# (a dash), never counted as qualified.
+F3A_UNITS <- data.frame(
+  dataset = rep(c("neuron_neuropil", "neuron_soma", "microglia"), c(10L, 4L, 4L)),
+  unit = c("CA1_so", "CA1_sr", "CA1_slm", "CA2_so", "CA2_sr", "CA2_slm", "CA3_so", "CA3_sr", "DG_mo", "DG_po",
+           "CA1_sp", "CA2_sp", "CA3_sp", "DG_sg", "CA1", "CA2", "CA3", "DG"),
+  display = c("CA1 SO", "CA1 SR", "CA1 SLM", "CA2 SO", "CA2 SR", "CA2 SLM", "CA3 SO", "CA3 SR", "DG MO", "DG PO",
+              "CA1", "CA2", "CA3", "DG", "CA1", "CA2", "CA3", "DG"),
+  xpos = 1:18, stringsAsFactors = FALSE)
+
+f3a_dap_table <- function(panel) {
+  counts <- hv_read_csv(repo_path(panel$primary_source))
+  rob_path <- grep("CA2_SLM_DAP_robustness", unlist(panel$input_dependencies), value = TRUE, fixed = TRUE)
+  if (length(rob_path) != 1L) stop("f3a_dap_burden: the CA2 SLM robustness audit is not declared once.", call. = FALSE)
+  rob <- hv_read_csv(repo_path(rob_path))
+  key <- ifelse(counts$dataset == "microglia", counts$spatial_unit, counts$route_unit)
+  k <- match(paste(F3A_UNITS$dataset, F3A_UNITS$unit), paste(counts$dataset, key))
+  if (nrow(counts) != 18L || anyNA(k)) stop("f3a_dap_burden: the SUS-RES counts do not cover the 18 units.", call. = FALSE)
+  z <- F3A_UNITS
+  z$canonical <- as.integer(counts$n_DAP_FDR05[k])
+  slm <- z$dataset == "neuron_neuropil" & z$unit == "CA2_slm"
+  cls <- as.character(rob$CA2_SLM_robustness_class)
+  if (length(cls) != z$canonical[slm] || !all(cls %in% names(f9_qc_class_labels)))
+    stop("f3a_dap_burden: the CA2 SLM audit (", length(cls), " proteins) does not match the CA2 SLM count (",
+         z$canonical[slm], ").", call. = FALSE)
+  n_cls <- function(x) sum(cls == x)
+  z$claimable <- ifelse(z$canonical == 0L, 0L, NA_integer_)
+  z$claimable[slm] <- n_cls("robust_to_missingness_and_QC")
+  z$screening <- ifelse(slm, "CA2 SLM robustness audit", ifelse(z$canonical == 0L, "no FDR-supported protein", "not screened"))
+  z$screen_note <- ifelse(slm, sprintf("CA2 SLM robustness audit: %d robustness-qualified", z$claimable),
+                          ifelse(z$canonical == 0L, "no FDR-supported protein",
+                                 "not screened (no robustness audit outside CA2 SLM)"))
+  z$reading <- sprintf(paste0(
+    "%d of 18 spatial units have no FDR-supported SUS-RES protein. %d FDR-supported in total, %d of them in CA2 SLM: ",
+    "%d robustness-qualified, %d imputation-sensitive, %d depth-sensitive and %d with insufficient observed data. ",
+    "The %d in other units were not screened."),
+    sum(z$canonical == 0L), sum(z$canonical), z$canonical[slm], n_cls("robust_to_missingness_and_QC"),
+    n_cls("supported_but_QC_sensitive"), n_cls("not_claimable_due_to_QC"), n_cls("insufficient_observed_data"),
+    sum(z$canonical[!slm]))
+  z
+}
+
 f3a_dap_burden <- function(panel, svg_path, csv_path, w_mm, h_mm) {
-  z <- hv_read_csv(repo_path(panel$primary_source))
-  need <- c("dataset", "unit", "display", "canonical", "claimable", "xpos")
-  if (!all(need %in% names(z)) || nrow(z) != 18L)
-    stop("Frozen Figure 3a source is malformed.", call. = FALSE)
+  z <- f3a_dap_table(panel)
   fam <- hf_fam()
   long <- rbind(
     data.frame(xpos = z$xpos, row = 2L, n = z$canonical),
     data.frame(xpos = z$xpos, row = 1L, n = z$claimable))
-  long$label <- as.character(long$n)
-  long$colour <- ifelse(long$n == 0L, "grey76",
+  long$label <- ifelse(is.na(long$n), "\u2013", as.character(long$n))
+  long$colour <- ifelse(is.na(long$n) | long$n == 0L, "grey76",
                         ifelse(long$row == 2L, "grey12", "#B45F4B"))
   labs <- data.frame(
     row = c(2, 1),
     label = c(sprintf("FDR-supported DAPs (%d)", sum(z$canonical)),
-              sprintf("Robustness-qualified (%d)", sum(z$claimable))))
+              sprintf("Robustness-qualified (%d)", sum(z$claimable, na.rm = TRUE))))
   p <- ggplot2::ggplot(long, ggplot2::aes(xpos, row)) +
     ggplot2::geom_tile(fill = "grey97", colour = "white", linewidth = 0.3) +
     ggplot2::geom_text(ggplot2::aes(label = label), colour = long$colour,
                        family = fam, size = hf_sz(5.2),
-                       fontface = ifelse(long$n > 0, "bold", "plain")) +
+                       fontface = ifelse(!is.na(long$n) & long$n > 0, "bold", "plain")) +
     ggplot2::geom_text(data = labs,
       ggplot2::aes(x = -3.2, y = row, label = label), inherit.aes = FALSE,
       hjust = 0, family = fam, size = hf_sz(5.0), colour = "grey18") +
@@ -204,8 +245,9 @@ f3a_dap_burden <- function(panel, svg_path, csv_path, w_mm, h_mm) {
     ggplot2::theme(axis.text = ggplot2::element_blank(),
                    plot.margin = ggplot2::margin(0.5, 1, 0, 1, "mm"))
   z$summary_rule <- paste0(
-    "Canonical SUS-RES FDR-supported proteins and the existing CA2-SLM ",
-    "robustness qualification; no new differential analysis.")
+    "SUS-RES proteins with BH FDR < 0.05 per unit (limma, the Figure 3 model); robustness audit in CA2 SLM only; ",
+    "FDR-supported proteins in other units were not screened (claimable column NA, drawn as a dash); ",
+    "no new differential analysis.")
   write_csv_safe(z, csv_path)
   hv_save_panel(p, svg_path, w_mm, h_mm)
   invisible(list(status = "ok"))

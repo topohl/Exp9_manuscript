@@ -12,8 +12,9 @@ testthat::test_that("the proteomic statistics import matches its manifest", {
   }
   p <- utils::read.csv(file.path(d, "protein_statistics.csv"), stringsAsFactors = FALSE)
   testthat::expect_identical(nrow(p), 63L)
-  # the stored P is the moderated t on residual df (60 neuropil, 24 soma and microglia) plus a per-protein prior df of about 2
+  # the stored P is the moderated t on residual df (eight animals: 50 neuropil, 20 soma and microglia) plus a per-protein
+  # prior df of about 2
   dfs <- mapply(function(t, pv) stats::uniroot(function(d) 2 * stats::pt(-abs(t), d) - pv, c(1, 1000))$root, p$t, p$pval)
   np <- p$dataset == "neuron_neuropil"
-  testthat::expect_true(all(dfs[np] > 60 & dfs[np] < 63) && all(dfs[!np] > 24 & dfs[!np] < 27))
+  testthat::expect_true(all(dfs[np] > 50 & dfs[np] < 53) && all(dfs[!np] > 20 & dfs[!np] < 23))
 })
