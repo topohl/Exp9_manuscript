@@ -1,0 +1,23 @@
+"dataset","module_id","spatial_unit","figure2_panel","GO_ID","GO_term","n_term","null_p_link","peaks_without_term_proteins"
+"neuron_soma","WGCNA_m06","ca2","f","GO:0015986","proton motive force-driven ATP synthesis",58,1,TRUE
+"neuron_soma","WGCNA_m02","dg","f","GO:0051276","chromosome organization",205,1,TRUE
+"neuron_soma","WGCNA_m06","ca2","f","GO:0007007","inner mitochondrial membrane organization",29,0.4075,TRUE
+"neuron_soma","WGCNA_m01","ca3","f","GO:0007029","endoplasmic reticulum organization",61,0.6625,TRUE
+"neuron_soma","WGCNA_m02","dg","f","GO:0048024","regulation of mRNA splicing, via spliceosome",86,1,TRUE
+"neuron_soma","WGCNA_m02","dg","f","GO:0009451","RNA modification",53,0.9825,TRUE
+"neuron_soma","WGCNA_m01","ca3","f","GO:0098930","axonal transport",58,0.2075,TRUE
+"neuron_neuropil","WGCNA_m02","ca1_slm","g","GO:0006119","oxidative phosphorylation",107,1,TRUE
+"neuron_neuropil","WGCNA_m06","ca1_slm","g","GO:0006635","fatty acid beta-oxidation",45,0.9,TRUE
+"neuron_neuropil","WGCNA_m05","ca1_sr","g","GO:0006888","endoplasmic reticulum to Golgi vesicle-mediated transport",88,0.0275,TRUE
+"neuron_neuropil","WGCNA_m05","ca1_sr","g","GO:0006413","translational initiation",100,0.0175,TRUE
+"neuron_neuropil","WGCNA_m02","ca2_slm","h","GO:0006119","oxidative phosphorylation",107,1,TRUE
+"neuron_neuropil","WGCNA_m04","ca2_sr","h","GO:0030705","cytoskeleton-dependent intracellular transport",125,0.15,TRUE
+"neuron_neuropil","WGCNA_m02","ca2_slm","h","GO:0051560","mitochondrial calcium ion homeostasis",20,0.4175,TRUE
+"neuron_neuropil","WGCNA_m07","ca2_sr","h","GO:0071786","endoplasmic reticulum tubular network organization",18,0.135,TRUE
+"neuron_neuropil","WGCNA_m02","ca2_slm","h","GO:0009063","amino acid catabolic process",60,0.995,TRUE
+"neuron_neuropil","WGCNA_m04","ca2_sr","h","GO:0038202","TORC1 signaling",70,0.01,TRUE
+"neuron_neuropil","WGCNA_m04","dg_po","i","GO:0010970","transport along microtubule",113,0.4975,TRUE
+"neuron_neuropil","WGCNA_m02","dg_mo","i","GO:0015986","proton motive force-driven ATP synthesis",58,0.5125,TRUE
+"neuron_neuropil","WGCNA_m01","dg_po","i","GO:0031340","positive regulation of vesicle fusion",25,0.3075,TRUE
+"neuron_neuropil","WGCNA_m14","dg_mo","i","GO:1902476","chloride transmembrane transport",41,0.025,TRUE
+"neuron_neuropil","WGCNA_m12","dg_po","i","GO:0000398","mRNA splicing, via spliceosome",116,0.755,TRUE

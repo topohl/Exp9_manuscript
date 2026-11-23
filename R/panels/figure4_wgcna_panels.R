@@ -42,7 +42,10 @@ F4W_TERRITORY <- c(CA1_slm = "PP", CA2_slm = "PP", DG_mo = "PP", CA3_sr = "MF", 
 # acquisitions of the compartment). A measure no other figure shares, so it takes its own symmetric limit:
 # with 4 units a profile cannot exceed about 1.5 SD, and 1.5 lets soma and ROI rows reach full colour.
 F4W_SD_LIMIT <- 1.5
-F4W_FRAGILE_MAX <- 3L       # recovered in at most 3 of 9 leave-one-animal-out rebuilds: drawn grey / faded
+# Stability column (eight animals, 2026-11-23): bilateral reproducibility, the median over the animals of the
+# left-right r of the module's spatial profile (modules.csv stability_label); rows the pipeline classes as poor
+# bilateral reproducibility (modules.csv fragile) are drawn grey / faded.
+F4W_STABILITY_HEADER <- "Left–right r"
 F4W_EXEMPLAR1_MIN <- 0.10   # b shows the share of exemplar 1's leading edge from this share on
 F4W_RESTATES_P <- 0.95      # a Figure 2 link whose selection-matched null P is at least this restates its term
 F4W_WRAP <- 52              # original labels wrap at this many characters (two lines at most)
@@ -54,8 +57,8 @@ F4W_CLASS_FILL <- c(dominant = "grey25", shared_top = "grey62", no_structure = "
 f4w_read <- function(dir) {
   miss <- F4W_FILES[!file.exists(file.path(dir, F4W_FILES))]
   if (length(miss)) stop("Figure 4 WGCNA bundle incomplete: ", paste(miss, collapse = ", "), call. = FALSE)
-  rd <- function(f) utils::read.csv(file.path(dir, f), stringsAsFactors = FALSE, check.names = FALSE)
-  x <- list(modules = rd("modules.csv"), profiles = rd("module_profiles.csv"),
+  rd <- function(f, ...) utils::read.csv(file.path(dir, f), stringsAsFactors = FALSE, check.names = FALSE, ...)
+  x <- list(modules = rd("modules.csv", colClasses = c(stability_label = "character")), profiles = rd("module_profiles.csv"),
             territory = rd("territory_plane.csv"), links = rd("figure2_links.csv"),
             composition = rd("family_composition.csv"), exemplars = rd("exemplar_modules.csv"))
   m <- x$modules
@@ -65,6 +68,8 @@ f4w_read <- function(dir) {
     stop("modules.csv names a bridge group the renderer does not know.", call. = FALSE)
   if (!all(m$spatial_class %in% names(F4W_CLASS_FILL)))
     stop("modules.csv has an unknown spatial class.", call. = FALSE)
+  if (!is.logical(m$fragile) || anyNA(m$fragile) || !is.character(m$stability_label) || anyNA(m$stability_label))
+    stop("modules.csv needs the stability columns fragile and stability_label.", call. = FALSE)
   need <- c("con_sd", "module_share_of_universe", "null_p_link", "reference_laminae", "q_region")
   have <- c(names(x$profiles), names(x$composition), names(x$links), names(x$territory))
   if (!all(need %in% have)) stop("Figure 4 WGCNA bundle lacks: ", paste(setdiff(need, have), collapse = ", "), call. = FALSE)
@@ -140,7 +145,6 @@ f4w_bridge_data <- function(x, layout, labels) {
   t <- hv_tile()
   m <- x$modules[x$modules$in_bridge %in% TRUE, , drop = FALSE]
   m <- m[order(match(m$bridge_group, names(F4W_GROUPS)), m$bridge_order), , drop = FALSE]
-  m$fragile <- m$loao_recovered <= F4W_FRAGILE_MAX
   m$row_label <- f4w_row_label(m, labels)
   m$n_lines <- lengths(strsplit(m$row_label, "\n", fixed = TRUE))
   # rows top to bottom: each group label sits just above its own first row; a two-line label
@@ -235,7 +239,7 @@ f4w_bridge_plot <- function(x, layout = "blocks", labels = "short", pitch_mm = 3
   x_lab <- x_id - cells(max(f4w_text_mm(lab$id))) - 0.45
   x_left <- min(x_lab - cells(max(f4w_text_mm(lab$row_label))),
                 0.45 - cells(max(f4w_text_mm(d$heads$label, 5.2, "bold"))) - 0.2)
-  fam_len <- cells(max(f4w_text_mm(c(d$fam$name, "Rebuilds"))))
+  fam_len <- cells(max(f4w_text_mm(c(d$fam$name, F4W_STABILITY_HEADER))))
   y_max <- max(y_comp + 0.45, y_top + 0.4 + fam_len + 0.1)
   y_min <- min(m$y - 0.55 - F4W_LINE_EXTRA * (m$n_lines - 1))
   x_min <- x_left - 0.1; x_max <- d$x_rep + 0.6
@@ -246,7 +250,7 @@ f4w_bridge_plot <- function(x, layout = "blocks", labels = "short", pitch_mm = 3
   }))
   dom <- d$tiles[d$tiles$is_dominant_unit %in% TRUE, , drop = FALSE]
   shr <- d$tiles[d$tiles$is_shared_top %in% TRUE, , drop = FALSE]
-  rep_txt <- data.frame(x = d$x_rep, y = m$y, label = sprintf("%d/%d", m$loao_recovered, m$loao_rebuilds),
+  rep_txt <- data.frame(x = d$x_rep, y = m$y, label = m$stability_label,
                         ink = ifelse(m$fragile, "grey55", "grey15"))
   border <- hv_tile_border(); bw <- hv_lw("tile_border_pt")
   p <- ggplot2::ggplot() +
@@ -298,7 +302,7 @@ f4w_bridge_plot <- function(x, layout = "blocks", labels = "short", pitch_mm = 3
     ggplot2::geom_tile(data = d$fam, ggplot2::aes(x, y_top - 0.05), width = 0.5, height = 0.5, fill = d$fam$colour) +
     ggplot2::geom_text(data = d$fam, ggplot2::aes(x, y_top + 0.4, label = name), angle = 90, hjust = 0,
                        family = fam_, size = hf_sz(5), colour = "grey15") +
-    ggplot2::annotate("text", x = d$x_rep, y = y_top + 0.4, label = "Rebuilds", angle = 90, hjust = 0,
+    ggplot2::annotate("text", x = d$x_rep, y = y_top + 0.4, label = F4W_STABILITY_HEADER, angle = 90, hjust = 0,
                       family = fam_, size = hf_sz(5), colour = "grey15") +
     f4w_fill() +
     ggplot2::scale_x_continuous(expand = c(0, 0)) + ggplot2::scale_y_continuous(expand = c(0, 0)) +
@@ -319,13 +323,13 @@ f4w_bridge_plot <- function(x, layout = "blocks", labels = "short", pitch_mm = 3
 
 # ------------------------------------------------------------------ b, territory against region
 
-# Neuropil modules (without the epidermal contaminant): the control profile averaged over the laminae of
-# each Figure 2j input territory and of each region, the exact-enumeration q of each grouping (bundle),
-# and the share of exemplar 1's leading edge each module holds.
+# Neuropil modules: the control profile averaged over the laminae of each Figure 2j input territory and of
+# each region, the exact-enumeration q of each grouping (bundle), and the share of exemplar 1's leading edge
+# each module holds. (The nine-animal network's epidermal contaminant module, left out here then, has no
+# counterpart in the eight-animal neuropil.)
 f4w_territory_data <- function(x) {
   m <- x$modules[x$modules$dataset == "neuron_neuropil", , drop = FALSE]
-  m <- m[!grepl("cornified envelope", m$display_label), , drop = FALSE]
-  tp <- merge(x$territory, m[c("dataset", "module_id", "loao_recovered")], by = c("dataset", "module_id"))
+  tp <- merge(x$territory, m[c("dataset", "module_id", "fragile")], by = c("dataset", "module_id"))
   pr <- x$profiles[x$profiles$dataset == "neuron_neuropil" & x$profiles$module_id %in% tp$module_id, , drop = FALSE]
   pr$territory <- ifelse(pr$unit %in% names(F4W_TERRITORY), F4W_TERRITORY[pr$unit], "Other")
   pr$region <- sub("_.*$", "", pr$unit)
@@ -353,7 +357,6 @@ f4w_territory_tiles <- function(x, pitch_mm = 4) {
   grp <- match(r$pattern, unique(r$pattern))
   r$y <- -seq_len(nrow(r)) - 0.3 * (grp - 1)
   r$id <- f4w_short_id(r$module_id, r$dataset)
-  r$fragile <- r$loao_recovered <= F4W_FRAGILE_MAX
   cx <- c(PP = 1, MF = 2, Other = 3, CA1 = 5.55, CA2 = 6.55, CA3 = 7.55, DG = 8.55)
   x_qt <- 4.2; x_qr <- 9.75; x_e1 <- 10.95
   tl <- d$tiles
@@ -395,7 +398,7 @@ f4w_territory_tiles <- function(x, pitch_mm = 4) {
     ggplot2::theme(axis.text = ggplot2::element_blank(), legend.position = "none",
                    plot.margin = ggplot2::margin(0, 0, 0, 0, "mm"))
   sd <- merge(tl[c("module_id", "block", "column", "con_sd")],
-              r[c("dataset", "module_id", "pattern", "q_territory", "q_region", "exemplar1_share", "loao_recovered")],
+              r[c("dataset", "module_id", "pattern", "q_territory", "q_region", "exemplar1_share", "fragile")],
               by = "module_id")
   list(plot = p, source_data = sd, extent = c(x = x_max - x_min, y = y_max - y_min))
 }
@@ -406,12 +409,10 @@ f4w_point_size <- function(n, n_max, range = c(0.9, 3.6)) range[1] + sqrt(n / n_
 
 f4w_territory_plot <- function(x) {
   m <- x$modules[x$modules$dataset == "neuron_neuropil", , drop = FALSE]
-  t <- merge(x$territory, m[c("dataset", "module_id", "n_proteins", "top_family", "loao_recovered", "display_label")],
+  t <- merge(x$territory, m[c("dataset", "module_id", "n_proteins", "top_family", "fragile", "display_label")],
              by = c("dataset", "module_id"))
-  t <- t[!grepl("cornified envelope", t$display_label), , drop = FALSE]   # epidermal contaminant module
   fam <- f4w_families()
   t$colour <- ifelse(is.na(t$top_family) | !nzchar(t$top_family), "grey60", fam$colour[match(t$top_family, fam$theme_id)])
-  t$fragile <- t$loao_recovered <= F4W_FRAGILE_MAX
   t$id <- f4w_short_id(t$module_id, t$dataset)
   t$size <- f4w_point_size(t$n_proteins, max(t$n_proteins))
   t$ink <- ifelse(t$q_territory <= 0.05, "grey10", "grey55")
@@ -611,7 +612,7 @@ f4w_key_b <- function(n_max, w_mm, h_mm) {
     txt(19.5, -2.6, "exemplar 1 leading edge") +
     ggplot2::annotate("point", x = 17, y = -6.4, shape = 16, stroke = 0, colour = "grey45", alpha = 0.35,
                       size = f4w_point_size(500, n_max)) +
-    txt(19.5, -6.4, sprintf("rebuilds ≤%d/9", F4W_FRAGILE_MAX))
+    txt(19.5, -6.4, "poor left–right reproducibility")
   f4w_key_frame(p, w_mm, h_mm)
 }
 

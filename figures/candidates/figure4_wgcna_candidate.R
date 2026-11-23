@@ -1,9 +1,10 @@
 #!/usr/bin/env Rscript
 # Figure 4, WGCNA half (candidate; R/panels/figure4_wgcna_panels.R): panel a in the chosen "blocks"
 # layout, with each candidate panel b (territory tiles, territory plane or module wheel), each with
-# the original and the short row labels. Not promoted: candidate only.
+# the original and the short row labels. Not promoted: candidate only. The wheel pages are drawn only when
+# a wheel version of the same network is named (the theme-composition import, e.g. v4).
 #
-#   Rscript figures/candidates/figure4_wgcna_candidate.R <bundle_directory> <new_output_directory>
+#   Rscript figures/candidates/figure4_wgcna_candidate.R <bundle_directory> <new_output_directory> [wheel version]
 
 source(file.path("R", "paths.R"))
 source(repo_path("R", "panels", "proteomics_style.R"))
@@ -58,14 +59,15 @@ f4w_right <- function(x, wheel, right, x_b) {
   list(boxes = wheel_boxes(x_b), h = w_wheel + 1.5 + F4W_WHEEL_KEY_H, source_data = f4w_wheel_plot(x, wheel)$source_data)
 }
 
-f4w_render <- function(bundle, out) {
+f4w_render <- function(bundle, out, wheel_version = NULL) {
   for (pkg in c("ggplot2", "ggrepel", "svglite", "ragg", "systemfonts"))
     if (!requireNamespace(pkg, quietly = TRUE)) stop("Required plotting package is unavailable: ", pkg, call. = FALSE)
   if (file.exists(out)) stop("Candidate output already exists: ", out, call. = FALSE)
   x <- f4w_read(bundle)
-  wheel <- wtc_read("v3")$wheel
+  wheel <- if (is.null(wheel_version)) NULL else wtc_read(wheel_version)$wheel
+  pages <- if (is.null(wheel)) F4W_PAGES[F4W_PAGES$right != "wheel", , drop = FALSE] else F4W_PAGES
   dir.create(out, recursive = TRUE)
-  pa <- unique(F4W_PAGES[c("layout", "labels")])
+  pa <- unique(pages[c("layout", "labels")])
   for (i in seq_len(nrow(pa))) {
     layout <- pa$layout[[i]]; labels <- pa$labels[[i]]
     a <- f4w_fit(function(p) f4w_bridge_plot(x, layout, labels, p), F4W_A_W)
@@ -73,7 +75,7 @@ f4w_render <- function(bundle, out) {
     # if the corner is too small, the band above the compartment headers
     k_x <- 4; k_w <- a$key_slot[["band_w"]] - k_x; k_h <- a$key_slot[["h"]] - 0.5
     key_a <- f4w_key_a(a$pitch, k_w, k_h, corner_w = a$key_slot[["w"]] - k_x, band_h = a$key_slot[["band_h"]] - 0.5)
-    for (right in F4W_PAGES$right[F4W_PAGES$layout == layout & F4W_PAGES$labels == labels]) {
+    for (right in pages$right[pages$layout == layout & pages$labels == labels]) {
       r <- f4w_right(x, wheel, right, a$w + F4W_GAP)
       h_top <- max(a$h, r$h)
       h_page <- h_top + F4W_GAP + F4W_C_H
@@ -100,7 +102,8 @@ f4w_render <- function(bundle, out) {
   file.copy(file.path(bundle, "input_manifest.csv"), file.path(out, "bundle_input_manifest.csv"))
   inputs <- c(file.path(bundle, F4W_FILES), repo_path("config", "manuscript_palette.yml"),
               repo_path("config", "manuscript_spatial_order.yml"),
-              repo_path("source_data", "pRoteomics", wtc_bundle_id("v3"), "wgcna_module_wheel_structure.csv"),
+              if (!is.null(wheel_version))
+                repo_path("source_data", "pRoteomics", wtc_bundle_id(wheel_version), "wgcna_module_wheel_structure.csv"),
               repo_path("R", "panels", c("proteomics_style.R", "proteomics_panels_figure2.R", "spatial_grammar_utils.R",
                                          "proteomics_panels_main.R", "figure3_adaptation_panels.R",
                                          "wgcna_theme_composition_panels.R", "figure4_wgcna_panels.R")),
@@ -112,8 +115,8 @@ f4w_render <- function(bundle, out) {
 
 if (sys.nframe() == 0L) {
   args <- commandArgs(trailingOnly = TRUE)
-  if (length(args) != 2L)
-    stop("Usage: Rscript figures/candidates/figure4_wgcna_candidate.R <bundle_directory> <new_output_directory>",
+  if (!length(args) %in% 2:3)
+    stop("Usage: Rscript figures/candidates/figure4_wgcna_candidate.R <bundle_directory> <new_output_directory> [wheel version]",
          call. = FALSE)
-  f4w_render(args[[1]], args[[2]])
+  f4w_render(args[[1]], args[[2]], if (length(args) == 3L) args[[3]] else NULL)
 }
