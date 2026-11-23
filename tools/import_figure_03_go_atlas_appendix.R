@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
-# Freeze the GO appendix sources produced by pRoteomics: the Figure 3 GO atlas appendix
-# (default) and the older four-term candidate (pathways, then protein zooms).
+# Freeze the Figure 3 GO atlas appendix source produced by pRoteomics (the older four-term
+# candidate was retired on 2026-11-23; its ids are no longer imported).
 # --replace swaps an existing import for a new export of the same identity (2026-11-23: the
 # eight-animal tree): its files and its rows in this repository's manifest are replaced; the
 # pRoteomics manifest must not list the identity yet.
@@ -11,16 +11,7 @@ SOURCES <- list(
     contract = "publication_source_data_v1",
     files = c("theme_term_index.csv", "selected_contexts.csv",
               "running_enrichment_curves.csv", "regional_exact_term_inventory.csv",
-              "protein_zoom_values.csv", "input_manifest.csv")),
-  supplementary_go_pathways_candidate = list(
-    analysis = "tools/export_supplementary_go_pathways_candidate.R",
-    contract = "supplementary_go_pathways_candidate_v1",
-    files = c("selection.csv", "running_enrichment_curves.csv",
-              "regional_exact_term_inventory.csv", "input_manifest.csv")),
-  supplementary_go_protein_zooms_candidate = list(
-    analysis = "tools/export_supplementary_go_protein_zooms_candidate.R",
-    contract = "supplementary_go_protein_zooms_candidate_v1",
-    files = c("protein_input_manifest.csv", "protein_zoom_values.csv")))
+              "protein_zoom_values.csv", "input_manifest.csv")))
 args <- commandArgs(trailingOnly = TRUE)
 replace <- "--replace" %in% args
 args <- setdiff(args, "--replace")

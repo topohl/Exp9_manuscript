@@ -51,7 +51,6 @@ The **entry point** is what you run: it selects and validates the promoted artef
 | `figures/candidates/cc4_phase_statistics_candidate.R` | candidate or exploratory renderer (not published) |
 | `figures/candidates/cc4_phenotype_candidate.R` | candidate or exploratory renderer (not published) |
 | `figures/candidates/figure_03_go_atlas_appendix.R` | candidate or exploratory renderer (not published) |
-| `figures/candidates/figure_03_supplementary_go.R` | candidate or exploratory renderer (not published) |
 | `figures/candidates/figure4_wgcna_candidate.R` | candidate or exploratory renderer (not published) |
 | `figures/candidates/tracking_qc_candidate.R` | candidate or exploratory renderer (not published) |
 | `figures/candidates/wgcna_theme_composition_candidate.R` | candidate or exploratory renderer (not published) |

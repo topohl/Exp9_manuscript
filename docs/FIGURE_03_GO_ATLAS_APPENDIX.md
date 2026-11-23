@@ -28,8 +28,8 @@ every strip prints its NES, and the limit and the uncapped values are stored in
 each panel's source data. Protein log2 fold-change axes use one symmetric limit
 per theme and are recorded in the protein source data.
 
-The renderer is `figures/candidates/figure_03_go_atlas_appendix.R`, adjacent to the
-four-term exploratory renderer. It calls `f9_gsea_curve_plot()` and
+The renderer is `figures/candidates/figure_03_go_atlas_appendix.R` (the older
+four-term candidate page was retired on 2026-11-23; all its terms are here). It calls `f9_gsea_curve_plot()` and
 `f9_protein_zoom_plot()` from `R/panels/proteomics_panels_main.R`. The
 protein function is also used by the protein sub-panels of Figure 3e–g; their
 curve sub-panels are drawn by `f3a_curve()` in
@@ -45,8 +45,7 @@ The manuscript import is frozen at
 Since 2026-11-23 it comes from the eight-animal tree (`proteomics_rerun_332`,
 source commit 9659f50, which contains the exporter): 111 terms in 112 theme
 memberships; 97 terms are shared with the earlier nine-animal export. Re-import
-with `Rscript tools/import_figure_03_go_atlas_appendix.R <pRoteomics_root> [id] --replace`
-(the same tool imports the two four-term candidate sources by id).
+with `Rscript tools/import_figure_03_go_atlas_appendix.R <pRoteomics_root> --replace`.
 
 The output root is
 `results/figures/manuscript_candidates/figure_03_go_atlas_appendix_v7/` (eight

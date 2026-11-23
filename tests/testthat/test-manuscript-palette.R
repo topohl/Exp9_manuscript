@@ -77,7 +77,7 @@ PANELS <- c("proteomics_style.R", "proteomics_panels_main.R", "proteomics_panels
             "cc4_phase_groups_candidate.R",
             "cc4_phase_groups_house.R", "cc4_phenotype_candidate.R", "wgcna_theme_composition_panels.R")
 FIGURES <- c(file.path("scripts", c("figure_01_panels.R", "extended_data_behaviour_panels.R", "proteomics_legends.R")),
-             file.path("candidates", c("behaviour_v101_s30_candidates.R", "figure_03_supplementary_go.R",
+             file.path("candidates", c("behaviour_v101_s30_candidates.R",
                                        "figure_03_go_atlas_appendix.R", "wgcna_theme_composition_candidate.R")))
 FILES <- c(file.path("R", "panels", PANELS), file.path("figures", FIGURES))
 code_of <- function(f) { x <- readLines(repo(f), warn = FALSE); x[!grepl("^\\s*#", x)] }
