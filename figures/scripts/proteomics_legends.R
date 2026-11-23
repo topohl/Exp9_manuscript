@@ -137,9 +137,10 @@ CURATED <- paste0(
   "Rows are curated recurrent GO-BP program families, not an exhaustive ",
   "enumeration of enriched GO terms: they carry ", EPSF$curated_occ, " of FDR-supported GO ",
   "occurrences and ", EPSF$curated_go, " of unique supported GO identifiers. The remainder ",
-  "is overwhelmingly parent/child variants of the displayed branches; ",
-  "semantic review of it identified no additional recurrent coherent ",
-  "program. Complete constituent, overlapping and unclassified GO results ",
+  "is mostly broad parent-child ladders of general terms or terms close to a ",
+  "displayed program; a phenotype-blind, rule-based semantic review of it ",
+  "identified no additional recurrent coherent program. Complete ",
+  "constituent, overlapping and unclassified GO results ",
   "are provided in source data.")
 MICROGLIA <- paste0(
   "The CA1 microglia-enriched ROI is an enriched measurement context, ",
