@@ -148,6 +148,16 @@ paper_path <- function(...) {
   p
 }
 
+# Text the figure code writes for the manuscript (legend text, figure story, known issues) goes to
+# figure_text/ in the paper folder, not into this repository; without the paper folder (e.g. on another
+# machine) it falls back to the ignored results/reports folder.
+path_text <- function(...) {
+  root <- Sys.getenv("E9_PAPER_DIR", unset = "C:/Users/topohl/Documents/Research/Exp9-SIS/Manuscript")
+  d <- if (dir.exists(root)) file.path(root, "figure_text") else
+    path_results("reports", "manuscript_candidates", "final_truth_v9")
+  file.path(d, ...)
+}
+
 dir_create <- function(...) {
   path <- file.path(...)
   if (!dir.exists(path)) dir.create(path, recursive = TRUE, showWarnings = FALSE)

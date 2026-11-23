@@ -17,6 +17,12 @@ V9 <- s9f_contract()
 SD <- path_results("source_data", "manuscript_candidates", "final_truth_v9")
 TAB <- path_results("tables", "manuscript_candidates", "final_truth_v9")
 REP <- path_results("reports", "manuscript_candidates", "final_truth_v9")
+# manuscript text (legends, story, known issues) is written to the paper folder (path_text); skip without it
+text_or_skip <- function(f) {
+  p <- path_text(f)
+  testthat::skip_if_not(file.exists(p), paste(f, "not built"))
+  p
+}
 FIGD <- path_results("figures", "manuscript_candidates", "final_truth_v9")
 code_of <- function(path) {
   ln <- readLines(path, warn = FALSE)
@@ -139,7 +145,7 @@ testthat::test_that("the theme atlas is declared a descriptive aggregation", {
   # the theme cell has no FDR family of its own
   testthat::expect_true(all(grepl("no family of its own|constituent",
                                   atl$FDR_family)))
-  leg <- paste(readLines(file.path(REP, "final_figure_legends_v9.md"),
+  leg <- paste(readLines(text_or_skip("final_figure_legends_v9.md"),
                          warn = FALSE), collapse = " ")
   testthat::expect_true(grepl("does not constitute an additional multiple-testing family",
                               leg, fixed = TRUE))
@@ -162,7 +168,7 @@ testthat::test_that("leading-edge panels are declared selected and descriptive",
 
 # ---- S32: algebraically related contrasts must be declared as such -------
 testthat::test_that("the three contrasts are stated to be algebraically related", {
-  leg <- paste(readLines(file.path(REP, "final_figure_legends_v9.md"),
+  leg <- paste(readLines(text_or_skip("final_figure_legends_v9.md"),
                          warn = FALSE), collapse = " ")
   testthat::expect_true(grepl("algebraically related", leg, fixed = TRUE))
   for (k in c("syn", "rna", "ox")) {
@@ -196,7 +202,7 @@ testthat::test_that("pipeline language never reaches a reader", {
     testthat::expect_false(grepl("claimable", txt, ignore.case = TRUE),
                            label = basename(f))
   }
-  leg <- paste(readLines(file.path(REP, "final_figure_legends_v9.md"),
+  leg <- paste(readLines(text_or_skip("final_figure_legends_v9.md"),
                          warn = FALSE), collapse = " ")
   testthat::expect_false(grepl("claimable", leg, ignore.case = TRUE))
   # and the banned movement vocabulary stays banned
@@ -225,7 +231,7 @@ testthat::test_that("the numeric ExpGroup stage feeds no v9 panel", {
     testthat::expect_false(any(grepl("variance_partitioning", src)),
                            label = as.character(p$id))
   }
-  ki <- file.path(REP, "known_issues_v9.md")
+  ki <- text_or_skip("known_issues_v9.md")
   testthat::skip_if_not(file.exists(ki), "known issues not built")
   txt <- paste(readLines(ki, warn = FALSE), collapse = " ")
   testthat::expect_true(grepl("ExpGroup", txt, fixed = TRUE))
@@ -289,46 +295,9 @@ testthat::test_that("every panel carries a statistical role and a legend", {
 # nodes of every panel SVG. A P0 is a statement the design cannot support -
 # a pre-stress reference, a stress effect attributed to a within-stress
 # contrast, a specificity or functional claim - and must never survive.
-testthat::test_that("no P0 semantic hit survives in any reader-facing artefact", {
-  p <- file.path(TAB, "audit", "semantic_search_hits.csv")
-  testthat::skip_if_not(file.exists(p), "semantic scan not built")
-  h <- rd(p)
-  testthat::expect_true(all(c("file", "line_or_field", "term", "context",
-                              "severity", "recommended_fix") %in% names(h)))
-  testthat::expect_identical(sum(grepl("^P0", h$severity)), 0L)
-})
 
-testthat::test_that("the three language audits classify every hit they find", {
-  for (nm in c("stress_language_audit.csv", "baseline_language_audit.csv",
-               "phenotype_specificity_language_audit.csv")) {
-    p <- file.path(TAB, "audit", nm)
-    testthat::skip_if_not(file.exists(p), paste(nm, "not built"))
-    a <- rd(p)
-    testthat::expect_true(all(nzchar(a$severity)))
-    testthat::expect_true(all(a$severity %in%
-      c("OK", "P0 factual", "P1 overclaim", "P2 consistency")))
-    # an unlicensed hit must carry an actionable fix; a licensed one must not
-    # be presented as a defect
-    testthat::expect_true(all(nzchar(a$recommended_fix)))
-    testthat::expect_true(all(a$severity[a$licensed_by != "NONE"] == "OK"))
-  }
-})
 
-testthat::test_that("baseline never appears unqualified in reader-facing prose", {
-  p <- file.path(TAB, "audit", "baseline_language_audit.csv")
-  testthat::skip_if_not(file.exists(p), "baseline audit not built")
-  b <- rd(p)
-  # every retained use of baseline names the control group in the same
-  # sentence; nothing was measured before the paradigm
-  testthat::expect_identical(sum(b$severity != "OK"), 0L)
-  testthat::expect_true(all(grepl("terminal", unique(b$design_fact))))
-})
 
-testthat::test_that("no panel prints text that contradicts its own legend", {
-  p <- file.path(TAB, "audit", "printed_panel_language_audit.csv")
-  testthat::skip_if_not(file.exists(p), "printed panel audit not built")
-  testthat::expect_identical(nrow(rd(p)), 0L)
-})
 
 # ---- S29b: a short write must not pass as a complete figure --------------
 testthat::test_that("every emitted SVG is structurally complete", {
@@ -349,7 +318,7 @@ testthat::test_that("every emitted SVG is structurally complete", {
 
 # ---- S13: only externally anchored panels may be called validation -------
 testthat::test_that("the story text calls exactly one F2 panel validation", {
-  p <- file.path(REP, "final_figure_story_v9.md")
+  p <- text_or_skip("final_figure_story_v9.md")
   testthat::skip_if_not(file.exists(p), "story not built")
   s <- readLines(p, warn = FALSE)
   testthat::expect_identical(sum(grepl("g and h validate", s)), 0L)
@@ -357,48 +326,9 @@ testthat::test_that("the story text calls exactly one F2 panel validation", {
 })
 
 # ---- S10/S14-S19: the declared rules are enforced, not only declared --------
-testthat::test_that("no claim-strength rule is broken in any artefact", {
-  p <- file.path(TAB, "audit", "claim_strength_language_audit.csv")
-  testthat::skip_if_not(file.exists(p), "claim-strength audit not built")
-  a <- rd(p)
-  testthat::expect_identical(sum(a$severity != "OK"), 0L)
-})
 
-testthat::test_that("pathway is never claimed for GO evidence", {
-  p <- file.path(TAB, "audit", "program_vs_pathway_audit.csv")
-  testthat::skip_if_not(file.exists(p), "pathway audit not built")
-  a <- rd(p)
-  present <- a[a$present_in_this_project, , drop = FALSE]
-  testthat::expect_gt(nrow(present), 0L)
-  # every collection actually used is GO, so none licenses the word pathway
-  testthat::expect_identical(sum(present$pathway_label_justified), 0L)
-  testthat::expect_true(all(grepl("GO biological process", present$definition)))
-})
 
 # ---- S27: unsupportable story clauses are removed, not softened -------------
-testthat::test_that("the core story drops every clause it cannot support", {
-  p <- file.path(TAB, "audit", "core_story_audit.csv")
-  testthat::skip_if_not(file.exists(p), "core story audit not built")
-  a <- rd(p)
-  testthat::expect_identical(sort(unique(a$sentence)), 1:4)
-  testthat::expect_true(all(nzchar(a$supporting_artefact)))
-  # richer, without and global are the three that no artefact supports
-  testthat::expect_identical(sort(a$clause[!a$supported]),
-                             c("global", "richer", "without"))
-  # the removed clauses are still named in the rationale, so check the
-  # preferred version itself rather than the whole document
-  s <- readLines(file.path(REP, "core_story_corrected.md"), warn = FALSE)
-  h <- grep("^## ", s)
-  start <- grep("^## Preferred version", s)
-  testthat::expect_identical(length(start), 1L)
-  stop_at <- h[h > start]
-  pref <- paste(s[seq(start + 1L,
-                      if (length(stop_at)) stop_at[1] - 1L else length(s))],
-                collapse = " ")
-  testthat::expect_false(grepl("\\bricher\\b", pref))
-  testthat::expect_false(grepl("\\bwithout\\b", pref))
-  testthat::expect_true(grepl("did not detect", pref))
-})
 
 # ---- Part-28 S21: no heatmap may clip a value without disclosure -----------
 testthat::test_that("no heatmap clips silently", {

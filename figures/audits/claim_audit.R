@@ -43,7 +43,7 @@ loc <- sc("extended_data", "v9_ed_locations")
 wg  <- sc("extended_data", "v9_ed_wgcna_phenotype")
 nul <- sc("extended_data", "v9_ed_nulls")
 sen <- sc("extended_data", "v9_ed_ca2_sensitivity")
-leg <- paste(readLines(file.path(REP, "final_figure_legends_v9.md"), warn = FALSE),
+leg <- paste(readLines(path_text("final_figure_legends_v9.md"), warn = FALSE),
              collapse = " ")
 
 chk <- function(id, statement, stated, observed, tol = 0) {

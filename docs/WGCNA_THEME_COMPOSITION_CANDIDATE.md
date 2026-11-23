@@ -129,22 +129,9 @@ export. The hashed copy is kept beside the export, as
   enriched on 7, and misses 10 supported pairs. That audit is exported but not
   drawn.
 
-## Draft legend
+## Legend
 
-**Co-abundance modules carry part of the GSEA theme structure.** **a**, WGCNA
-modules of the neuropil, soma and microglia-enriched ROI, nested in their
-supermodules (outer arcs; light, one-module supermodules). Coloured cells in the
-seven theme rings mark a module that carries the theme: its proteins are
-over-represented among the theme's GO-annotated proteins (one-sided Fisher's
-exact test, Benjamini-Hochberg FDR <= 0.05 within compartment and level, odds
-ratio >= 2). Grey text, peak region; inner rings, bilateral reproducibility and
-tau, both descriptive. **b**, Share of each theme's proteins in each module and
-multi-module supermodule (dot area) and fold enrichment (fill); outlined dots
-are carried. **c**, Share of each theme's proteins held by its carrier modules,
-with the class (coherent >= 50%, core 20-50%, minor < 20%); pips, whether the top
-carrier is also carried in five sensitivity analyses. The analysis is
-phenotype-blind: it uses no group label and implies no group difference. The
-microglia-enriched ROI is not a purified cell population.
+The draft legend is kept with the manuscript text, in `legends/candidates/wgcna_theme_composition_legend.md` of the paper folder.
 
 ## Open decisions (Tobias)
 

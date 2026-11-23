@@ -768,7 +768,7 @@ for (f in ct$figures) {
 }
 aud <- do.call(rbind, rows)
 write_csv_safe(aud, file.path(TAB, "final_panel_statistical_role_audit.csv"))
-writeLines(leg, file.path(REP, "final_figure_legends_v9.md"))
+dir_create(path_text()); writeLines(leg, path_text("final_figure_legends_v9.md"))
 
 cat("\n===== PANEL STATISTICAL-ROLE AUDIT =====\n")
 cat("panels audited          :", nrow(aud), "\n")
@@ -782,6 +782,6 @@ print(aud[grepl("^YES", aud$independent_validation),
 cat("\nselected-from-same-analysis panels:\n")
 print(aud[grepl("same analysis", aud$selection_dependency),
           c("figure", "panel", "selection_dependency")], row.names = FALSE)
-cat("\nwritten:\n  ", relative_to(file.path(REP, "final_figure_legends_v9.md")),
+cat("\nwritten:\n  ", path_text("final_figure_legends_v9.md"),
     "\n  ", relative_to(file.path(TAB, "final_panel_statistical_role_audit.csv")),
     "\n")

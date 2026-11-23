@@ -59,8 +59,6 @@ The **entry point** is what you run: it selects and validates the promoted artef
 | `figures/audits/heatmap_scale_audit.R` | audit or report on the rendered layer |
 | `figures/audits/previews.R` | audit or report on the rendered layer |
 | `figures/audits/readmes.R` | audit or report on the rendered layer |
-| `figures/audits/reviewer_audit.R` | audit or report on the rendered layer |
-| `figures/audits/semantics_audit.R` | audit or report on the rendered layer |
 | `figures/audits/vector_audit.R` | audit or report on the rendered layer |
 | `figures/audits/wgcna_annotation_audit.R` | audit or report on the rendered layer |
 

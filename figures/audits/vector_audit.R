@@ -142,7 +142,7 @@ story <- c(
 "This is deliberately NOT a claim of global reprogramming, redistribution,",
 "relocation, network rewiring, or any cell-intrinsic microglial property: the",
 "microglia-enriched compartment is a local microenvironment measurement.")
-writeLines(story, REP("final_figure_story_v9.md"))
+dir_create(path_text()); writeLines(story, path_text("final_figure_story_v9.md"))
 cat("written:", relative_to(REP("final_figure_story_v9.md")), "\n")
 
 if (any(aud$page_sized_raster_present)) {

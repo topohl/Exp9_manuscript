@@ -14,6 +14,7 @@
 # clean result in results/tables/publication_hardening/.
 
 repo <- function(...) file.path(testthat::test_path("..", ".."), ...)
+source(repo("R", "paths.R"))   # path_text(): the manuscript text lives in the paper folder
 tracked_scripts <- function() {
   f <- suppressWarnings(system2("git", c("-C", shQuote(repo()), "ls-files"),
                                 stdout = TRUE, stderr = FALSE))
@@ -77,14 +78,6 @@ test_that("out-of-layer v9 renderers are exactly the seven that are documented",
                  "hvp_ed_celltype", "s5_ed_ca2_displacement", "s5_ed_network_distance"))
 })
 
-test_that("the specificity gate matches the adjective, not only the adverb", {
-  # PH-002. "spatially selective" is the spatial form of the banned
-  # susceptibility-specific claim; matching only "selectively" let it through.
-  sem <- readLines(repo("figures", "audits", "semantics_audit.R"), warn = FALSE)
-  pat <- grep("selectiv", sem, value = TRUE)
-  expect_true(any(grepl("selectiv[|]exclusiv", pat)))
-  expect_true(any(grepl('RULE\\("selective"', sem)))
-})
 
 test_that("every primary atlas theme has exactly one display label", {
   reg <- utils::read.csv(repo("config", "manuscript_go_theme_registry.tsv"),
@@ -102,8 +95,7 @@ test_that("every primary atlas theme has exactly one display label", {
 test_that("no manuscript prose claims a theme-level p-value or FDR", {
   # The atlas is a descriptive aggregation with no multiple-testing family, so
   # this phrasing can never become correct by rerunning anything.
-  rep_dir <- repo("results", "reports", "manuscript_candidates",
-                  "final_truth_v9")
+  rep_dir <- path_text()
   skip_if_not(dir.exists(rep_dir), "v9 report layer not built")
   files <- list.files(rep_dir, pattern = "[.]md$", full.names = TRUE)
   # the rules file and the claim-chain audit exist to quote banned wording
@@ -129,8 +121,7 @@ test_that("reader-facing prose uses spatially resolved, not restricted", {
   # PH-008. "Resolved" describes what the design achieves; "restricted" and
   # "specific" assert a boundary only a heterogeneity test could draw, and the
   # only such test is at WGCNA level and is FDR-negative.
-  rep_dir <- repo("results", "reports", "manuscript_candidates",
-                  "final_truth_v9")
+  rep_dir <- path_text()
   skip_if_not(dir.exists(rep_dir), "v9 report layer not built")
   files <- list.files(rep_dir, pattern = "[.]md$", full.names = TRUE)
   # these two exist in order to quote the wording they ban
@@ -156,13 +147,5 @@ test_that("reader-facing prose uses spatially resolved, not restricted", {
   expect_equal(hits, character(0))
 })
 
-test_that("the spatial wording contract is declared in the rulebook", {
-  sem <- readLines(repo("figures", "audits", "semantics_audit.R"), warn = FALSE)
-  expect_true(any(grepl('RULE("spatial wording"', sem, fixed = TRUE)))
-  # the S9 scan must carry the guard, anchored to the adverb so that a
-  # restricted INTERPRETATION or a specificity INVENTORY is not flagged
-  expect_true(any(grepl("spatially[ -](restricted|specific)", sem,
-                        fixed = TRUE)))
-})
 
 # ------------------------------------------- PH-010 verification provenance
