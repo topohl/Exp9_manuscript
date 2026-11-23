@@ -240,9 +240,9 @@ testthat::test_that("the microglia burden and the CA2-SLM framing are unchanged"
   testthat::expect_identical(mg$canonical[mg$display == "CA2"], 3L)
   testthat::expect_identical(mg$canonical[mg$display == "CA3"], 0L)
   testthat::expect_identical(z$canonical[z$unit == "CA2_slm"], 67L)
-  testthat::expect_identical(z$claimable[z$unit == "CA2_slm"], 11L)
+  testthat::expect_identical(z$robustness_qualified[z$unit == "CA2_slm"], 11L)
   # outside CA2 SLM nothing is screened: a unit with FDR-supported proteins has no qualified count
-  testthat::expect_true(all(is.na(z$claimable[z$unit != "CA2_slm" & z$canonical > 0L])))
+  testthat::expect_true(all(is.na(z$robustness_qualified[z$unit != "CA2_slm" & z$canonical > 0L])))
 })
 
 # ---- S32: vector export and the 5 pt floor ------------------------------

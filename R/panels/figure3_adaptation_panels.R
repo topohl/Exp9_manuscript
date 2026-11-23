@@ -202,10 +202,10 @@ f3a_dap_table <- function(panel) {
     stop("f3a_dap_burden: the CA2 SLM audit (", length(cls), " proteins) does not match the CA2 SLM count (",
          z$canonical[slm], ").", call. = FALSE)
   n_cls <- function(x) sum(cls == x)
-  z$claimable <- ifelse(z$canonical == 0L, 0L, NA_integer_)
-  z$claimable[slm] <- n_cls("robust_to_missingness_and_QC")
+  z$robustness_qualified <- ifelse(z$canonical == 0L, 0L, NA_integer_)
+  z$robustness_qualified[slm] <- n_cls("robust_to_missingness_and_QC")
   z$screening <- ifelse(slm, "CA2 SLM robustness audit", ifelse(z$canonical == 0L, "no FDR-supported protein", "not screened"))
-  z$screen_note <- ifelse(slm, sprintf("CA2 SLM robustness audit: %d robustness-qualified", z$claimable),
+  z$screen_note <- ifelse(slm, sprintf("CA2 SLM robustness audit: %d robustness-qualified", z$robustness_qualified),
                           ifelse(z$canonical == 0L, "no FDR-supported protein",
                                  "not screened (no robustness audit outside CA2 SLM)"))
   z$reading <- sprintf(paste0(
@@ -223,14 +223,14 @@ f3a_dap_burden <- function(panel, svg_path, csv_path, w_mm, h_mm) {
   fam <- hf_fam()
   long <- rbind(
     data.frame(xpos = z$xpos, row = 2L, n = z$canonical),
-    data.frame(xpos = z$xpos, row = 1L, n = z$claimable))
+    data.frame(xpos = z$xpos, row = 1L, n = z$robustness_qualified))
   long$label <- ifelse(is.na(long$n), "\u2013", as.character(long$n))
   long$colour <- ifelse(is.na(long$n) | long$n == 0L, "grey76",
                         ifelse(long$row == 2L, "grey12", "#B45F4B"))
   labs <- data.frame(
     row = c(2, 1),
     label = c(sprintf("FDR-supported DAPs (%d)", sum(z$canonical)),
-              sprintf("Robustness-qualified (%d)", sum(z$claimable, na.rm = TRUE))))
+              sprintf("Robustness-qualified (%d)", sum(z$robustness_qualified, na.rm = TRUE))))
   p <- ggplot2::ggplot(long, ggplot2::aes(xpos, row)) +
     ggplot2::geom_tile(fill = "grey97", colour = "white", linewidth = 0.3) +
     ggplot2::geom_text(ggplot2::aes(label = label), colour = long$colour,
@@ -246,7 +246,7 @@ f3a_dap_burden <- function(panel, svg_path, csv_path, w_mm, h_mm) {
                    plot.margin = ggplot2::margin(0.5, 1, 0, 1, "mm"))
   z$summary_rule <- paste0(
     "SUS-RES proteins with BH FDR < 0.05 per unit (limma, the Figure 3 model); robustness audit in CA2 SLM only; ",
-    "FDR-supported proteins in other units were not screened (claimable column NA, drawn as a dash); ",
+    "FDR-supported proteins in other units were not screened (robustness_qualified NA, drawn as a dash); ",
     "no new differential analysis.")
   write_csv_safe(z, csv_path)
   hv_save_panel(p, svg_path, w_mm, h_mm)

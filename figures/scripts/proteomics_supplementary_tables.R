@@ -168,7 +168,7 @@ emit(st2b, "ST3_internal_anatomical_programs.csv",
 dp <- sidecar("figure_03", "v9_dap_track")
 st4 <- pick(dp, c(display = "Spatial unit", dataset = "Compartment",
                   canonical = "FDR-supported SUS-RES proteins (n)",
-                  claimable = "Robustness-qualified proteins (n)"))
+                  robustness_qualified = "Robustness-qualified proteins (n)"))
 if (!is.null(st4)) {
   st4$Compartment <- sg_compartment_label(st4$Compartment)
   st4$`Statistical test` <- "differential abundance, SUS vs RES (stored)"

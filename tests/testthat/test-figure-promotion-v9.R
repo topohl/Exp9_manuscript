@@ -143,10 +143,10 @@ testthat::test_that("SR-21: the shipped Figure 3a is the QC-aware panel", {
   sd <- path_results("source_data", "manuscript", "figure_03", "figure_03a_source_data.csv")
   testthat::skip_if_not(file.exists(sd), "Figure 3a source data not exported here")
   d <- utils::read.csv(sd, stringsAsFactors = FALSE)
-  testthat::expect_true(all(c("canonical", "claimable") %in% names(d)))
+  testthat::expect_true(all(c("canonical", "robustness_qualified") %in% names(d)))
   testthat::expect_identical(sum(d$canonical), 97L)
-  testthat::expect_identical(sum(d$claimable, na.rm = TRUE), 11L)
-  testthat::expect_identical(sum(d$canonical[is.na(d$claimable)]), 30L)   # not screened
+  testthat::expect_identical(sum(d$robustness_qualified, na.rm = TRUE), 11L)
+  testthat::expect_identical(sum(d$canonical[is.na(d$robustness_qualified)]), 30L)   # not screened
 })
 
 testthat::test_that("Figure 2 and the proteomics Extended Data are registered from their promoted renders", {
