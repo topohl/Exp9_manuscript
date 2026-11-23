@@ -1,10 +1,10 @@
-bundle_id: ctp_v21_20261116_918d2b4
-manifest_sha256: 70f2eec8a71d6755eef1089dae0e66a36badcbc288af14a3535da9d426d1aecc
+bundle_id: ctp_v22_20261123_022490a
+manifest_sha256: 5d6bce894dad2f53c607a960cb91615355075781c13b40b5f66ac6a342c445a6
 registry_status: FROZEN
-producer_commit: 918d2b490f64d79649703190eb4fcd4a46ca2b1b
+producer_commit: 022490abc48a83a7eef61e37b677b65888840143
 producer: SISanalyzer manuscript_bundle/export_bundle.R
-created_at: 2026-11-16T18:06:03+0100
+created_at: 2026-11-23T12:54:44+0100
 scientific_recomputation: none in this repository; every statistic is read from the
   bundle
-imported_at: 2026-11-16T18:06:28+0100
+imported_at: 2026-11-23T13:42:52+0100
 importer: tools/import_conventional_bundle.R

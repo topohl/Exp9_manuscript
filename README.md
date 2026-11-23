@@ -16,7 +16,7 @@ repository.
 | --- | --- | --- |
 | [`topohl/pRoteomics`](https://github.com/topohl/pRoteomics) | preprocessing, QC, differential abundance, WGCNA, GSEA, spatial validation, spatial networks, all statistical models and canonical result tables | tag `pre-restructure-scientific-freeze-2026-09` (peels to `0f84a103dd895161711c643d0ba1c6e14082ba9a`); later exports are listed in `source_data/pRoteomics/manifest.csv`; the proteomic figure inputs come from the eight-animal tree `Analysis/proteomics_rerun_332` (3 CON, 3 RES, 2 SUS), copied by `tools/import_primary_inputs.R` with commit and SHA-256 in `provenance/source_manifests/primary_inputs.csv` |
 | [`topohl/MMMSociability`](https://github.com/topohl/MMMSociability) | behavioural acquisition and analysis, CombZ outcome scoring, behaviour prediction models | bundles `ebb_v106_20261103_d4f3b7c` (MMMSociability `d4f3b7c`; Figure 1 and Extended Data 4 and 5, Stage 29 on outcome version ov6), `fsb_v13_20261104_cac8b03` (`cac8b03`; Figure 1 support) and `s30b_v15_20261103_8618eeb` (`8618eeb`; Stage 30) |
-| SISanalyzer (local) | conventional behaviour tests, physiology, heterogeneity and locomotion analyses of all 117 animals; the manual-versus-automated scoring validation and the habituation trials | bundle `ctp_v21_20261116_918d2b4` (SISanalyzer `918d2b4`); Extended Data 1 to 3 (`docs/CONVENTIONAL_TESTS_CANDIDATE.md`) |
+| SISanalyzer (local) | conventional behaviour tests, physiology, heterogeneity and locomotion analyses of all 117 animals; the manual-versus-automated scoring validation and the habituation trials | bundle `ctp_v22_20261123_022490a` (SISanalyzer `022490a`); Extended Data 1 to 3 (`docs/CONVENTIONAL_TESTS_CANDIDATE.md`) |
 
 Notes on these pins (checked 2026-10-15):
 
