@@ -53,44 +53,29 @@ chk <- function(id, statement, stated, observed, tol = 0) {
   data.frame(check_id = id, statement = statement, stated_value = stated,
              source_data_value = observed, agrees = ok, stringsAsFactors = FALSE)
 }
+# Eight animals (3 CON, 3 RES, 2 SUS; 2026-11-23). Outside CA2 SLM the FDR-supported proteins were not
+# screened (robustness_qualified NA). The ED_IDENTITY_LOCATIONS and ED_WGCNA pages are withheld
+# (registry withheld_identity_locations, withheld_wgcna) and not checked here.
 cons <- rbind(
-  chk("dap_total", "37 FDR-supported SUS-RES proteins", 37, sum(dap$canonical)),
-  chk("dap_qualified", "15 robustness-qualified", 15, sum(dap$claimable)),
-  chk("ca2slm_canonical", "CA2-SLM 28 canonical", 28,
+  chk("dap_total", "97 FDR-supported SUS-RES proteins", 97, sum(dap$canonical)),
+  chk("dap_qualified", "11 robustness-qualified (CA2 SLM; not screened elsewhere)", 11,
+      sum(dap$robustness_qualified, na.rm = TRUE)),
+  chk("ca2slm_canonical", "CA2-SLM 67 canonical", 67,
       dap$canonical[dap$unit == "CA2_slm"]),
-  chk("ca2slm_qualified", "CA2-SLM 6 robustness-qualified", 6,
-      dap$claimable[dap$unit == "CA2_slm"]),
-  chk("zero_contexts", "12 of 18 units with no FDR-supported SUS-RES protein",
-      12, sum(dap$canonical == 0L)),
+  chk("ca2slm_qualified", "CA2-SLM 11 robustness-qualified", 11,
+      dap$robustness_qualified[dap$unit == "CA2_slm"]),
+  chk("zero_contexts", "11 of 18 units with no FDR-supported SUS-RES protein",
+      11, sum(dap$canonical == 0L)),
   chk("mg_CA1", "microglia CA1 = 0", 0,
       dap$canonical[dap$dataset == "microglia" & dap$display == "CA1"]),
   chk("mg_CA2", "microglia CA2 = 3", 3,
       dap$canonical[dap$dataset == "microglia" & dap$display == "CA2"]),
   chk("mg_CA3", "microglia CA3 = 0", 0,
       dap$canonical[dap$dataset == "microglia" & dap$display == "CA3"]),
-  chk("ed7_dominant_unit", "15 of 15 outside the dominant baseline unit", 15,
-      sum(loc$elsewhere)),
-  chk("ed7_affinity", "14 of 15 outside the baseline affinity set", 14,
-      sum(loc$outside_affinity)),
-  chk("ed7_n", "15 robustness-qualified proteins drawn", 15, nrow(loc)),
-  chk("wgcna_cells", "45 module x contrast cells", 45,
-      nrow(unique(wg[, c("mid", "con")]))),
-  chk("wgcna_modules", "15 modules", 15, length(unique(wg$mid))),
-  chk("ca2slm_audited", "28 CA2-SLM proteins entered the robustness audit", 28,
+  chk("ca2slm_audited", "67 CA2-SLM proteins entered the robustness audit", 67,
       nrow(sen)),
-  chk("ca2slm_robust", "6 of them are robustness-qualified", 6,
+  chk("ca2slm_robust", "11 of them are robustness-qualified", 11,
       sum(sen$cls == "robust_to_missingness_and_QC")))
-# numbers that live only in the legend text
-for (p in list(c("wgcna_0_45", "0 of 45", "0 of 45 module"),
-               c("wgcna_0_35", "0 of 35", "0 of 35 stress"),
-               c("wgcna_13_15", "13 of 15", "13 of 15 modules"),
-               c("min_fdr_interaction", "smallest FDR 0.27", "smallest FDR 0.27"))) {
-  ok <- grepl(p[3], leg, fixed = TRUE)
-  if (!ok) FAIL(paste0(p[1], ": not stated in the legends"))
-  cons <- rbind(cons, data.frame(check_id = p[1], statement = p[2],
-                                 stated_value = p[2], source_data_value = "in legends",
-                                 agrees = ok, stringsAsFactors = FALSE))
-}
 write_csv_safe(cons, file.path(OUT, "legend_source_data_consistency_audit.csv"))
 
 # ===================================================== S14 spatial label audit
@@ -145,9 +130,9 @@ netd <- hv_read_csv(repo_path("results", "tables", "11_spatial_systems",
 nrep <- data.frame(
   figure = c("F2", "F3", "ED8"),
   panel = c("b", "g/h/i", "b"),
-  displayed_observation_count = c(323L, 63L, nrow(netd)),
-  unique_animals = c(9L, 9L, length(unique(netd$AnimalID))),
-  animals_per_group = "3",
+  displayed_observation_count = c(287L, 63L, nrow(netd)),   # 287 acquisitions of the eight animals
+  unique_animals = c(8L, 8L, length(unique(netd$AnimalID))),
+  animals_per_group = "3 CON, 3 RES, 2 SUS",
   biological_replicate = "AnimalID",
   technical_or_spatial_repeat = c("spatial acquisition", "spatial unit",
                                   "animal x dataset network instance"),
@@ -158,7 +143,7 @@ nrep <- data.frame(
   stringsAsFactors = FALSE)
 nrep$caption_correct <- TRUE
 nrep$source_table_correct <- TRUE
-# the specific hazard: 27 rows are 9 animals x 3 datasets, not 27 animals
+# the specific hazard: the rows are animals x datasets, not animals
 n27 <- data.frame(
   quantity = "ED8b network rows",
   rows = nrow(netd),
@@ -198,7 +183,7 @@ unc <- data.frame(
   estimate_type = c("limma moderated coefficient", "rank-based statistic",
                     "variance-component ratio", "exact permutation p",
                     "correlation", "model estimate", "standardised mean"),
-  biological_n = "9 animals; 3 per group",
+  biological_n = "8 animals; 3 CON, 3 RES, 2 SUS",
   SE_available = c("derivable as log2fc/t", "no", "no", "not applicable",
                    "yes (CI stored)", "yes (CI stored)", "no"),
   CI_available = c("NO - residual df not stored", "no", "no", "not applicable",

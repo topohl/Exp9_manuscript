@@ -68,7 +68,8 @@ svg_ok <- vapply(svgs, function(p) {
   con <- file(p, "rb"); on.exit(close(con))
   seek(con, max(0, n - 64))
   last <- rawToChar(readBin(con, "raw", 64L))
-  isTRUE(n > 2000) && grepl("</svg>", last, fixed = TRUE)
+  # 900 bytes: above the svglite boilerplate; row-header and spacer panels are 1-2 kB
+  isTRUE(n > 900) && grepl("</svg>", last, fixed = TRUE)
 }, logical(1))
 if (!all(svg_ok)) {
   bad <- basename(svgs[!svg_ok])
@@ -135,7 +136,7 @@ story <- c(
 "Stress outcome is associated with coordinated molecular-program differences",
 "across hippocampal spatial contexts, superimposed on a spatial molecular",
 "architecture that remained evident across groups: bilaterally reproducible,",
-"and with no whole-network group difference detectable at three animals per",
+"and with no whole-network group difference detectable at two or three animals per",
 "group.",
 "",
 "This is deliberately NOT a claim of global reprogramming, redistribution,",

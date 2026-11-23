@@ -381,7 +381,7 @@ cat("\nwritten to:", relative_to(OUT), "\n")
 # ============================================ S26 claim-chain, S27 story test
 CC <- function(sent, panel, obj, mode, sel, verb_ok, fix)
   data.frame(sentence = sent, figure_panel = panel, statistical_object = obj,
-             biological_n = "9 animals; 3 per group",
+             biological_n = "8 animals; 3 CON, 3 RES, 2 SUS",
              descriptive_or_inferential = mode,
              selected_from_same_analysis = sel,
              verb_strength_appropriate = verb_ok, corrected_sentence = fix,
@@ -475,8 +475,8 @@ write_csv_safe(cc, file.path(OUT, "claim_chain_audit.csv"))
 md <- c("# Claim-chain audit", "",
   paste0("Sentence-level logic check. Each row is an intended Results ",
          "sentence, the panel it rests on, and a corrected version where the ",
-         "original says more than the analysis establishes. Biological n is 9 ",
-         "animals, 3 per group, throughout."), "")
+         "original says more than the analysis establishes. Biological n is 8 ",
+         "animals (3 CON, 3 RES, 2 SUS) throughout."), "")
 for (i in seq_len(nrow(cc))) md <- c(md,
   sprintf("### %d. %s", i, cc$sentence[i]), "",
   sprintf("- **Panel:** %s", cc$figure_panel[i]),
@@ -509,7 +509,7 @@ md <- c(md, "# The core story, tested sentence by sentence", "",
         "actual asymmetry instead."),
  paste0("**spatially restricted** - the observation is supported (FDR-supported ",
         "terms occur in a subset of units) but the wording is not adopted: at ",
-        "three animals per group what is restricted is the DETECTION, not the ",
+        "two or three animals per group what is restricted is the DETECTION, not the ",
         "effect. Say spatially resolved, and give the count of supported units ",
         "when the support pattern itself is the point."),
  "**coordinated** - fair; gene-set enrichment is about coordinated sets.",
@@ -527,7 +527,7 @@ md <- c(md, "# The core story, tested sentence by sentence", "",
  "**spatial levels** - CA3-SR is region x layer; CA2 soma and CA1 microglia-enriched ROI are region-level.", "",
  "## 4. \"These effects occur without FDR-supported WGCNA phenotype effects or detectable global molecular-network reorganization.\"", "",
  paste0("**without** - overstates. Absence of FDR support is not absence of ",
-        "effect, and with 3 animals per group power is limited."),
+        "effect, and with two or three animals per group power is limited."),
  "**detectable** - helps, and should be applied to both halves.",
  paste0("**global** - the test is a whole-network comparison per compartment. ",
         "Whole-network is the exact word."),
@@ -586,7 +586,7 @@ rules <- c(rules,
  RULE("spatial wording",
       "spatially resolved, as the default descriptive wording; molecular-program differences resolved across hippocampal spatial contexts",
       "spatially restricted, spatially selective, spatially specific, as generic interpretive wording",
-      "the sentence reports a factual support pattern - the count of spatial units in which the contrast was FDR-supported - rather than asserting restriction. Absence of support in a unit does not establish specificity at three animals per group."),
+      "the sentence reports a factual support pattern - the count of spatial units in which the contrast was FDR-supported - rather than asserting restriction. Absence of support in a unit does not establish specificity at two or three animals per group."),
  RULE("pathway", "molecular program; biological program; GO-defined process",
       "pathway, for GO biological-process enrichment",
       "the gene set really is a curated pathway, for example KEGG or Reactome."),
@@ -625,7 +625,7 @@ rules <- c(rules,
       "the umbrella is meant, and the broadening is stated. The umbrella genuinely includes rRNA and miRNA processing."),
  RULE("null results", "no ... survived multiple-testing correction; we did not detect ...; no detectable ... at the present sample size",
       "no effect, no difference, unchanged, absent, equivalent",
-      "never claim absence or equivalence. With 3 animals per group, power is limited."))
+      "never claim absence or equivalence. With two or three animals per group, power is limited."))
 writeLines(rules, file.path(REP, "manuscript_semantic_rules.md"))
 
 cat("claim-chain sentences:", nrow(cc), " corrected:",
@@ -810,7 +810,7 @@ spec_spec <- rbind(
   # banned above. Matching only "selectively" let the adjective through.
   S("selective / selectively / exclusively", "selectiv|exclusiv",
     "none", "", "P1 overclaim",
-    "absence of support is not evidence of absence at n = 3 per group"),
+    "absence of support is not evidence of absence at n = 2-3 per group"),
   # The spatial wording contract (PH-008). Deliberately anchored to the adverb
   # "spatially" rather than matching "restricted" or "specific" anywhere: those
   # words are legitimate elsewhere - a restricted INTERPRETATION, a specificity
@@ -1011,7 +1011,7 @@ cs <- rbind(
     "and with differences at the level of molecular programs, with both inventories stated and neither claimed to be the stronger"),
  CS(2, "spatially restricted", TRUE,
     "the theme atlas and ED6: FDR-supported terms occur in a subset of units",
-    "REWORD - the observation holds, but at three animals per group the restriction is of detection, not of effect; restriction wording would imply a heterogeneity test that exists only at WGCNA level and is FDR-negative there",
+    "REWORD - the observation holds, but at two or three animals per group the restriction is of detection, not of effect; restriction wording would imply a heterogeneity test that exists only at WGCNA level and is FDR-negative there",
     "spatially resolved"),
  CS(2, "coordinated", TRUE,
     "GSEA operates on a ranked gene set, so coordination is what the statistic measures",
@@ -1033,7 +1033,7 @@ cs <- rbind(
     "keep ONLY as representative; strongest is prohibited",
     "representative FDR-supported examples"),
  CS(4, "without", FALSE,
-    "0 of 45 and 0 of 35 WGCNA tests survived correction; a non-detection at n = 3 per group is not an absence",
+    "0 of 45 and 0 of 35 WGCNA tests survived correction; a non-detection at n = 2-3 per group is not an absence",
     "REMOVE - without asserts absence",
     "and were not accompanied by"),
  CS(4, "detectable", TRUE,
@@ -1059,13 +1059,13 @@ STORY <- c(
 "see core_story_audit.csv. Three clauses were not supportable and are not",
 "softened but removed: 'richer' compares two multiple-testing families that",
 "were never placed on a common scale, 'without' asserts an absence that a",
-"non-detection at three animals per group cannot establish, and 'global'",
+"non-detection at two or three animals per group cannot establish, and 'global'",
 "is true of the whole-graph test but not of the edge-coupling test, which",
 "covered eight neuropil edges rather than every spatial-unit pair.",
 "",
 "One further clause is reworded rather than removed. 'Spatially restricted' is",
 "a supported observation - FDR-supported terms do occur in a subset of units -",
-"but at three animals per group what is restricted is the detection, not the",
+"but at two or three animals per group what is restricted is the detection, not the",
 "effect, and restriction wording would imply a heterogeneity test that exists",
 "only at WGCNA level and is FDR-negative there. The preferred version therefore",
 "says spatially resolved, which describes what the design achieves.",
@@ -1129,7 +1129,7 @@ other_spec <- rbind(
     "validated protein|significant protein|key protein|driver protein",
     "none", "", "P0 factual",
     "say selected leading-edge proteins; none is individually FDR-supported"),
-  # S17/S18 a non-detection at three animals per group is not an absence
+  # S17/S18 a non-detection at two or three animals per group is not an absence
   S("absence claim",
     "no effect\\b|no difference\\b|unchanged|\\bequivalent\\b|\\babsent\\b",
     "a resolution or correction is named, or the subject is an artefact rather than a result",

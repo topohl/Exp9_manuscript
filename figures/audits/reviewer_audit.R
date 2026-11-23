@@ -26,7 +26,7 @@ if ("--dry-run" %in% args || is_dry_run()) {
 OUT <- path_results("tables", "manuscript_candidates", "final_truth_v9", "audit")
 REP <- path_results("reports", "manuscript_candidates", "final_truth_v9")
 dir_create(OUT); dir_create(REP)
-N <- "9 animals; 3 per group"
+N <- "8 animals; 3 CON, 3 RES, 2 SUS"
 
 # ============================================== S2 claim-evidence crosswalk
 C <- function(id, claim, panel, etype, ds, lvl, mode, sel, indep, test, fam,
@@ -182,7 +182,7 @@ cw <- rbind(
    "Pearson correlation across animals", "BH over 48 tests", "yes (r)",
    "yes (95% CI)", "limited-power negative result",
    "could be read as evidence of no coupling",
-   "no association survived correction; power is very limited at n = 9"))
+   "no association survived correction; power is very limited at n = 8"))
 write_csv_safe(cw, file.path(OUT, "final_claim_evidence_crosswalk.csv"))
 
 # ==================================== S4 selection dependency
@@ -348,12 +348,12 @@ V <- function(n, obj, answered, where, residual, wording_fixes, needs_experiment
              new_experiment_required = needs_experiment,
              stringsAsFactors = FALSE)
 vl <- rbind(
- V(1, "n = 3 per group is too small for proteomics", "partially",
-   "F2b states 9 animals; every legend states biological n",
-   "3 per group genuinely limits power; several nulls are power-limited rather than informative",
+ V(1, "n = 2-3 per group is too small for proteomics", "partially",
+   "F2b states 8 animals; every legend states biological n",
+   "2-3 per group genuinely limits power; several nulls are power-limited rather than informative",
    "yes - state power honestly and avoid equivalence language", "no"),
  V(2, "spatial samples are pseudoreplicated within animal", "yes",
-   "F2b separates 323 acquisitions from 9 animals; DA is a 3v3 animal-level design",
+   "F2b separates 287 acquisitions from 8 animals; DA is a 3 v 3 (RES-CON) or 2 v 3 (SUS) animal-level design",
    "the acquisition-level PCA and depth panels are descriptive only, which is stated",
    "already stated", "no"),
  V(3, "hemispheres are treated as independent replicates", "yes",
@@ -395,7 +395,7 @@ vl <- rbind(
    "the observation is within a set already selected for being phenotype-associated",
    "yes - keep selected-set wording",
    "a prespecified spatial-null test would be needed"),
- V(13, "network nulls with n = 9 prove nothing", "partially",
+ V(13, "network nulls with n = 8 prove nothing", "partially",
    "ED8c shows the attainable floor (0.0036) beside the observed p",
    "the floor makes the whole-network null informative; the coupling null remains power-limited",
    "yes - limited-power negative result", "no"))
@@ -422,7 +422,7 @@ md <- c(md, "# Highest-value missing validation", "",
   paste0("**Impact: highest. Feasibility: lowest.** Vulnerability 11 is the ",
          "only objection in this audit that no wording can address and that no ",
          "existing panel touches. Every current result rests on one cohort of ",
-         "9 animals. A second cohort, even a small one, processed through the ",
+         "8 animals. A second cohort, even a small one, processed through the ",
          "same spatial workflow and asked only whether the three exemplar ",
          "programs move in the same direction, would convert the central claim ",
          "from internally consistent to replicated. Nothing else in this list ",
