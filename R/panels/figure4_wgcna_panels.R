@@ -454,8 +454,9 @@ f4w_territory_plot <- function(x) {
 # the order of a's family columns), the control spatial class as the inner ring, supermodule arcs and the
 # compartments. Ids of modules shown in a are black. Drawn in millimetres: the box is 2 * F4W_WHEEL_R wide.
 F4W_WHEEL_R <- 26
-F4W_WR <- list(class = c(6.9, 8.05), theme0 = 8.45, theme_w = 1.1, theme_gap = 0.14,
-               label = 20.3, sm = c(20.8, 21.6), comp_line = 22.6, comp_label = 24.3)
+# the rings end near 16.5 mm, so a module id (about 3.4 mm at 5 pt) ending at 20.5 mm stays clear of them
+F4W_WR <- list(class = c(6.45, 7.6), theme0 = 8.0, theme_w = 1.1, theme_gap = 0.14,
+               label = 20.5, sm = c(20.8, 21.6), comp_line = 22.6, comp_label = 24.3)
 
 f4w_wheel_plot <- function(x, wheel) {
   fam_ <- hf_fam()

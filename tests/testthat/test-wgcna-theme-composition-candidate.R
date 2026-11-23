@@ -149,6 +149,20 @@ testthat::test_that("v3 differs from v2 only in the wheel's module labels (the r
                               w2$canonical_display_label[w2$dataset == "neuron_soma" & w2$module_id %in% c("WGCNA_m01", "WGCNA_m03")]))
 })
 
+testthat::test_that("v4 is the eight-animal network with the mapping of 2026-11-23", {
+  # docs/WGCNA_THEME_COMPOSITION_CANDIDATE.md: a rebuilt network, so module IDs are not those of v1-v3
+  testthat::skip_if_not("v4" %in% names(XS))
+  w <- XS$v4$wheel
+  testthat::expect_identical(as.vector(table(factor(w$dataset, WTC_DATASETS))), c(14L, 8L, 13L))
+  testthat::expect_identical(WTC_CURRENT, "v4")
+  audit <- utils::read.csv(repo_path("source_data", "pRoteomics", wtc_bundle_id("v4"), "curated_mapping_composition_audit.csv"),
+                           stringsAsFactors = FALSE)
+  # 17 approved rows carried by lineage, all supported; 15 rows left for review, supported but not mapped
+  testthat::expect_identical(as.vector(table(factor(audit$curated_mapping_composition_status,
+                                                    c("supported", "supported_but_unmapped")))), c(17L, 15L))
+  testthat::expect_identical(nrow(audit), 32L)
+})
+
 testthat::test_that("the candidate computes no statistic and draws no group effect", {
   files <- c(repo_path("R", "panels", "wgcna_theme_composition_panels.R"),
              repo_path("figures", "candidates", "wgcna_theme_composition_candidate.R"))

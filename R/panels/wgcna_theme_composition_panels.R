@@ -17,8 +17,9 @@ WTC_ID <- "wgcna_theme_composition_candidate"   # the pRoteomics publication id,
 #   v1  pRoteomics run f45209c, exported at 363e6f5 (2026-10-12)
 #   v2  primary tree, supermodule cut heights of 2026-10-26 (docs/WGCNA_THEME_COMPOSITION_CANDIDATE.md)
 #   v3  primary tree, the rule-based display labels of 2026-10-30 (wheel labels only; committed label code)
-WTC_VERSIONS <- c(v1 = WTC_ID, v2 = paste0(WTC_ID, "_v2"), v3 = paste0(WTC_ID, "_v3"))
-WTC_CURRENT <- "v3"
+#   v4  eight-animal tree (Analysis/proteomics_rerun_332): rebuilt network, reviewed labels and theme mapping of 2026-11-23
+WTC_VERSIONS <- c(v1 = WTC_ID, v2 = paste0(WTC_ID, "_v2"), v3 = paste0(WTC_ID, "_v3"), v4 = paste0(WTC_ID, "_v4"))
+WTC_CURRENT <- "v4"
 wtc_bundle_id <- function(version = WTC_CURRENT) {
   if (length(version) != 1L || !version %in% names(WTC_VERSIONS))
     stop("Unknown candidate version: ", paste(version, collapse = ", "), call. = FALSE)
@@ -383,8 +384,13 @@ wtc_coherence_data <- function(x) {
   s$compartment <- factor(wrap(wtc_compartment_label(s$dataset)),
                           levels = wrap(wtc_compartment_label(WTC_DATASETS)))
   s$theme_label <- factor(themes$label[match(s$theme_id, themes$theme_id)], levels = rev(themes$label))
-  s$carrier_label <- vapply(s$carriers, function(v) paste(wtc_short_module(wtc_split(v)), collapse = " "),
-                            character(1))
+  # more than three carriers go on two lines, so the names stay inside the tile
+  s$carrier_label <- vapply(s$carriers, function(v) {
+    m <- wtc_short_module(wtc_split(v))
+    if (length(m) <= 3L) return(paste(m, collapse = " "))
+    k <- ceiling(length(m) / 2)
+    paste(paste(m[seq_len(k)], collapse = " "), paste(m[-seq_len(k)], collapse = " "), sep = "\n")
+  }, character(1))
   s$class_label <- ifelse(s$n_carriers > 0, s$composition_class, "no carrier")
   pips <- do.call(rbind, lapply(seq_along(cols), function(j)
     data.frame(dataset = s$dataset, theme_id = s$theme_id, compartment = s$compartment,
@@ -401,19 +407,24 @@ wtc_coherence_plot <- function(x) {
   p <- cd$pips
   navy <- hv_evidence_colours()[["supported"]]
   dark <- function(v) v >= 0.5
+  # a tile with two lines of carriers stacks its texts and pips further apart
+  two <- grepl("\n", s$carrier_label, fixed = TRUE)
+  s$y_class <- as.integer(s$theme_label) + ifelse(two, 0.36, 0.24)
+  s$y_carrier <- as.integer(s$theme_label) + ifelse(two, -0.02, -0.01)
   p$x <- as.integer(p$compartment) + (p$pip - 3) * 0.13
-  p$y <- as.integer(p$theme_label) - 0.29
+  p$y <- as.integer(p$theme_label) -
+    ifelse(paste(p$dataset, p$theme_id) %in% paste(s$dataset, s$theme_id)[two], 0.40, 0.29)
   p$col <- ifelse(dark(p$share), "white", navy)
   p$shape <- ifelse(p$holds, 15L, 0L)   # filled square: also carried; open: not
   ggplot2::ggplot(s, ggplot2::aes(compartment, theme_label)) +
     ggplot2::geom_tile(ggplot2::aes(fill = share_captured_by_carriers), colour = hv_tile_border(),
                        linewidth = hv_lw("tile_border_pt")) +
-    ggplot2::geom_text(ggplot2::aes(label = class_label, colour = ifelse(dark(share_captured_by_carriers),
-                                                                         "white", "grey10")),
-                       nudge_y = 0.24, family = fam, size = hv_size(hv_pt("annotation_pt")), fontface = "bold") +
-    ggplot2::geom_text(ggplot2::aes(label = carrier_label, colour = ifelse(dark(share_captured_by_carriers),
-                                                                           "white", "grey25")),
-                       nudge_y = -0.01, family = fam, size = hv_size(hv_pt("annotation_pt"))) +
+    ggplot2::geom_text(ggplot2::aes(y = y_class, label = class_label,
+                                    colour = ifelse(dark(share_captured_by_carriers), "white", "grey10")),
+                       family = fam, size = hv_size(hv_pt("annotation_pt")), fontface = "bold") +
+    ggplot2::geom_text(ggplot2::aes(y = y_carrier, label = carrier_label,
+                                    colour = ifelse(dark(share_captured_by_carriers), "white", "grey25")),
+                       family = fam, size = hv_size(hv_pt("annotation_pt")), lineheight = 0.85) +
     ggplot2::geom_point(data = p, ggplot2::aes(x, y, colour = col, shape = shape), size = 0.75,
                         stroke = 0.3, inherit.aes = FALSE) +
     ggplot2::scale_shape_identity() +

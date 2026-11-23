@@ -1,0 +1,49 @@
+dataset,supermodule_id,module_id,n_proteins,n_core_kME_0.6,n_in_primary_universe,canonical_display_label,peak_unit,spatial_tau,bilateral_reproducibility_class,n_member_modules,is_multi_module_supermodule,carried_themes,top_theme,top_theme_share,top_theme_fold,top_theme_frac_module
+microglia,SM01,WGCNA_m12,49,37,45,"WGCNA_m12
+Cell-substrate adhesion/ECM organization",ca2,0.393061727530258,poor_bilateral_reproducibility,1,FALSE,neuron_projection_development,neuron_projection_development,0.0203761755485893,2.24002089864159,0.288888888888889
+microglia,SM02,WGCNA_m07,54,53,50,"WGCNA_m07
+Cytoplasmic translation",dg,0.78518768427467,reproducible_level_and_pattern,2,TRUE,ribosome_translation;rna_processing_splicing_rnp,ribosome_translation,0.0961538461538462,9.51346153846154,0.9
+microglia,SM02,WGCNA_m10,281,127,267,"WGCNA_m10
+RNA processing/splicing",ca1,0.6659890680937287,poor_bilateral_reproducibility,2,TRUE,rna_processing_splicing_rnp;chromatin_organization;ribosome_translation,rna_processing_splicing_rnp,0.33890214797136,6.27920946072779,0.531835205992509
+microglia,SM03,WGCNA_m11,168,134,155,"WGCNA_m11
+unannotated",ca3,0.6622615703483874,reproducible_level_and_pattern,1,FALSE,,,,,
+microglia,SM04,WGCNA_m01,1146,587,1063,"WGCNA_m01
+Signal transduction/PTM/cell cycle",ca1,0.6321646908948324,reproducible_level_and_pattern,4,TRUE,,,,,
+microglia,SM04,WGCNA_m05,236,168,223,"WGCNA_m05
+Aerobic respiration/vesicle recycling",dg,0.5769443875976493,reproducible_level_and_pattern,4,TRUE,mitochondrial_respiration_oxphos,mitochondrial_respiration_oxphos,0.13469387755102,2.98802965132241,0.147982062780269
+microglia,SM04,WGCNA_m08,106,78,101,"WGCNA_m08
+unannotated (weak mitochondrial matrix)",ca1,0.5343568863701661,reproducible_level_and_pattern,4,TRUE,,,,,
+microglia,SM04,WGCNA_m09,1558,769,1457,"WGCNA_m09
+OXPHOS/organic acid metabolism",dg,0.8803251435418252,reproducible_level_and_pattern,4,TRUE,mitochondrial_respiration_oxphos,mitochondrial_respiration_oxphos,0.522448979591837,1.77388819632177,0.0878517501715854
+microglia,SM05,WGCNA_m03,1258,560,1161,"WGCNA_m03
+Autophagy/protein modification",ca3,0.5672379286731012,reproducible_level_and_pattern,2,TRUE,,,,,
+microglia,SM05,WGCNA_m04,299,206,279,"WGCNA_m04
+unannotated",ca3,0.707022155505333,reproducible_level_and_pattern,2,TRUE,,,,,
+microglia,SM06,WGCNA_m13,56,25,54,"WGCNA_m13
+unannotated",ca2,0.8718888444776519,reproducible_level_and_pattern,1,FALSE,mitochondrial_respiration_oxphos,mitochondrial_respiration_oxphos,0.0326530612244898,2.99138321995465,0.148148148148148
+microglia,SM07,WGCNA_m02,37,31,36,"WGCNA_m02
+Actin cytoskeleton organization",ca1,0.5289420124943416,reproducible_level_and_pattern,2,TRUE,mitochondrial_respiration_oxphos,mitochondrial_respiration_oxphos,0.0244897959183673,3.36530612244898,0.166666666666667
+microglia,SM07,WGCNA_m06,53,41,53,"WGCNA_m06
+unannotated (weak GPCR signaling)",ca2,0.5240129020289279,reproducible_level_and_pattern,2,TRUE,,,,,
+neuron_neuropil,SM01,WGCNA_m01,383,177,355,WGCNA_m01 · synaptic vesicle cycle and autophagy,ca3_so,0.4031576959313262,reproducible_level_and_pattern,4,TRUE,autophagy_lysosome_endosome,autophagy_lysosome_endosome,0.132196162046908,1.77962100963993,0.174647887323944
+neuron_neuropil,SM01,WGCNA_m03,300,184,281,WGCNA_m03 · signaling and endosome to lysosome,dg_mo,0.41210482663901765,reproducible_level_and_pattern,4,TRUE,,,,,
+neuron_neuropil,SM01,WGCNA_m04,558,225,514,WGCNA_m04 · vesicle fusion/lysosomal transport,dg_po,0.683780694863022,reproducible_level_and_pattern,4,TRUE,autophagy_lysosome_endosome,autophagy_lysosome_endosome,0.187633262260128,1.74455128471041,0.171206225680934
+neuron_neuropil,SM01,WGCNA_m05,146,105,140,WGCNA_m05 · proteolysis and ER to Golgi transport,ca3_sr,0.5519530954375798,reproducible_level_and_pattern,4,TRUE,ribosome_translation,ribosome_translation,0.0609480812641084,2.0805062882941,0.192857142857143
+neuron_neuropil,SM02,WGCNA_m08,285,136,261,WGCNA_m08 · unannotated (weak proteasome core),dg_po,0.6971007077740113,reproducible_level_and_pattern,2,TRUE,,,,,
+neuron_neuropil,SM02,WGCNA_m12,316,223,295,WGCNA_m12 · RNA processing/splicing/translation,dg_po,0.8206287705306807,poor_bilateral_reproducibility,2,TRUE,rna_processing_splicing_rnp;chromatin_organization;ribosome_translation,rna_processing_splicing_rnp,0.444117647058824,7.19470588235294,0.511864406779661
+neuron_neuropil,SM03,WGCNA_m02,1004,528,947,WGCNA_m02 · respiration/oxidative phosphorylation,ca1_slm,0.5239518463605787,reproducible_level_and_pattern,2,TRUE,mitochondrial_respiration_oxphos,mitochondrial_respiration_oxphos,0.674897119341564,3.40584301302358,0.173178458289335
+neuron_neuropil,SM03,WGCNA_m06,556,262,520,WGCNA_m06 · organic acid metabolism/beta-oxidation,dg_mo,0.7365242777487698,reproducible_level_and_pattern,2,TRUE,,,,,
+neuron_neuropil,SM04,WGCNA_m10,750,404,696,WGCNA_m10 · biogenesis and intracellular signaling,ca1_sr,0.43651119868662236,reproducible_level_and_pattern,4,TRUE,,,,,
+neuron_neuropil,SM04,WGCNA_m11,116,85,110,WGCNA_m11 · actin filament organization,ca2_sr,0.3528831583909406,reproducible_level_and_pattern,4,TRUE,,,,,
+neuron_neuropil,SM04,WGCNA_m13,144,115,135,WGCNA_m13 · ubiquitin-dependent protein catabolism,ca1_sr,0.42603092435053297,reproducible_level_and_pattern,4,TRUE,,,,,
+neuron_neuropil,SM04,WGCNA_m14,357,227,333,WGCNA_m14 · synapse organization,ca1_sr,0.40870896120863104,reproducible_level_and_pattern,4,TRUE,,,,,
+neuron_neuropil,SM05,WGCNA_m07,121,90,113,WGCNA_m07 · ER stress response/protein folding,ca3_so,0.6145574263506447,reproducible_level_and_pattern,2,TRUE,,,,,
+neuron_neuropil,SM05,WGCNA_m09,91,61,79,WGCNA_m09 · myelination/axon ensheathment,ca3_so,0.7110254282266691,reproducible_level_and_pattern,2,TRUE,,,,,
+neuron_soma,SM01,WGCNA_m02,1914,1167,1773,WGCNA_m02 · RNA processing/chromatin/transcription,dg,0.8078602771064219,reproducible_level_and_pattern,1,FALSE,chromatin_organization;rna_processing_splicing_rnp,chromatin_organization,0.768240343347639,2.26745725704354,0.100958826847152
+neuron_soma,SM02,WGCNA_m08,43,43,38,WGCNA_m08 · unannotated,ca1,0.7079884230184451,reproducible_level_and_pattern,1,FALSE,,,,,
+neuron_soma,SM03,WGCNA_m01,1413,734,1305,"WGCNA_m01 · translation, protein catabolism, Golgi",ca3,0.6693484501334223,reproducible_level_and_pattern,3,TRUE,,,,,
+neuron_soma,SM03,WGCNA_m06,926,530,868,WGCNA_m06 · ion transport and ATP synthesis,ca2,0.6320198344683073,reproducible_level_and_pattern,3,TRUE,mitochondrial_respiration_oxphos,mitochondrial_respiration_oxphos,0.540322580645161,3.25749777017987,0.154377880184332
+neuron_soma,SM03,WGCNA_m07,694,477,651,WGCNA_m07 · synaptic signaling/synapse organization,ca1,0.5092839486005688,reproducible_level_and_pattern,3,TRUE,synaptic_signaling_vesicle,synaptic_signaling_vesicle,0.254457050243112,2.0454281780679,0.241167434715822
+neuron_soma,SM04,WGCNA_m05,139,102,133,WGCNA_m05 · ubiquitin-dependent protein catabolism,ca3,0.7765884757014246,reproducible_level_and_pattern,1,FALSE,,,,,
+neuron_soma,SM05,WGCNA_m03,280,114,261,WGCNA_m03 · mitochondrial translation,dg,0.6976826806498536,reproducible_level_and_pattern,2,TRUE,,,,,
+neuron_soma,SM05,WGCNA_m04,215,184,204,WGCNA_m04 · unannotated (weak endosome association),ca3,0.7199179159275372,reproducible_level_and_pattern,2,TRUE,,,,,

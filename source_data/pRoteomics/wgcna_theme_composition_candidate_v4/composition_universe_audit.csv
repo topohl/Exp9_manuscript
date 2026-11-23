@@ -1,0 +1,4 @@
+dataset,n_wgcna_included,n_ranked_protein_groups,n_ranked_genes,n_gsea_go_bp_comparisons,n_genes_per_comparison_min,n_genes_per_comparison_max,n_wgcna_and_ranked,n_primary_universe,n_tested_go_terms,n_modules,n_multi_module_supermodules,theme_registry_version,org_Mm_eg_db_version
+neuron_neuropil,5127,5083,5082,30,5082,5082,5083,4779,3751,14,5,manuscript_go_themes_v3,3.22.0
+neuron_soma,5624,5571,5570,12,5570,5570,5570,5233,3903,8,2,manuscript_go_themes_v3,3.22.0
+microglia,5305,5256,5255,12,5255,5255,5256,4947,3832,13,4,manuscript_go_themes_v3,3.22.0

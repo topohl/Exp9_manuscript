@@ -40,7 +40,8 @@ All values come from the pRoteomics step
 `analysis/integration/test_theme_module_composition.R`, exported by
 `tools/export_wgcna_theme_composition_candidate.R` and imported byte for byte by
 `tools/import_wgcna_theme_composition.R` (versions below). Nothing is
-recomputed here. The numbers are those of v3 (the same as v2).
+recomputed here. The numbers in this section are those of v3 (nine animals, the same as v2);
+v4 (eight animals) is summarised under Versions.
 
 - Theme protein set: proteins annotated (`org.Mm.eg.db` 3.22.0, GOALL) to the
   theme's claim-eligible GO terms tested in that compartment, mapped through the
@@ -68,7 +69,20 @@ at both levels. The agreement is real and partial, not a one-to-one mapping.
 
 ## Versions
 
-- **v3** (current): the v2 composition rerun at pRoteomics fb852b4 and exported there
+- **v4** (current; eight animals, 2026-11-23): the eight-animal tree (`Analysis/proteomics_rerun_332`;
+  3 CON / 3 RES / 2 SUS), its rebuilt network (14 / 8 / 13 modules) with the reviewed labels and
+  the theme mapping of 2026-11-23. Composition run and export at pRoteomics 8283a88; frozen in
+  `source_data/pRoteomics/wgcna_theme_composition_candidate_v4/`, rendered to
+  `results/figures/manuscript_candidates/wgcna_theme_composition_v4/`. Module IDs are new, so
+  they do not continue v1-v3. Background 4,779 / 5,233 / 4,947 proteins; carried cells 7 / 4 / 10
+  (modules) and 5 / 2 / 4 (supermodules); tiles 5 coherent, 8 core, 1 minor, 7 without a carrier;
+  Cramer's V 0.25-0.36, NMI 0.12-0.14 (permutation p = 0.001 throughout). Mitochondrial
+  respiration stays coherent in all three compartments and RNA processing with chromatin keeps
+  one shared carrier in each; the minor carriers of v3 (neuropil and soma neuron projection,
+  microglia autophagy and synaptic signalling) are gone. The curated mapping (17 approved rows,
+  15 left for review) enters only `curated_mapping_composition_audit.csv`: all 17 approved rows
+  are supported.
+- **v3**: the v2 composition rerun at pRoteomics fb852b4 and exported there
   (run and export at the same commit, which holds the label code and registries);
   frozen in `source_data/pRoteomics/wgcna_theme_composition_candidate_v3/`, rendered to
   `results/figures/manuscript_candidates/wgcna_theme_composition_v3/`. Every table
@@ -149,11 +163,11 @@ The draft legend is kept with the manuscript text, in `legends/candidates/wgcna_
     Rscript tools/export_wgcna_theme_composition_candidate.R
 
     # this repository (each version imported once, then rendered into a new directory)
-    Rscript tools/import_wgcna_theme_composition.R <pRoteomics_root> v3
-    Rscript figures/candidates/wgcna_theme_composition_candidate.R [v1|v2|v3] [new_output_directory]
+    Rscript tools/import_wgcna_theme_composition.R <pRoteomics_root> v4
+    Rscript figures/candidates/wgcna_theme_composition_candidate.R [v1|v2|v3|v4] [new_output_directory]
 
 Default output: `results/figures/manuscript_candidates/wgcna_theme_composition_<version>/`
-(current version v3) with the sheet (SVG, PDF, PNG), per-panel source data,
+(current version v4) with the sheet (SVG, PDF, PNG), per-panel source data,
 `render_inputs.csv` and `render_manifest.csv`. The importer refuses an existing
 version directory or manifest entry and an export it has already imported; the
 renderer refuses an existing directory. A later version keeps the pRoteomics
