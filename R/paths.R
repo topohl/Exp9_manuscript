@@ -134,9 +134,10 @@ path_processed <- function(...) repo_path("data", "processed", ...)
 path_results <- function(...) repo_path("results", ...)
 
 # The paper folder (the Word text, snapshots, notes, legend drafts and the claims register) is kept outside
-# this repository. Only hand-run tools read it; no test does. E9_PAPER_DIR overrides the default.
+# this repository, in Documents since 2026-11-23 (before: S:/Lab_Member/Tobi/Paper/E9SIS). Only hand-run
+# tools read it; no test does. E9_PAPER_DIR overrides the default.
 paper_path <- function(...) {
-  root <- Sys.getenv("E9_PAPER_DIR", unset = "S:/Lab_Member/Tobi/Paper/E9SIS")
+  root <- Sys.getenv("E9_PAPER_DIR", unset = "C:/Users/topohl/Documents/Research/Exp9-SIS/Manuscript")
   p <- file.path(root, ...)
   if (!file.exists(p))
     stop("not found: ", p, " (the paper folder is outside this repository; set E9_PAPER_DIR to the folder ",
