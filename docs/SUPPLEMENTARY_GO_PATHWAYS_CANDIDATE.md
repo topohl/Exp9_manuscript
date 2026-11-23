@@ -64,9 +64,9 @@ The pRoteomics-side, downstream-only source exporters are
 are under the two matching `exports/publication_source_data/` candidate
 directories. They were imported byte-for-byte into this repository under the
 matching `source_data/pRoteomics/` directories and entered in the publication
-source-data manifest. The scientific source checkout commit recorded there is
-the base commit; these candidate exporters remain uncommitted local changes
-until explicitly reviewed and committed.
+source-data manifest. Since 2026-11-23 they come from the eight-animal tree
+(`proteomics_rerun_332`, source commit 9659f50, which contains both exporters);
+all four terms are still supported and also appear in the GO atlas appendix.
 
 From the manuscript repository root, render with:
 
@@ -75,8 +75,9 @@ Rscript --vanilla figures/candidates/figure_03_supplementary_go.R
 ```
 
 By default the renderer writes only to the ignored candidate namespace
-`results/figures/manuscript_candidates/supplementary_go_pathways_appendix_v2/`
-(palette v3.2 with the darkened protein-contrast colours; the unsuffixed
+`results/figures/manuscript_candidates/supplementary_go_pathways_appendix_v3/`
+(eight animals; `_v2` is the last nine-animal render, palette v3.2 with the
+darkened protein-contrast colours; the unsuffixed
 `supplementary_go_pathways_appendix/` is the first palette v3.2 render). That
 render and the earlier `supplementary_go_pathways_candidate/` and
 `supplementary_go_pathways_candidate_figure3_style_v2/` were moved on 2026-10-07
@@ -98,7 +99,7 @@ $newOutput = Join-Path $parent ('supplementary_go_pathways_appendix_' + (Get-Dat
 Rscript --vanilla figures/candidates/figure_03_supplementary_go.R $newOutput
 ```
 
-The validated review copy from this run is
+The validated review copy from the nine-animal run is
 `S:\Lab_Member\Tobi\Experiments\Exp9_Social-Stress\Analysis\proteomics\results\figures\manuscript_candidates\supplementary_go_pathways_appendix_v8`.
 This is still a candidate namespace. It does not replace the canonical
 `results/figures/manuscript/figure_03/panels` files.

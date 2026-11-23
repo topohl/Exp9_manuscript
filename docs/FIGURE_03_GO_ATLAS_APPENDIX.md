@@ -15,7 +15,8 @@ resolved by dataset and spatial-unit name. The three-contrast NES strip of
 the earlier a–i Figure 3 curves and the leading-edge protein rule of the
 protein sub-panels of Figure 3e–g are then shown for that unit. Up to seven leading-edge genes are selected by absolute ranked statistic.
 Protein BH FDR < 0.05 is marked by a black ring.
-No displayed leading-edge protein meets that threshold in this frozen export.
+Two displayed rows meet it, both for autophagosome maturation (GO:0097352) in
+CA2 SLM: Uvrag (SUS - CON) and Map1lc3a (SUS - RES).
 
 The full atlas has a wider NES range than the three main-figure exemplars.
 The appendix uses the manuscript's fixed NES colour scale
@@ -41,12 +42,15 @@ reconstructed curve against the stored GSEA enrichment score, NES, and FDR.
 The manuscript import is frozen at
 `source_data/pRoteomics/figure_03_go_atlas_appendix/` and recorded in
 `source_data/pRoteomics/manifest.csv`.
-The manifest's source commit is the pRoteomics checkout base revision;
-the new exporter and renderer are uncommitted working-tree changes in this
-candidate and are not recoverable from that revision alone.
+Since 2026-11-23 it comes from the eight-animal tree (`proteomics_rerun_332`,
+source commit 9659f50, which contains the exporter): 111 terms in 112 theme
+memberships; 97 terms are shared with the earlier nine-animal export. Re-import
+with `Rscript tools/import_figure_03_go_atlas_appendix.R <pRoteomics_root> [id] --replace`
+(the same tool imports the two four-term candidate sources by id).
 
 The output root is
-`results/figures/manuscript_candidates/figure_03_go_atlas_appendix_v6/` (palette
+`results/figures/manuscript_candidates/figure_03_go_atlas_appendix_v7/` (eight
+animals; `_v6` is the last nine-animal render: palette
 v3.2, with the protein contrasts in darkened RES / SUS / grey20 and a typographic
 minus on signed axes; `_v5` is the first palette v3.2 render and `_v4` the
 earlier render on a data-maximum NES range of 3.4). `_v1` to `_v5` were moved on
@@ -60,8 +64,8 @@ Each `theme_XX_...` folder has:
   running-curve, protein, and panel source CSVs.
 
 The regional inventory contains the stored term–unit–contrast occurrences.
-Two possible cells for GO:0006396 are absent from that inventory and are not
-backfilled: CA2 SLM neuropil, SUS - CON; and CA1 SP soma, SUS - RES.
+One possible cell for GO:0006396 is absent from that inventory and is not
+backfilled: CA2 SLM neuropil, SUS - CON.
 
 Run from the manuscript repository root:
 
