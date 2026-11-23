@@ -188,7 +188,7 @@ hf_ed_exposure_microglia <- function(panel, svg_path, csv_path, w_mm, h_mm) {
     "bars: group means; numbers: stressed (RES + SUS) minus CON with the exact permutation P over the 56 labellings of the ",
     "eight animals (3 CON against 5 stressed; smallest attainable P 1/56) (BH over the declared panel, left- and ",
     "right-hemisphere and without-A765 checks, and SUS - RES over 10 labellings in the source data); the ratio was seen ",
-    "in an earlier analysis of the same animals, so it is not an independent confirmation")
+    "in an earlier analysis that also included a ninth animal, so it is not an independent confirmation")
   write_csv_safe(out, csv_path)
   hv_save_panel(p, svg_path, w_mm, h_mm)
   invisible(list(status = "ok"))

@@ -441,7 +441,7 @@ panels:
     spatial_axes: compartment+region+layer
     phenotype_axes: none_intentional
     main_or_ed: ed_deepens
-    narrative: complete stored bilateral metric inventory; main 2f shows only the correlation.
+    narrative: complete stored bilateral metric inventory.
     primary_source: results/tables/11_spatial_systems/bilateral/bilateral_spatial_identity_summary.csv
   - id: v9_ed_precision
     renderer: f9_ed_precision
@@ -460,7 +460,7 @@ panels:
     main_or_ed: ed_deepens
     narrative: >-
       the complete control-animal fingerprint over external prespecified signatures;
-      main 2d shows named proteins from CON-only contrasts instead.
+      panel e shows named proteins from CON-only contrasts instead.
     primary_source: results/tables/manuscript_candidates/spatial_v6/figure2_spatial_fingerprint_scores.csv
   - id: v9_ed_external_full
     renderer: f9_ed_external_full
@@ -468,7 +468,7 @@ panels:
     spatial_axes: region+layer
     phenotype_axes: none_intentional
     main_or_ed: ed_deepens
-    narrative: every tested pair including specificity comparisons; main 2g shows expected pairings only.
+    narrative: every tested pair including specificity comparisons; main 2e shows the expected pairings only.
     primary_source: results/source_data/04_differential_expression_enrichment/control_spatial_identity_validation/global/figure2e_source_data.csv
   - id: v9_ed_internal_full
     renderer: f9_ed_internal_full
@@ -751,7 +751,8 @@ panels:
     main_or_ed: ed_unique
     narrative: >-
       Aif1 (Iba1) relative to homeostatic microglia proteins is higher in all five stressed animals in
-      the CA2 microglia-enriched ROI only; seen in an earlier analysis of the same animals, so a lead for staining.
+      the CA2 microglia-enriched ROI only; seen in an earlier analysis that also included a ninth animal, so a lead
+      for staining.
     primary_source: results/source_data/spatial_validation/test_stress_exposure/stress_exposure_panel_by_animal.csv
     input_dependencies:
       - results/source_data/spatial_validation/test_stress_exposure/stress_exposure_panel_tests.csv
