@@ -679,8 +679,10 @@ ED_DEFAULT_LEGEND <- list(
     "eight animals. Two of the 40 unadjusted 95% intervals exclude zero (CA2 SLM-CA3 SR with early movement; CA1 ",
     "SLM-CA3 SR with movement over the four cage changes), and all intervals are drawn alike because no ",
     "edge-behaviour association survived multiple-testing correction (smallest BH-adjusted P 0.14 within an outcome, ",
-    "0.64 across all 40 tests). With n = 8 animals a single correlation has very little power, so this is a ",
-    "limited-power negative result and not evidence of absence."),
+    "0.64 across all 40 tests). DG po acquisitions with granule-cell carry-over were left out as in Fig. 2j; also ",
+    "leaving out the two shallowest CA2 SLM acquisitions gives smallest BH-adjusted P 0.20 (source data). With n = 8 ",
+    "animals a single correlation has very little power, so this is a limited-power negative result and not ",
+    "evidence of absence."),
   v9_ed_missing_all = paste0(
     "Every acquisition's fraction of its compartment's analysed proteins missing before imputation, in all 18 units, ",
     "by group and hemisphere; places CA2 SLM in context. ", DESCRIPTIVE),

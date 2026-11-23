@@ -157,6 +157,8 @@ WORK <- do.call(rbind, lapply(list(
     "results/spatial_validation/couple_network_edges_to_outcomes/global/tables/edge_outcome_correlations.csv", "Extended Data Fig. 9c"),
   c("results/source_data/spatial_validation/couple_network_edges_to_outcomes/edge_outcome_values.csv",
     "results/spatial_validation/couple_network_edges_to_outcomes/global/tables/edge_outcome_values.csv", "Extended Data Fig. 9c"),
+  c("results/source_data/spatial_validation/couple_network_edges_to_outcomes/edge_outcome_correlations_without_shallow_ca2_slm.csv",
+    "results/spatial_validation/couple_network_edges_to_outcomes/global/tables/edge_outcome_correlations_without_shallow_ca2_slm.csv", "Extended Data Fig. 9c"),
   c("results/source_data/spatial_validation/compare_external_stress_studies/external_concordance_signatures.csv",
     "results/spatial_validation/compare_external_stress_studies/global/tables/external_concordance_signatures.csv",
     "Extended Data Fig. 10a,b"),

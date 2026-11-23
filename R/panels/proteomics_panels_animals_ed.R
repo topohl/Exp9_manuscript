@@ -168,7 +168,11 @@ ha_exemplar_heat <- function(x, fam = hf_fam()) {
 # 9c. Network edges against the current behaviour outcomes (rerun 2026-10-30): an underpowered null
 hf_ed_coupling <- function(panel, svg_path, csv_path, w_mm, h_mm) {
   fam <- hf_fam()
-  u <- hs_input(panel, "edge_outcome_correlations")
+  u <- hs_input(panel, "edge_outcome_correlations.csv")
+  # check (2026-11-23): the same test without the two shallow CA2 SLM acquisitions of the robustness audit
+  ck <- hs_input(panel, "edge_outcome_correlations_without_shallow_ca2_slm")
+  if (nrow(ck) != 40L || !setequal(paste(ck$Edge, ck$Outcome), paste(u$Edge, u$Outcome)))
+    stop("hf_ed_coupling: the check does not cover the same 40 tests", call. = FALSE)
   outs <- c(CombZ = "ISS", cort_delta = "Corticosterone rise", suc_pref = "Sucrose preference",
             early_movement = "Early movement (CC1)", movement_cc1_cc4_mean = "Movement (CC1–CC4)")
   if (!setequal(unique(u$Outcome), names(outs)) || nrow(u) != 40L) stop("hf_ed_coupling: expected 8 edges x 5 outcomes", call. = FALSE)
@@ -191,13 +195,19 @@ hf_ed_coupling <- function(panel, svg_path, csv_path, w_mm, h_mm) {
                    axis.title = ggplot2::element_text(size = HF_MIN_PT, colour = "black"),
                    strip.text = ggplot2::element_text(size = HF_MIN_PT, colour = "black"), strip.background = ggplot2::element_blank(),
                    panel.spacing.x = ggplot2::unit(1.6, "mm"), plot.margin = ggplot2::margin(1, 1.5, 0.5, 0.5, "mm"))
-  out <- u[, c("Edge", "Outcome", "outcome_label", "n", "estimate", "conf.low", "conf.high", "statistic", "df", "p.value",
-               "p.adj_BH_within_outcome", "p.adj_BH_all", "excludes_zero")]
+  cols <- c("Edge", "Outcome", "outcome_label", "n", "estimate", "conf.low", "conf.high", "statistic", "df", "p.value",
+            "p.adj_BH_within_outcome", "p.adj_BH_all", "excludes_zero")
+  ck$excludes_zero <- ck$conf.low > 0 | ck$conf.high < 0
+  out <- rbind(cbind(analysis = "primary (DG po carry-over acquisitions left out, as in Fig. 2j)", u[, cols]),
+               cbind(analysis = "check: also without the two shallow CA2 SLM acquisitions", ck[, cols]))
   if (length(unique(u$n)) != 1L) stop("hf_ed_coupling: the edges are not on one set of animals", call. = FALSE)
   out$reading <- sprintf(paste0("%d male animals; Pearson r with the Fisher-z 95%% interval; %d of the 40 unadjusted intervals ",
                                 "exclude zero; smallest BH-adjusted P within an outcome %.2f (%.2f across all 40 tests); ",
                                 "a limited-power negative result, not evidence of absence"),
                          unique(u$n), sum(u$excludes_zero), min(u$p.adj_BH_within_outcome), min(u$p.adj_BH_all))
+  out$reading[out$analysis != out$analysis[1]] <- sprintf(
+    "check without the two shallow CA2 SLM acquisitions: smallest BH-adjusted P within an outcome %.2f (%.2f across all 40)",
+    min(ck$p.adj_BH_within_outcome), min(ck$p.adj_BH_all))
   write_csv_safe(out, csv_path)
   hv_save_panel(p, svg_path, w_mm, h_mm)
   invisible(list(status = "ok"))

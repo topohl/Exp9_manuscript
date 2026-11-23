@@ -685,6 +685,7 @@ panels:
     primary_source: results/source_data/spatial_validation/couple_network_edges_to_outcomes/edge_outcome_correlations.csv
     input_dependencies:
       - results/source_data/spatial_validation/couple_network_edges_to_outcomes/edge_outcome_values.csv
+      - results/source_data/spatial_validation/couple_network_edges_to_outcomes/edge_outcome_correlations_without_shallow_ca2_slm.csv
 
   # quality control of every unit, the proteomic animals, exemplar proteins per animal (added 2026-10-30;
   # pRoteomics describe_proteomic_animals); renderers in R/panels/proteomics_panels_animals_ed.R

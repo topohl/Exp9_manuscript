@@ -1409,6 +1409,7 @@ figures:
         input_dependencies:
           - results/source_data/spatial_validation/couple_network_edges_to_outcomes/edge_outcome_correlations.csv
           - results/source_data/spatial_validation/couple_network_edges_to_outcomes/edge_outcome_values.csv
+          - results/source_data/spatial_validation/couple_network_edges_to_outcomes/edge_outcome_correlations_without_shallow_ca2_slm.csv
         scientific_contract: coupling_null
         biological_unit: animal
         hemisphere_handling: canonical_animal_level_bilaterally_aggregated
