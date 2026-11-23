@@ -1,58 +1,58 @@
-program,term_id,dataset,NES,FDR,set_size,leading_edge_n,curve_source,RES_CON_NES,SUS_CON_NES,SUS_RES_NES,shared_NES_strip_limit,shared_scale_note,row_type,gene,ProteinGroupID,unit,animal_id,group,log2_abundance,log2_vs_con_mean,colour_limit
-oxidative phosphorylation,GO:0006119,microglia,-1.94286046570101,0.00126198300081204,107,55,source_data/pRoteomics/figure_03_adaptation/running_enrichment_curves.csv,-1.71209276295933,-2.71897860038299,-1.94286046570101,2,"the three-contrast NES strip uses the manuscript's fixed NES colour limit +/-2 (config/manuscript_palette.yml diverging_limits), shared by every GO-term NES panel, so the same colour means the same NES in every strip; a value beyond it takes full colour and the tile prints its NES",curve,,,,,,,,
-,,,,,,,,,,,,,animal_value,Cox4i1,PG:microglia:A786CAC8F02DA10D,CA1microglia,3,RES,5.3014346716894,-0.091412403397060693,0.5
-,,,,,,,,,,,,,animal_value,Cox4i1,PG:microglia:A786CAC8F02DA10D,CA1microglia,111,SUS,5.14642268897355,-0.246424386112911,0.5
-,,,,,,,,,,,,,animal_value,Cox4i1,PG:microglia:A786CAC8F02DA10D,CA1microglia,127,CON,5.3726705286585,-0.02017654642796,0.5
-,,,,,,,,,,,,,animal_value,Cox4i1,PG:microglia:A786CAC8F02DA10D,CA1microglia,129,CON,5.5787652714638,0.185918196377339,0.5
-,,,,,,,,,,,,,animal_value,Cox4i1,PG:microglia:A786CAC8F02DA10D,CA1microglia,135,RES,5.37439121430002,-0.0184558607864407,0.5
-,,,,,,,,,,,,,animal_value,Cox4i1,PG:microglia:A786CAC8F02DA10D,CA1microglia,139,RES,5.56408206728759,0.171234992201129,0.5
-,,,,,,,,,,,,,animal_value,Cox4i1,PG:microglia:A786CAC8F02DA10D,CA1microglia,755,SUS,5.25615931655886,-0.1366877585276,0.5
-,,,,,,,,,,,,,animal_value,Cox4i1,PG:microglia:A786CAC8F02DA10D,CA1microglia,765,CON,5.22710542513708,-0.16574164994938,0.5
-,,,,,,,,,,,,,animal_value,Ndufv2,PG:microglia:B525F1EFE43C35B7,CA1microglia,3,RES,4.11516805605337,-0.0250861003465532,0.5
-,,,,,,,,,,,,,animal_value,Ndufv2,PG:microglia:B525F1EFE43C35B7,CA1microglia,111,SUS,3.82733152371102,-0.312922632688903,0.5
-,,,,,,,,,,,,,animal_value,Ndufv2,PG:microglia:B525F1EFE43C35B7,CA1microglia,127,CON,4.1864852134079,0.0462310570079767,0.5
-,,,,,,,,,,,,,animal_value,Ndufv2,PG:microglia:B525F1EFE43C35B7,CA1microglia,129,CON,4.23354474681165,0.0932905904117272,0.5
-,,,,,,,,,,,,,animal_value,Ndufv2,PG:microglia:B525F1EFE43C35B7,CA1microglia,135,RES,4.11745322298965,-0.0228009334102728,0.5
-,,,,,,,,,,,,,animal_value,Ndufv2,PG:microglia:B525F1EFE43C35B7,CA1microglia,139,RES,4.13666324571209,-0.00359091068783268,0.5
-,,,,,,,,,,,,,animal_value,Ndufv2,PG:microglia:B525F1EFE43C35B7,CA1microglia,755,SUS,3.95097910795946,-0.189275048440463,0.5
-,,,,,,,,,,,,,animal_value,Ndufv2,PG:microglia:B525F1EFE43C35B7,CA1microglia,765,CON,4.00073250898022,-0.139521647419703,0.5
-,,,,,,,,,,,,,animal_value,Atp5pf,PG:microglia:A249D92D6E4FCBD6,CA1microglia,3,RES,4.00981701467638,-0.0343686900764837,0.5
-,,,,,,,,,,,,,animal_value,Atp5pf,PG:microglia:A249D92D6E4FCBD6,CA1microglia,111,SUS,3.70525639328145,-0.338929311471414,0.5
-,,,,,,,,,,,,,animal_value,Atp5pf,PG:microglia:A249D92D6E4FCBD6,CA1microglia,127,CON,4.11609740243486,0.0719116976819967,0.5
-,,,,,,,,,,,,,animal_value,Atp5pf,PG:microglia:A249D92D6E4FCBD6,CA1microglia,129,CON,4.28435353117438,0.240167826421517,0.5
-,,,,,,,,,,,,,animal_value,Atp5pf,PG:microglia:A249D92D6E4FCBD6,CA1microglia,135,RES,3.88493647227412,-0.159249232478744,0.5
-,,,,,,,,,,,,,animal_value,Atp5pf,PG:microglia:A249D92D6E4FCBD6,CA1microglia,139,RES,4.17361300083867,0.129427296085806,0.5
-,,,,,,,,,,,,,animal_value,Atp5pf,PG:microglia:A249D92D6E4FCBD6,CA1microglia,755,SUS,3.69481777021547,-0.349367934537394,0.5
-,,,,,,,,,,,,,animal_value,Atp5pf,PG:microglia:A249D92D6E4FCBD6,CA1microglia,765,CON,3.73210618064935,-0.31207952410351403,0.5
-,,,,,,,,,,,,,animal_value,Ndufv3,PG:microglia:BA774D5D3E2C4456,CA1microglia,3,RES,2.16993417236145,-0.105591121256573,0.5
-,,,,,,,,,,,,,animal_value,Ndufv3,PG:microglia:BA774D5D3E2C4456,CA1microglia,111,SUS,1.75036466044693,-0.525160633171093,0.5
-,,,,,,,,,,,,,animal_value,Ndufv3,PG:microglia:BA774D5D3E2C4456,CA1microglia,127,CON,2.25472957859038,-0.0207957150276434,0.5
-,,,,,,,,,,,,,animal_value,Ndufv3,PG:microglia:BA774D5D3E2C4456,CA1microglia,129,CON,2.50277365126228,0.227248357644257,0.5
-,,,,,,,,,,,,,animal_value,Ndufv3,PG:microglia:BA774D5D3E2C4456,CA1microglia,135,RES,2.0385414294608,-0.236983864157223,0.5
-,,,,,,,,,,,,,animal_value,Ndufv3,PG:microglia:BA774D5D3E2C4456,CA1microglia,139,RES,2.41562557997464,0.140100286356617,0.5
-,,,,,,,,,,,,,animal_value,Ndufv3,PG:microglia:BA774D5D3E2C4456,CA1microglia,755,SUS,2.0760755582614,-0.199449735356623,0.5
-,,,,,,,,,,,,,animal_value,Ndufv3,PG:microglia:BA774D5D3E2C4456,CA1microglia,765,CON,2.06907265100141,-0.206452642616613,0.5
-,,,,,,,,,,,,,animal_value,Cox6b1,PG:microglia:54CE0440EE8DFE4A,CA1microglia,3,RES,3.93640504303836,0.05160408371672,0.5
-,,,,,,,,,,,,,animal_value,Cox6b1,PG:microglia:54CE0440EE8DFE4A,CA1microglia,111,SUS,3.44389981953767,-0.44090113978397,0.5
-,,,,,,,,,,,,,animal_value,Cox6b1,PG:microglia:54CE0440EE8DFE4A,CA1microglia,127,CON,3.84894389237148,-0.0358570669501601,0.5
-,,,,,,,,,,,,,animal_value,Cox6b1,PG:microglia:54CE0440EE8DFE4A,CA1microglia,129,CON,4.31415430047075,0.42935334114911,0.5
-,,,,,,,,,,,,,animal_value,Cox6b1,PG:microglia:54CE0440EE8DFE4A,CA1microglia,135,RES,3.72316911035178,-0.16163184896986,0.5
-,,,,,,,,,,,,,animal_value,Cox6b1,PG:microglia:54CE0440EE8DFE4A,CA1microglia,139,RES,4.10371010921742,0.21890914989578,0.5
-,,,,,,,,,,,,,animal_value,Cox6b1,PG:microglia:54CE0440EE8DFE4A,CA1microglia,755,SUS,3.54188519914302,-0.34291576017862,0.5
-,,,,,,,,,,,,,animal_value,Cox6b1,PG:microglia:54CE0440EE8DFE4A,CA1microglia,765,CON,3.49130468512269,-0.39349627419895,0.5
-,,,,,,,,,,,,,animal_value,Atp5me,PG:microglia:97839DA58C492B23,CA1microglia,3,RES,4.58768968332974,-0.0145229377747533,0.5
-,,,,,,,,,,,,,animal_value,Atp5me,PG:microglia:97839DA58C492B23,CA1microglia,111,SUS,4.32336562353932,-0.278846997565173,0.5
-,,,,,,,,,,,,,animal_value,Atp5me,PG:microglia:97839DA58C492B23,CA1microglia,127,CON,4.65561569999524,0.0534030788907467,0.5
-,,,,,,,,,,,,,animal_value,Atp5me,PG:microglia:97839DA58C492B23,CA1microglia,129,CON,4.69493250051487,0.0927198794103772,0.5
-,,,,,,,,,,,,,animal_value,Atp5me,PG:microglia:97839DA58C492B23,CA1microglia,135,RES,4.58594919676649,-0.0162634243380033,0.5
-,,,,,,,,,,,,,animal_value,Atp5me,PG:microglia:97839DA58C492B23,CA1microglia,139,RES,4.76740157580491,0.165188954700417,0.5
-,,,,,,,,,,,,,animal_value,Atp5me,PG:microglia:97839DA58C492B23,CA1microglia,755,SUS,4.57566705734291,-0.0265455637615828,0.5
-,,,,,,,,,,,,,animal_value,Atp5me,PG:microglia:97839DA58C492B23,CA1microglia,765,CON,4.45608966280337,-0.146122958301123,0.5
-,,,,,,,,,,,,,animal_value,Uqcrb,PG:microglia:29F92184553EA45B,CA1microglia,3,RES,3.45565995053235,0.132832518457547,0.5
-,,,,,,,,,,,,,animal_value,Uqcrb,PG:microglia:29F92184553EA45B,CA1microglia,111,SUS,3.06664388041627,-0.256183551658533,0.5
-,,,,,,,,,,,,,animal_value,Uqcrb,PG:microglia:29F92184553EA45B,CA1microglia,127,CON,3.47590865782352,0.153081225748717,0.5
-,,,,,,,,,,,,,animal_value,Uqcrb,PG:microglia:29F92184553EA45B,CA1microglia,129,CON,3.46504648141641,0.142219049341607,0.5
-,,,,,,,,,,,,,animal_value,Uqcrb,PG:microglia:29F92184553EA45B,CA1microglia,135,RES,3.2967380201837,-0.0260894118911033,0.5
-,,,,,,,,,,,,,animal_value,Uqcrb,PG:microglia:29F92184553EA45B,CA1microglia,139,RES,3.48708913101839,0.164261698943587,0.5
-,,,,,,,,,,,,,animal_value,Uqcrb,PG:microglia:29F92184553EA45B,CA1microglia,755,SUS,3.11924895585835,-0.203578476216453,0.5
-,,,,,,,,,,,,,animal_value,Uqcrb,PG:microglia:29F92184553EA45B,CA1microglia,765,CON,3.02752715698448,-0.29530027509032297,0.5
+program,term_id,dataset,NES,FDR,set_size,leading_edge_n,curve_source,RES_CON_NES,SUS_CON_NES,SUS_RES_NES,shared_NES_strip_limit,shared_scale_note,row_type,unit,gene,ProteinGroupID,animal_id,group,log2_abundance,log2_vs_con_mean,colour_limit
+oxidative phosphorylation,GO:0006119,microglia,-1.94286046570101,0.00126198300081204,107,55,source_data/pRoteomics/figure_03_adaptation/running_enrichment_curves.csv,-1.71209276295933,-2.71897860038299,-1.94286046570101,2,"the three-contrast NES strip uses the manuscript's fixed NES colour limit +/-2 (config/manuscript_palette.yml diverging_limits), shared by every GO-term NES panel, so the same colour means the same NES in every strip; a value beyond it takes full colour and the tile prints its NES",curve,CA1,,,,,,,
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Cox4i1,PG:microglia:A786CAC8F02DA10D,3,RES,5.3014346716894,-0.091412403397060693,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Cox4i1,PG:microglia:A786CAC8F02DA10D,111,SUS,5.14642268897355,-0.246424386112911,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Cox4i1,PG:microglia:A786CAC8F02DA10D,127,CON,5.3726705286585,-0.02017654642796,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Cox4i1,PG:microglia:A786CAC8F02DA10D,129,CON,5.5787652714638,0.185918196377339,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Cox4i1,PG:microglia:A786CAC8F02DA10D,135,RES,5.37439121430002,-0.0184558607864407,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Cox4i1,PG:microglia:A786CAC8F02DA10D,139,RES,5.56408206728759,0.171234992201129,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Cox4i1,PG:microglia:A786CAC8F02DA10D,755,SUS,5.25615931655886,-0.1366877585276,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Cox4i1,PG:microglia:A786CAC8F02DA10D,765,CON,5.22710542513708,-0.16574164994938,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Ndufv2,PG:microglia:B525F1EFE43C35B7,3,RES,4.11516805605337,-0.0250861003465532,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Ndufv2,PG:microglia:B525F1EFE43C35B7,111,SUS,3.82733152371102,-0.312922632688903,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Ndufv2,PG:microglia:B525F1EFE43C35B7,127,CON,4.1864852134079,0.0462310570079767,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Ndufv2,PG:microglia:B525F1EFE43C35B7,129,CON,4.23354474681165,0.0932905904117272,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Ndufv2,PG:microglia:B525F1EFE43C35B7,135,RES,4.11745322298965,-0.0228009334102728,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Ndufv2,PG:microglia:B525F1EFE43C35B7,139,RES,4.13666324571209,-0.00359091068783268,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Ndufv2,PG:microglia:B525F1EFE43C35B7,755,SUS,3.95097910795946,-0.189275048440463,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Ndufv2,PG:microglia:B525F1EFE43C35B7,765,CON,4.00073250898022,-0.139521647419703,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Atp5pf,PG:microglia:A249D92D6E4FCBD6,3,RES,4.00981701467638,-0.0343686900764837,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Atp5pf,PG:microglia:A249D92D6E4FCBD6,111,SUS,3.70525639328145,-0.338929311471414,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Atp5pf,PG:microglia:A249D92D6E4FCBD6,127,CON,4.11609740243486,0.0719116976819967,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Atp5pf,PG:microglia:A249D92D6E4FCBD6,129,CON,4.28435353117438,0.240167826421517,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Atp5pf,PG:microglia:A249D92D6E4FCBD6,135,RES,3.88493647227412,-0.159249232478744,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Atp5pf,PG:microglia:A249D92D6E4FCBD6,139,RES,4.17361300083867,0.129427296085806,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Atp5pf,PG:microglia:A249D92D6E4FCBD6,755,SUS,3.69481777021547,-0.349367934537394,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Atp5pf,PG:microglia:A249D92D6E4FCBD6,765,CON,3.73210618064935,-0.31207952410351403,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Ndufv3,PG:microglia:BA774D5D3E2C4456,3,RES,2.16993417236145,-0.105591121256573,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Ndufv3,PG:microglia:BA774D5D3E2C4456,111,SUS,1.75036466044693,-0.525160633171093,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Ndufv3,PG:microglia:BA774D5D3E2C4456,127,CON,2.25472957859038,-0.0207957150276434,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Ndufv3,PG:microglia:BA774D5D3E2C4456,129,CON,2.50277365126228,0.227248357644257,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Ndufv3,PG:microglia:BA774D5D3E2C4456,135,RES,2.0385414294608,-0.236983864157223,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Ndufv3,PG:microglia:BA774D5D3E2C4456,139,RES,2.41562557997464,0.140100286356617,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Ndufv3,PG:microglia:BA774D5D3E2C4456,755,SUS,2.0760755582614,-0.199449735356623,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Ndufv3,PG:microglia:BA774D5D3E2C4456,765,CON,2.06907265100141,-0.206452642616613,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Cox6b1,PG:microglia:54CE0440EE8DFE4A,3,RES,3.93640504303836,0.05160408371672,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Cox6b1,PG:microglia:54CE0440EE8DFE4A,111,SUS,3.44389981953767,-0.44090113978397,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Cox6b1,PG:microglia:54CE0440EE8DFE4A,127,CON,3.84894389237148,-0.0358570669501601,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Cox6b1,PG:microglia:54CE0440EE8DFE4A,129,CON,4.31415430047075,0.42935334114911,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Cox6b1,PG:microglia:54CE0440EE8DFE4A,135,RES,3.72316911035178,-0.16163184896986,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Cox6b1,PG:microglia:54CE0440EE8DFE4A,139,RES,4.10371010921742,0.21890914989578,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Cox6b1,PG:microglia:54CE0440EE8DFE4A,755,SUS,3.54188519914302,-0.34291576017862,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Cox6b1,PG:microglia:54CE0440EE8DFE4A,765,CON,3.49130468512269,-0.39349627419895,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Atp5me,PG:microglia:97839DA58C492B23,3,RES,4.58768968332974,-0.0145229377747533,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Atp5me,PG:microglia:97839DA58C492B23,111,SUS,4.32336562353932,-0.278846997565173,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Atp5me,PG:microglia:97839DA58C492B23,127,CON,4.65561569999524,0.0534030788907467,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Atp5me,PG:microglia:97839DA58C492B23,129,CON,4.69493250051487,0.0927198794103772,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Atp5me,PG:microglia:97839DA58C492B23,135,RES,4.58594919676649,-0.0162634243380033,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Atp5me,PG:microglia:97839DA58C492B23,139,RES,4.76740157580491,0.165188954700417,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Atp5me,PG:microglia:97839DA58C492B23,755,SUS,4.57566705734291,-0.0265455637615828,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Atp5me,PG:microglia:97839DA58C492B23,765,CON,4.45608966280337,-0.146122958301123,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Uqcrb,PG:microglia:29F92184553EA45B,3,RES,3.45565995053235,0.132832518457547,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Uqcrb,PG:microglia:29F92184553EA45B,111,SUS,3.06664388041627,-0.256183551658533,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Uqcrb,PG:microglia:29F92184553EA45B,127,CON,3.47590865782352,0.153081225748717,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Uqcrb,PG:microglia:29F92184553EA45B,129,CON,3.46504648141641,0.142219049341607,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Uqcrb,PG:microglia:29F92184553EA45B,135,RES,3.2967380201837,-0.0260894118911033,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Uqcrb,PG:microglia:29F92184553EA45B,139,RES,3.48708913101839,0.164261698943587,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Uqcrb,PG:microglia:29F92184553EA45B,755,SUS,3.11924895585835,-0.203578476216453,0.5
+oxidative phosphorylation,GO:0006119,microglia,,,,,,,,,,,animal_value,CA1,Uqcrb,PG:microglia:29F92184553EA45B,765,CON,3.02752715698448,-0.29530027509032297,0.5

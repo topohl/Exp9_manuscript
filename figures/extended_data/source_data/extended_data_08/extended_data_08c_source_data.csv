@@ -1,58 +1,58 @@
-program,term_id,dataset,NES,FDR,set_size,leading_edge_n,curve_source,RES_CON_NES,SUS_CON_NES,SUS_RES_NES,shared_NES_strip_limit,shared_scale_note,row_type,gene,ProteinGroupID,unit,animal_id,group,log2_abundance,log2_vs_con_mean,colour_limit
-synaptic signalling,GO:0099536,neuron_neuropil,-1.83698174961307,2.08388888888889e-8,513,249,source_data/pRoteomics/figure_03_adaptation/running_enrichment_curves.csv,1.20140062547572,-1.70277042474733,-1.83698174961307,2,"the three-contrast NES strip uses the manuscript's fixed NES colour limit +/-2 (config/manuscript_palette.yml diverging_limits), shared by every GO-term NES panel, so the same colour means the same NES in every strip; a value beyond it takes full colour and the tile prints its NES",curve,,,,,,,,
-,,,,,,,,,,,,,animal_value,Synpo,PG:neuron_neuropil:990B3F0D5E6E260C,CA3sr,3,RES,3.57092151028803,0.11578604705253,0.5
-,,,,,,,,,,,,,animal_value,Synpo,PG:neuron_neuropil:990B3F0D5E6E260C,CA3sr,111,SUS,3.25860109897317,-0.19653436426233,0.5
-,,,,,,,,,,,,,animal_value,Synpo,PG:neuron_neuropil:990B3F0D5E6E260C,CA3sr,127,CON,3.55057123403172,0.0954357707962199,0.5
-,,,,,,,,,,,,,animal_value,Synpo,PG:neuron_neuropil:990B3F0D5E6E260C,CA3sr,129,CON,3.54235559355067,0.0872201303151701,0.5
-,,,,,,,,,,,,,animal_value,Synpo,PG:neuron_neuropil:990B3F0D5E6E260C,CA3sr,135,RES,3.66935909410175,0.21422363086625,0.5
-,,,,,,,,,,,,,animal_value,Synpo,PG:neuron_neuropil:990B3F0D5E6E260C,CA3sr,139,RES,3.67353427482978,0.21839881159428,0.5
-,,,,,,,,,,,,,animal_value,Synpo,PG:neuron_neuropil:990B3F0D5E6E260C,CA3sr,755,SUS,3.35008137411261,-0.10505408912289,0.5
-,,,,,,,,,,,,,animal_value,Synpo,PG:neuron_neuropil:990B3F0D5E6E260C,CA3sr,765,CON,3.27247956212411,-0.18265590111139,0.5
-,,,,,,,,,,,,,animal_value,Bcl2l1,PG:neuron_neuropil:C0BBB5A72DD85086,CA3sr,3,RES,0.405938187676968,-0.125912632838214,0.5
-,,,,,,,,,,,,,animal_value,Bcl2l1,PG:neuron_neuropil:C0BBB5A72DD85086,CA3sr,111,SUS,0.178604279918726,-0.353246540596456,0.5
-,,,,,,,,,,,,,animal_value,Bcl2l1,PG:neuron_neuropil:C0BBB5A72DD85086,CA3sr,127,CON,0.500640258482123,-0.0312105620330587,0.5
-,,,,,,,,,,,,,animal_value,Bcl2l1,PG:neuron_neuropil:C0BBB5A72DD85086,CA3sr,129,CON,0.649116470572023,0.117265650056841,0.5
-,,,,,,,,,,,,,animal_value,Bcl2l1,PG:neuron_neuropil:C0BBB5A72DD85086,CA3sr,135,RES,0.61254351199897,0.0806926914837882,0.5
-,,,,,,,,,,,,,animal_value,Bcl2l1,PG:neuron_neuropil:C0BBB5A72DD85086,CA3sr,139,RES,0.670964198402832,0.13911337788765,0.5
-,,,,,,,,,,,,,animal_value,Bcl2l1,PG:neuron_neuropil:C0BBB5A72DD85086,CA3sr,755,SUS,0.439257502819896,-0.0925933176952857,0.5
-,,,,,,,,,,,,,animal_value,Bcl2l1,PG:neuron_neuropil:C0BBB5A72DD85086,CA3sr,765,CON,0.445795732491399,-0.0860550880237828,0.5
-,,,,,,,,,,,,,animal_value,Camk2d,PG:neuron_neuropil:49A081E4A88B8031,CA3sr,3,RES,2.70666997295181,0.600567560504173,0.5
-,,,,,,,,,,,,,animal_value,Camk2d,PG:neuron_neuropil:49A081E4A88B8031,CA3sr,111,SUS,1.86238009956795,-0.243722312879687,0.5
-,,,,,,,,,,,,,animal_value,Camk2d,PG:neuron_neuropil:49A081E4A88B8031,CA3sr,127,CON,2.25385134895994,0.147748936512303,0.5
-,,,,,,,,,,,,,animal_value,Camk2d,PG:neuron_neuropil:49A081E4A88B8031,CA3sr,129,CON,2.54931492634547,0.443212513897833,0.5
-,,,,,,,,,,,,,animal_value,Camk2d,PG:neuron_neuropil:49A081E4A88B8031,CA3sr,135,RES,2.31176698929835,0.205664576850713,0.5
-,,,,,,,,,,,,,animal_value,Camk2d,PG:neuron_neuropil:49A081E4A88B8031,CA3sr,139,RES,2.3202855514019,0.214183138954263,0.5
-,,,,,,,,,,,,,animal_value,Camk2d,PG:neuron_neuropil:49A081E4A88B8031,CA3sr,755,SUS,1.55649479289059,-0.549607619557047,0.5
-,,,,,,,,,,,,,animal_value,Camk2d,PG:neuron_neuropil:49A081E4A88B8031,CA3sr,765,CON,1.5151409620375,-0.590961450410137,0.5
-,,,,,,,,,,,,,animal_value,Grm5,PG:neuron_neuropil:66DFCCB374171F2B,CA3sr,3,RES,1.17364442949896,0.103402118809363,0.5
-,,,,,,,,,,,,,animal_value,Grm5,PG:neuron_neuropil:66DFCCB374171F2B,CA3sr,111,SUS,0.874848044842658,-0.195394265846939,0.5
-,,,,,,,,,,,,,animal_value,Grm5,PG:neuron_neuropil:66DFCCB374171F2B,CA3sr,127,CON,1.08759142564787,0.0173491149582734,0.5
-,,,,,,,,,,,,,animal_value,Grm5,PG:neuron_neuropil:66DFCCB374171F2B,CA3sr,129,CON,1.11130562690514,0.0410633162155434,0.5
-,,,,,,,,,,,,,animal_value,Grm5,PG:neuron_neuropil:66DFCCB374171F2B,CA3sr,135,RES,1.33200578429565,0.261763473606053,0.5
-,,,,,,,,,,,,,animal_value,Grm5,PG:neuron_neuropil:66DFCCB374171F2B,CA3sr,139,RES,1.19002383267691,0.119781521987313,0.5
-,,,,,,,,,,,,,animal_value,Grm5,PG:neuron_neuropil:66DFCCB374171F2B,CA3sr,755,SUS,1.0170967345763,-0.0531455761132966,0.5
-,,,,,,,,,,,,,animal_value,Grm5,PG:neuron_neuropil:66DFCCB374171F2B,CA3sr,765,CON,1.01182987951578,-0.0584124311738166,0.5
-,,,,,,,,,,,,,animal_value,Ly6h,PG:neuron_neuropil:249706BC590DAD1B,CA3sr,3,RES,0.945268442258077,0.355012625041154,0.5
-,,,,,,,,,,,,,animal_value,Ly6h,PG:neuron_neuropil:249706BC590DAD1B,CA3sr,111,SUS,0.516939397078924,-0.0733164201379987,0.5
-,,,,,,,,,,,,,animal_value,Ly6h,PG:neuron_neuropil:249706BC590DAD1B,CA3sr,127,CON,0.715177533323804,0.124921716106881,0.5
-,,,,,,,,,,,,,animal_value,Ly6h,PG:neuron_neuropil:249706BC590DAD1B,CA3sr,129,CON,0.646749212129633,0.0564933949127103,0.5
-,,,,,,,,,,,,,animal_value,Ly6h,PG:neuron_neuropil:249706BC590DAD1B,CA3sr,135,RES,0.888346507686097,0.298090690469174,0.5
-,,,,,,,,,,,,,animal_value,Ly6h,PG:neuron_neuropil:249706BC590DAD1B,CA3sr,139,RES,0.738868547896487,0.148612730679564,0.5
-,,,,,,,,,,,,,animal_value,Ly6h,PG:neuron_neuropil:249706BC590DAD1B,CA3sr,755,SUS,0.369424889239227,-0.220830927977696,0.5
-,,,,,,,,,,,,,animal_value,Ly6h,PG:neuron_neuropil:249706BC590DAD1B,CA3sr,765,CON,0.408840706197331,-0.181415111019592,0.5
-,,,,,,,,,,,,,animal_value,Cacna2d2,PG:neuron_neuropil:1D6B0581EE9C4840,CA3sr,3,RES,-1.29430930206039,0.0595793028871301,0.5
-,,,,,,,,,,,,,animal_value,Cacna2d2,PG:neuron_neuropil:1D6B0581EE9C4840,CA3sr,111,SUS,-1.53983530733505,-0.18594670238753,0.5
-,,,,,,,,,,,,,animal_value,Cacna2d2,PG:neuron_neuropil:1D6B0581EE9C4840,CA3sr,127,CON,-1.20811916401066,0.14576944093686,0.5
-,,,,,,,,,,,,,animal_value,Cacna2d2,PG:neuron_neuropil:1D6B0581EE9C4840,CA3sr,129,CON,-1.43656397574226,-0.0826753707947399,0.5
-,,,,,,,,,,,,,animal_value,Cacna2d2,PG:neuron_neuropil:1D6B0581EE9C4840,CA3sr,135,RES,-1.26148602024936,0.09240258469816,0.5
-,,,,,,,,,,,,,animal_value,Cacna2d2,PG:neuron_neuropil:1D6B0581EE9C4840,CA3sr,139,RES,-1.38209430471699,-0.02820569976947,0.5
-,,,,,,,,,,,,,animal_value,Cacna2d2,PG:neuron_neuropil:1D6B0581EE9C4840,CA3sr,755,SUS,-1.78596045431857,-0.43207184937105,0.5
-,,,,,,,,,,,,,animal_value,Cacna2d2,PG:neuron_neuropil:1D6B0581EE9C4840,CA3sr,765,CON,-1.41698267508964,-0.0630940701421199,0.5
-,,,,,,,,,,,,,animal_value,Gabbr2,PG:neuron_neuropil:5F99A24BFCD932D2,CA3sr,3,RES,1.0895303864759,0.0163310751427963,0.5
-,,,,,,,,,,,,,animal_value,Gabbr2,PG:neuron_neuropil:5F99A24BFCD932D2,CA3sr,111,SUS,0.918007768027609,-0.155191543305495,0.5
-,,,,,,,,,,,,,animal_value,Gabbr2,PG:neuron_neuropil:5F99A24BFCD932D2,CA3sr,127,CON,1.08734432475069,0.0141450134175862,0.5
-,,,,,,,,,,,,,animal_value,Gabbr2,PG:neuron_neuropil:5F99A24BFCD932D2,CA3sr,129,CON,1.13317142243406,0.0599721111009563,0.5
-,,,,,,,,,,,,,animal_value,Gabbr2,PG:neuron_neuropil:5F99A24BFCD932D2,CA3sr,135,RES,1.20926861545869,0.136069304125586,0.5
-,,,,,,,,,,,,,animal_value,Gabbr2,PG:neuron_neuropil:5F99A24BFCD932D2,CA3sr,139,RES,1.14803192950491,0.0748326181718062,0.5
-,,,,,,,,,,,,,animal_value,Gabbr2,PG:neuron_neuropil:5F99A24BFCD932D2,CA3sr,755,SUS,0.851353049431113,-0.221846261901991,0.5
-,,,,,,,,,,,,,animal_value,Gabbr2,PG:neuron_neuropil:5F99A24BFCD932D2,CA3sr,765,CON,0.999082186814561,-0.0741171245185428,0.5
+program,term_id,dataset,NES,FDR,set_size,leading_edge_n,curve_source,RES_CON_NES,SUS_CON_NES,SUS_RES_NES,shared_NES_strip_limit,shared_scale_note,row_type,unit,gene,ProteinGroupID,animal_id,group,log2_abundance,log2_vs_con_mean,colour_limit
+synaptic signalling,GO:0099536,neuron_neuropil,-1.83698174961307,2.08388888888889e-8,513,249,source_data/pRoteomics/figure_03_adaptation/running_enrichment_curves.csv,1.20140062547572,-1.70277042474733,-1.83698174961307,2,"the three-contrast NES strip uses the manuscript's fixed NES colour limit +/-2 (config/manuscript_palette.yml diverging_limits), shared by every GO-term NES panel, so the same colour means the same NES in every strip; a value beyond it takes full colour and the tile prints its NES",curve,CA3_sr,,,,,,,
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Synpo,PG:neuron_neuropil:990B3F0D5E6E260C,3,RES,3.57092151028803,0.11578604705253,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Synpo,PG:neuron_neuropil:990B3F0D5E6E260C,111,SUS,3.25860109897317,-0.19653436426233,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Synpo,PG:neuron_neuropil:990B3F0D5E6E260C,127,CON,3.55057123403172,0.0954357707962199,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Synpo,PG:neuron_neuropil:990B3F0D5E6E260C,129,CON,3.54235559355067,0.0872201303151701,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Synpo,PG:neuron_neuropil:990B3F0D5E6E260C,135,RES,3.66935909410175,0.21422363086625,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Synpo,PG:neuron_neuropil:990B3F0D5E6E260C,139,RES,3.67353427482978,0.21839881159428,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Synpo,PG:neuron_neuropil:990B3F0D5E6E260C,755,SUS,3.35008137411261,-0.10505408912289,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Synpo,PG:neuron_neuropil:990B3F0D5E6E260C,765,CON,3.27247956212411,-0.18265590111139,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Bcl2l1,PG:neuron_neuropil:C0BBB5A72DD85086,3,RES,0.405938187676968,-0.125912632838214,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Bcl2l1,PG:neuron_neuropil:C0BBB5A72DD85086,111,SUS,0.178604279918726,-0.353246540596456,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Bcl2l1,PG:neuron_neuropil:C0BBB5A72DD85086,127,CON,0.500640258482123,-0.0312105620330587,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Bcl2l1,PG:neuron_neuropil:C0BBB5A72DD85086,129,CON,0.649116470572023,0.117265650056841,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Bcl2l1,PG:neuron_neuropil:C0BBB5A72DD85086,135,RES,0.61254351199897,0.0806926914837882,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Bcl2l1,PG:neuron_neuropil:C0BBB5A72DD85086,139,RES,0.670964198402832,0.13911337788765,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Bcl2l1,PG:neuron_neuropil:C0BBB5A72DD85086,755,SUS,0.439257502819896,-0.0925933176952857,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Bcl2l1,PG:neuron_neuropil:C0BBB5A72DD85086,765,CON,0.445795732491399,-0.0860550880237828,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Camk2d,PG:neuron_neuropil:49A081E4A88B8031,3,RES,2.70666997295181,0.600567560504173,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Camk2d,PG:neuron_neuropil:49A081E4A88B8031,111,SUS,1.86238009956795,-0.243722312879687,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Camk2d,PG:neuron_neuropil:49A081E4A88B8031,127,CON,2.25385134895994,0.147748936512303,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Camk2d,PG:neuron_neuropil:49A081E4A88B8031,129,CON,2.54931492634547,0.443212513897833,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Camk2d,PG:neuron_neuropil:49A081E4A88B8031,135,RES,2.31176698929835,0.205664576850713,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Camk2d,PG:neuron_neuropil:49A081E4A88B8031,139,RES,2.3202855514019,0.214183138954263,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Camk2d,PG:neuron_neuropil:49A081E4A88B8031,755,SUS,1.55649479289059,-0.549607619557047,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Camk2d,PG:neuron_neuropil:49A081E4A88B8031,765,CON,1.5151409620375,-0.590961450410137,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Grm5,PG:neuron_neuropil:66DFCCB374171F2B,3,RES,1.17364442949896,0.103402118809363,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Grm5,PG:neuron_neuropil:66DFCCB374171F2B,111,SUS,0.874848044842658,-0.195394265846939,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Grm5,PG:neuron_neuropil:66DFCCB374171F2B,127,CON,1.08759142564787,0.0173491149582734,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Grm5,PG:neuron_neuropil:66DFCCB374171F2B,129,CON,1.11130562690514,0.0410633162155434,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Grm5,PG:neuron_neuropil:66DFCCB374171F2B,135,RES,1.33200578429565,0.261763473606053,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Grm5,PG:neuron_neuropil:66DFCCB374171F2B,139,RES,1.19002383267691,0.119781521987313,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Grm5,PG:neuron_neuropil:66DFCCB374171F2B,755,SUS,1.0170967345763,-0.0531455761132966,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Grm5,PG:neuron_neuropil:66DFCCB374171F2B,765,CON,1.01182987951578,-0.0584124311738166,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Ly6h,PG:neuron_neuropil:249706BC590DAD1B,3,RES,0.945268442258077,0.355012625041154,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Ly6h,PG:neuron_neuropil:249706BC590DAD1B,111,SUS,0.516939397078924,-0.0733164201379987,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Ly6h,PG:neuron_neuropil:249706BC590DAD1B,127,CON,0.715177533323804,0.124921716106881,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Ly6h,PG:neuron_neuropil:249706BC590DAD1B,129,CON,0.646749212129633,0.0564933949127103,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Ly6h,PG:neuron_neuropil:249706BC590DAD1B,135,RES,0.888346507686097,0.298090690469174,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Ly6h,PG:neuron_neuropil:249706BC590DAD1B,139,RES,0.738868547896487,0.148612730679564,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Ly6h,PG:neuron_neuropil:249706BC590DAD1B,755,SUS,0.369424889239227,-0.220830927977696,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Ly6h,PG:neuron_neuropil:249706BC590DAD1B,765,CON,0.408840706197331,-0.181415111019592,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Cacna2d2,PG:neuron_neuropil:1D6B0581EE9C4840,3,RES,-1.29430930206039,0.0595793028871301,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Cacna2d2,PG:neuron_neuropil:1D6B0581EE9C4840,111,SUS,-1.53983530733505,-0.18594670238753,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Cacna2d2,PG:neuron_neuropil:1D6B0581EE9C4840,127,CON,-1.20811916401066,0.14576944093686,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Cacna2d2,PG:neuron_neuropil:1D6B0581EE9C4840,129,CON,-1.43656397574226,-0.0826753707947399,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Cacna2d2,PG:neuron_neuropil:1D6B0581EE9C4840,135,RES,-1.26148602024936,0.09240258469816,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Cacna2d2,PG:neuron_neuropil:1D6B0581EE9C4840,139,RES,-1.38209430471699,-0.02820569976947,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Cacna2d2,PG:neuron_neuropil:1D6B0581EE9C4840,755,SUS,-1.78596045431857,-0.43207184937105,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Cacna2d2,PG:neuron_neuropil:1D6B0581EE9C4840,765,CON,-1.41698267508964,-0.0630940701421199,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Gabbr2,PG:neuron_neuropil:5F99A24BFCD932D2,3,RES,1.0895303864759,0.0163310751427963,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Gabbr2,PG:neuron_neuropil:5F99A24BFCD932D2,111,SUS,0.918007768027609,-0.155191543305495,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Gabbr2,PG:neuron_neuropil:5F99A24BFCD932D2,127,CON,1.08734432475069,0.0141450134175862,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Gabbr2,PG:neuron_neuropil:5F99A24BFCD932D2,129,CON,1.13317142243406,0.0599721111009563,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Gabbr2,PG:neuron_neuropil:5F99A24BFCD932D2,135,RES,1.20926861545869,0.136069304125586,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Gabbr2,PG:neuron_neuropil:5F99A24BFCD932D2,139,RES,1.14803192950491,0.0748326181718062,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Gabbr2,PG:neuron_neuropil:5F99A24BFCD932D2,755,SUS,0.851353049431113,-0.221846261901991,0.5
+synaptic signalling,GO:0099536,neuron_neuropil,,,,,,,,,,,animal_value,CA3_sr,Gabbr2,PG:neuron_neuropil:5F99A24BFCD932D2,765,CON,0.999082186814561,-0.0741171245185428,0.5

@@ -1,58 +1,58 @@
-program,term_id,dataset,NES,FDR,set_size,leading_edge_n,curve_source,RES_CON_NES,SUS_CON_NES,SUS_RES_NES,shared_NES_strip_limit,shared_scale_note,row_type,gene,ProteinGroupID,unit,animal_id,group,log2_abundance,log2_vs_con_mean,colour_limit
-mRNA processing,GO:0006397,neuron_soma,1.73354683821797,0.00129123128406092,299,90,source_data/pRoteomics/figure_03_adaptation/running_enrichment_curves.csv,-1.09758915516263,1.43207890920941,1.73354683821797,2,"the three-contrast NES strip uses the manuscript's fixed NES colour limit +/-2 (config/manuscript_palette.yml diverging_limits), shared by every GO-term NES panel, so the same colour means the same NES in every strip; a value beyond it takes full colour and the tile prints its NES",curve,,,,,,,,
-,,,,,,,,,,,,,animal_value,Pcbp4,PG:neuron_soma:CED0AE3600C45060,CA2sp,3,RES,-4.57349664773668,-1.4080761509197,0.5
-,,,,,,,,,,,,,animal_value,Pcbp4,PG:neuron_soma:CED0AE3600C45060,CA2sp,111,SUS,-2.89097401598143,0.274446480835547,0.5
-,,,,,,,,,,,,,animal_value,Pcbp4,PG:neuron_soma:CED0AE3600C45060,CA2sp,127,CON,-3.29089299268849,-0.125472495871513,0.5
-,,,,,,,,,,,,,animal_value,Pcbp4,PG:neuron_soma:CED0AE3600C45060,CA2sp,129,CON,-3.33806872993553,-0.172648233118553,0.5
-,,,,,,,,,,,,,animal_value,Pcbp4,PG:neuron_soma:CED0AE3600C45060,CA2sp,135,RES,-4.26279830163755,-1.09737780482057,0.5
-,,,,,,,,,,,,,animal_value,Pcbp4,PG:neuron_soma:CED0AE3600C45060,CA2sp,139,RES,-4.18633111175745,-1.02091061494047,0.5
-,,,,,,,,,,,,,animal_value,Pcbp4,PG:neuron_soma:CED0AE3600C45060,CA2sp,755,SUS,-3.70154191712249,-0.536121420305514,0.5
-,,,,,,,,,,,,,animal_value,Pcbp4,PG:neuron_soma:CED0AE3600C45060,CA2sp,765,CON,-2.86729976782691,0.298120728990066,0.5
-,,,,,,,,,,,,,animal_value,Lsm8,PG:neuron_soma:864D151CF63FEFEA,CA2sp,3,RES,1.27946225950829,-0.17888663006993,0.5
-,,,,,,,,,,,,,animal_value,Lsm8,PG:neuron_soma:864D151CF63FEFEA,CA2sp,111,SUS,1.77298142780031,0.31463253822209,0.5
-,,,,,,,,,,,,,animal_value,Lsm8,PG:neuron_soma:864D151CF63FEFEA,CA2sp,127,CON,1.43683074902057,-0.0215181405576499,0.5
-,,,,,,,,,,,,,animal_value,Lsm8,PG:neuron_soma:864D151CF63FEFEA,CA2sp,129,CON,1.4253811185763,-0.0329677710019201,0.5
-,,,,,,,,,,,,,animal_value,Lsm8,PG:neuron_soma:864D151CF63FEFEA,CA2sp,135,RES,1.34877885986081,-0.10957002971741,0.5
-,,,,,,,,,,,,,animal_value,Lsm8,PG:neuron_soma:864D151CF63FEFEA,CA2sp,139,RES,1.61228368761064,0.15393479803242,0.5
-,,,,,,,,,,,,,animal_value,Lsm8,PG:neuron_soma:864D151CF63FEFEA,CA2sp,755,SUS,1.79267507089028,0.33432618131206,0.5
-,,,,,,,,,,,,,animal_value,Lsm8,PG:neuron_soma:864D151CF63FEFEA,CA2sp,765,CON,1.51283480113779,0.0544859115595699,0.5
-,,,,,,,,,,,,,animal_value,Csdc2,PG:neuron_soma:F6775AD7570E667B,CA2sp,3,RES,-2.43081158664737,0.222268057410047,0.5
-,,,,,,,,,,,,,animal_value,Csdc2,PG:neuron_soma:F6775AD7570E667B,CA2sp,111,SUS,-1.73537538856746,0.917704255489957,0.5
-,,,,,,,,,,,,,animal_value,Csdc2,PG:neuron_soma:F6775AD7570E667B,CA2sp,127,CON,-2.31855655619335,0.334523087864067,0.5
-,,,,,,,,,,,,,animal_value,Csdc2,PG:neuron_soma:F6775AD7570E667B,CA2sp,129,CON,-2.60251709416319,0.0505625498942268,0.5
-,,,,,,,,,,,,,animal_value,Csdc2,PG:neuron_soma:F6775AD7570E667B,CA2sp,135,RES,-3.19967187073458,-0.546592226677163,0.5
-,,,,,,,,,,,,,animal_value,Csdc2,PG:neuron_soma:F6775AD7570E667B,CA2sp,139,RES,-3.82428107004283,-1.17120142598541,0.5
-,,,,,,,,,,,,,animal_value,Csdc2,PG:neuron_soma:F6775AD7570E667B,CA2sp,755,SUS,-2.59272733484555,0.0603523092118667,0.5
-,,,,,,,,,,,,,animal_value,Csdc2,PG:neuron_soma:F6775AD7570E667B,CA2sp,765,CON,-3.03816528181571,-0.385085637758293,0.5
-,,,,,,,,,,,,,animal_value,Cirbp,PG:neuron_soma:3EB10AF9FA367139,CA2sp,3,RES,1.89908587339099,-0.197929999738937,0.5
-,,,,,,,,,,,,,animal_value,Cirbp,PG:neuron_soma:3EB10AF9FA367139,CA2sp,111,SUS,2.20223850016285,0.105222627032923,0.5
-,,,,,,,,,,,,,animal_value,Cirbp,PG:neuron_soma:3EB10AF9FA367139,CA2sp,127,CON,2.18590636238079,0.0888904892508631,0.5
-,,,,,,,,,,,,,animal_value,Cirbp,PG:neuron_soma:3EB10AF9FA367139,CA2sp,129,CON,2.03253971447277,-0.0644761586571567,0.5
-,,,,,,,,,,,,,animal_value,Cirbp,PG:neuron_soma:3EB10AF9FA367139,CA2sp,135,RES,2.04687474484204,-0.050141128287887,0.5
-,,,,,,,,,,,,,animal_value,Cirbp,PG:neuron_soma:3EB10AF9FA367139,CA2sp,139,RES,2.08608593473279,-0.0109299383971369,0.5
-,,,,,,,,,,,,,animal_value,Cirbp,PG:neuron_soma:3EB10AF9FA367139,CA2sp,755,SUS,2.29134147012662,0.194325596996693,0.5
-,,,,,,,,,,,,,animal_value,Cirbp,PG:neuron_soma:3EB10AF9FA367139,CA2sp,765,CON,2.07260154253622,-0.0244143305937068,0.5
-,,,,,,,,,,,,,animal_value,Ddx23,PG:neuron_soma:2BA3E3CFECCD74B1,CA2sp,3,RES,1.2599454075478,-0.220225254433837,0.5
-,,,,,,,,,,,,,animal_value,Ddx23,PG:neuron_soma:2BA3E3CFECCD74B1,CA2sp,111,SUS,1.49767568101663,0.0175050190349935,0.5
-,,,,,,,,,,,,,animal_value,Ddx23,PG:neuron_soma:2BA3E3CFECCD74B1,CA2sp,127,CON,1.39785074125816,-0.0823199207234766,0.5
-,,,,,,,,,,,,,animal_value,Ddx23,PG:neuron_soma:2BA3E3CFECCD74B1,CA2sp,129,CON,1.59154806824133,0.111377406259694,0.5
-,,,,,,,,,,,,,animal_value,Ddx23,PG:neuron_soma:2BA3E3CFECCD74B1,CA2sp,135,RES,1.19890065511188,-0.281270006869757,0.5
-,,,,,,,,,,,,,animal_value,Ddx23,PG:neuron_soma:2BA3E3CFECCD74B1,CA2sp,139,RES,1.50611906990992,0.0259484079282835,0.5
-,,,,,,,,,,,,,animal_value,Ddx23,PG:neuron_soma:2BA3E3CFECCD74B1,CA2sp,755,SUS,1.61450443530714,0.134333773325503,0.5
-,,,,,,,,,,,,,animal_value,Ddx23,PG:neuron_soma:2BA3E3CFECCD74B1,CA2sp,765,CON,1.45111317644542,-0.0290574855362167,0.5
-,,,,,,,,,,,,,animal_value,Dcps,PG:neuron_soma:58ADD4989D3BFE69,CA2sp,3,RES,0.81704655847229,-0.193394789465011,0.5
-,,,,,,,,,,,,,animal_value,Dcps,PG:neuron_soma:58ADD4989D3BFE69,CA2sp,111,SUS,1.2999720562412,0.289530708303899,0.5
-,,,,,,,,,,,,,animal_value,Dcps,PG:neuron_soma:58ADD4989D3BFE69,CA2sp,127,CON,1.10129303771371,0.0908516897764087,0.5
-,,,,,,,,,,,,,animal_value,Dcps,PG:neuron_soma:58ADD4989D3BFE69,CA2sp,129,CON,0.837251223648684,-0.173190124288617,0.5
-,,,,,,,,,,,,,animal_value,Dcps,PG:neuron_soma:58ADD4989D3BFE69,CA2sp,135,RES,0.867369671810233,-0.143071676127068,0.5
-,,,,,,,,,,,,,animal_value,Dcps,PG:neuron_soma:58ADD4989D3BFE69,CA2sp,139,RES,1.14126027156091,0.130818923623609,0.5
-,,,,,,,,,,,,,animal_value,Dcps,PG:neuron_soma:58ADD4989D3BFE69,CA2sp,755,SUS,1.29195839254949,0.281517044612189,0.5
-,,,,,,,,,,,,,animal_value,Dcps,PG:neuron_soma:58ADD4989D3BFE69,CA2sp,765,CON,1.09277978244951,0.0823384345122087,0.5
-,,,,,,,,,,,,,animal_value,Ppp4r2,PG:neuron_soma:66CD7B2393056D20,CA2sp,3,RES,-0.193733651917217,-0.309013766814778,0.5
-,,,,,,,,,,,,,animal_value,Ppp4r2,PG:neuron_soma:66CD7B2393056D20,CA2sp,111,SUS,0.142673360299194,0.0273932454016327,0.5
-,,,,,,,,,,,,,animal_value,Ppp4r2,PG:neuron_soma:66CD7B2393056D20,CA2sp,127,CON,0.2034079638803,0.0881278489827387,0.5
-,,,,,,,,,,,,,animal_value,Ppp4r2,PG:neuron_soma:66CD7B2393056D20,CA2sp,129,CON,0.0925626754651923,-0.022717439432369,0.5
-,,,,,,,,,,,,,animal_value,Ppp4r2,PG:neuron_soma:66CD7B2393056D20,CA2sp,135,RES,-0.0245862845518535,-0.139866399449415,0.5
-,,,,,,,,,,,,,animal_value,Ppp4r2,PG:neuron_soma:66CD7B2393056D20,CA2sp,139,RES,0.0989685120258025,-0.0163116028717588,0.5
-,,,,,,,,,,,,,animal_value,Ppp4r2,PG:neuron_soma:66CD7B2393056D20,CA2sp,755,SUS,0.117847917004906,0.00256780210734474,0.5
-,,,,,,,,,,,,,animal_value,Ppp4r2,PG:neuron_soma:66CD7B2393056D20,CA2sp,765,CON,0.0498697053471915,-0.0654104095503698,0.5
+program,term_id,dataset,NES,FDR,set_size,leading_edge_n,curve_source,RES_CON_NES,SUS_CON_NES,SUS_RES_NES,shared_NES_strip_limit,shared_scale_note,row_type,unit,gene,ProteinGroupID,animal_id,group,log2_abundance,log2_vs_con_mean,colour_limit
+mRNA processing,GO:0006397,neuron_soma,1.73354683821797,0.00129123128406092,299,90,source_data/pRoteomics/figure_03_adaptation/running_enrichment_curves.csv,-1.09758915516263,1.43207890920941,1.73354683821797,2,"the three-contrast NES strip uses the manuscript's fixed NES colour limit +/-2 (config/manuscript_palette.yml diverging_limits), shared by every GO-term NES panel, so the same colour means the same NES in every strip; a value beyond it takes full colour and the tile prints its NES",curve,CA2_sp,,,,,,,
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Pcbp4,PG:neuron_soma:CED0AE3600C45060,3,RES,-4.57349664773668,-1.4080761509197,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Pcbp4,PG:neuron_soma:CED0AE3600C45060,111,SUS,-2.89097401598143,0.274446480835547,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Pcbp4,PG:neuron_soma:CED0AE3600C45060,127,CON,-3.29089299268849,-0.125472495871513,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Pcbp4,PG:neuron_soma:CED0AE3600C45060,129,CON,-3.33806872993553,-0.172648233118553,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Pcbp4,PG:neuron_soma:CED0AE3600C45060,135,RES,-4.26279830163755,-1.09737780482057,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Pcbp4,PG:neuron_soma:CED0AE3600C45060,139,RES,-4.18633111175745,-1.02091061494047,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Pcbp4,PG:neuron_soma:CED0AE3600C45060,755,SUS,-3.70154191712249,-0.536121420305514,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Pcbp4,PG:neuron_soma:CED0AE3600C45060,765,CON,-2.86729976782691,0.298120728990066,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Lsm8,PG:neuron_soma:864D151CF63FEFEA,3,RES,1.27946225950829,-0.17888663006993,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Lsm8,PG:neuron_soma:864D151CF63FEFEA,111,SUS,1.77298142780031,0.31463253822209,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Lsm8,PG:neuron_soma:864D151CF63FEFEA,127,CON,1.43683074902057,-0.0215181405576499,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Lsm8,PG:neuron_soma:864D151CF63FEFEA,129,CON,1.4253811185763,-0.0329677710019201,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Lsm8,PG:neuron_soma:864D151CF63FEFEA,135,RES,1.34877885986081,-0.10957002971741,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Lsm8,PG:neuron_soma:864D151CF63FEFEA,139,RES,1.61228368761064,0.15393479803242,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Lsm8,PG:neuron_soma:864D151CF63FEFEA,755,SUS,1.79267507089028,0.33432618131206,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Lsm8,PG:neuron_soma:864D151CF63FEFEA,765,CON,1.51283480113779,0.0544859115595699,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Csdc2,PG:neuron_soma:F6775AD7570E667B,3,RES,-2.43081158664737,0.222268057410047,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Csdc2,PG:neuron_soma:F6775AD7570E667B,111,SUS,-1.73537538856746,0.917704255489957,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Csdc2,PG:neuron_soma:F6775AD7570E667B,127,CON,-2.31855655619335,0.334523087864067,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Csdc2,PG:neuron_soma:F6775AD7570E667B,129,CON,-2.60251709416319,0.0505625498942268,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Csdc2,PG:neuron_soma:F6775AD7570E667B,135,RES,-3.19967187073458,-0.546592226677163,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Csdc2,PG:neuron_soma:F6775AD7570E667B,139,RES,-3.82428107004283,-1.17120142598541,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Csdc2,PG:neuron_soma:F6775AD7570E667B,755,SUS,-2.59272733484555,0.0603523092118667,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Csdc2,PG:neuron_soma:F6775AD7570E667B,765,CON,-3.03816528181571,-0.385085637758293,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Cirbp,PG:neuron_soma:3EB10AF9FA367139,3,RES,1.89908587339099,-0.197929999738937,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Cirbp,PG:neuron_soma:3EB10AF9FA367139,111,SUS,2.20223850016285,0.105222627032923,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Cirbp,PG:neuron_soma:3EB10AF9FA367139,127,CON,2.18590636238079,0.0888904892508631,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Cirbp,PG:neuron_soma:3EB10AF9FA367139,129,CON,2.03253971447277,-0.0644761586571567,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Cirbp,PG:neuron_soma:3EB10AF9FA367139,135,RES,2.04687474484204,-0.050141128287887,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Cirbp,PG:neuron_soma:3EB10AF9FA367139,139,RES,2.08608593473279,-0.0109299383971369,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Cirbp,PG:neuron_soma:3EB10AF9FA367139,755,SUS,2.29134147012662,0.194325596996693,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Cirbp,PG:neuron_soma:3EB10AF9FA367139,765,CON,2.07260154253622,-0.0244143305937068,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Ddx23,PG:neuron_soma:2BA3E3CFECCD74B1,3,RES,1.2599454075478,-0.220225254433837,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Ddx23,PG:neuron_soma:2BA3E3CFECCD74B1,111,SUS,1.49767568101663,0.0175050190349935,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Ddx23,PG:neuron_soma:2BA3E3CFECCD74B1,127,CON,1.39785074125816,-0.0823199207234766,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Ddx23,PG:neuron_soma:2BA3E3CFECCD74B1,129,CON,1.59154806824133,0.111377406259694,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Ddx23,PG:neuron_soma:2BA3E3CFECCD74B1,135,RES,1.19890065511188,-0.281270006869757,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Ddx23,PG:neuron_soma:2BA3E3CFECCD74B1,139,RES,1.50611906990992,0.0259484079282835,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Ddx23,PG:neuron_soma:2BA3E3CFECCD74B1,755,SUS,1.61450443530714,0.134333773325503,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Ddx23,PG:neuron_soma:2BA3E3CFECCD74B1,765,CON,1.45111317644542,-0.0290574855362167,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Dcps,PG:neuron_soma:58ADD4989D3BFE69,3,RES,0.81704655847229,-0.193394789465011,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Dcps,PG:neuron_soma:58ADD4989D3BFE69,111,SUS,1.2999720562412,0.289530708303899,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Dcps,PG:neuron_soma:58ADD4989D3BFE69,127,CON,1.10129303771371,0.0908516897764087,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Dcps,PG:neuron_soma:58ADD4989D3BFE69,129,CON,0.837251223648684,-0.173190124288617,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Dcps,PG:neuron_soma:58ADD4989D3BFE69,135,RES,0.867369671810233,-0.143071676127068,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Dcps,PG:neuron_soma:58ADD4989D3BFE69,139,RES,1.14126027156091,0.130818923623609,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Dcps,PG:neuron_soma:58ADD4989D3BFE69,755,SUS,1.29195839254949,0.281517044612189,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Dcps,PG:neuron_soma:58ADD4989D3BFE69,765,CON,1.09277978244951,0.0823384345122087,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Ppp4r2,PG:neuron_soma:66CD7B2393056D20,3,RES,-0.193733651917217,-0.309013766814778,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Ppp4r2,PG:neuron_soma:66CD7B2393056D20,111,SUS,0.142673360299194,0.0273932454016327,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Ppp4r2,PG:neuron_soma:66CD7B2393056D20,127,CON,0.2034079638803,0.0881278489827387,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Ppp4r2,PG:neuron_soma:66CD7B2393056D20,129,CON,0.0925626754651923,-0.022717439432369,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Ppp4r2,PG:neuron_soma:66CD7B2393056D20,135,RES,-0.0245862845518535,-0.139866399449415,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Ppp4r2,PG:neuron_soma:66CD7B2393056D20,139,RES,0.0989685120258025,-0.0163116028717588,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Ppp4r2,PG:neuron_soma:66CD7B2393056D20,755,SUS,0.117847917004906,0.00256780210734474,0.5
+mRNA processing,GO:0006397,neuron_soma,,,,,,,,,,,animal_value,CA2_sp,Ppp4r2,PG:neuron_soma:66CD7B2393056D20,765,CON,0.0498697053471915,-0.0654104095503698,0.5
