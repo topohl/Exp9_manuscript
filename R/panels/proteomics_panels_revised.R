@@ -225,6 +225,12 @@ f9_ed_gsea_curve <- function(panel, svg_path, csv_path, w_mm, h_mm) {
     out$row_type <- "curve"
     ev_rows <- ex[, c("gene", "ProteinGroupID", "unit", "animal_id", "group", "log2_abundance", "log2_vs_con_mean")]
     ev_rows$row_type <- "animal_value"; ev_rows$colour_limit <- HA_LFC_LIMIT
+    # spatial key as everywhere else in the source data: dataset + unit key (CA1microglia -> microglia CA1)
+    key <- sub("microglia$", "", ev_rows$unit)
+    key <- ifelse(grepl("^(CA[1-3]|DG)[a-z]+$", key), sub("^(CA[1-3]|DG)", "\\1_", key), key)
+    ev_rows$unit <- key; ev_rows$dataset <- prog$dataset[1]
+    ev_rows$program <- prog$label[1]; ev_rows$term_id <- prog$term[1]
+    out$unit <- key[1]
     cols <- union(names(out), names(ev_rows))
     out[setdiff(cols, names(out))] <- NA; ev_rows[setdiff(cols, names(ev_rows))] <- NA
     out <- rbind(out[, cols], ev_rows[, cols])
