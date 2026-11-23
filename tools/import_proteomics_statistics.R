@@ -71,7 +71,9 @@ for (k in c("e", "f", "g")) {
   pz <- rd(file.path(fig3, sprintf("figure_03%s_proteins_source_data.csv", k)))
   cd <- rd(file.path(fig3, sprintf("figure_03%s_card_source_data.csv", k)))
   ds <- unique(pz$dataset); stopifnot(length(ds) == 1L)
-  mp <- ad[ad$role == "mapped_protein_da" & grepl(paste0("/mapped/", ds, "/"), ad$path, fixed = TRUE), ]
+  # the export names its inputs in the results layout (since pRoteomics 4ca0e60) or in the old one
+  in_ds <- function(old, new) grepl(paste0(old, ds, "/"), ad$path, fixed = TRUE) | grepl(paste0(new, ds, "/"), ad$path, fixed = TRUE)
+  mp <- ad[ad$role == "mapped_protein_da" & in_ds("/mapped/", "/map_protein_identifiers/"), ]
   stopifnot(nrow(mp) == 3L)
   for (i in seq_len(nrow(mp))) {
     key <- sub("^.*/[A-Za-z0-9]*?(res|sus)_[A-Za-z0-9]*?(con|res)\\.csv$", "\\1_\\2", mp$path[i]); lab <- CONTRAST[[key]]
@@ -85,7 +87,7 @@ for (k in c("e", "f", "g")) {
       n_animals = n_label(key), test = paste0("moderated t (limma, robust empirical Bayes), ", n_label(key)),
       source_file = primary_path(mp$path[i]), stringsAsFactors = FALSE)
   }
-  gs <- ad[ad$role == "stored_gsea_result" & grepl(paste0("/clusterProfiler/", ds, "/"), ad$path, fixed = TRUE), ]
+  gs <- ad[ad$role == "stored_gsea_result" & in_ds("/clusterProfiler/", "/run_clusterprofiler_enrichment/"), ]
   stopifnot(nrow(gs) == 1L)
   g <- read_input(gs$path)
   sr <- cd[cd$contrast == "S−R", ]
