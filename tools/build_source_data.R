@@ -42,10 +42,13 @@ sd_analysis_origin <- function(row, entry) {
   pr <- utils::read.csv(repo_path("source_data", "pRoteomics", "manifest.csv"), colClasses = "character")
   primary <- utils::read.csv(repo_path("provenance", "source_manifests", "primary_inputs.csv"), colClasses = "character")
   dirs <- unique(sub("^source_data/pRoteomics/([^/]+)/.*$", "\\1", grep("^source_data/pRoteomics/", paths, value = TRUE)))
-  commits <- unique(c(ri$source_commit[ri$declared_path %in% paths], pr$source_commit[pr$publication_id %in% dirs],
+  ri_paths <- setdiff(paths, primary$declared_path)   # an input re-imported from the primary tree is recorded there
+  commits <- unique(c(ri$source_commit[ri$declared_path %in% ri_paths], pr$source_commit[pr$publication_id %in% dirs],
                       primary$source_commit[primary$declared_path %in% paths]))
   if (!length(commits)) stop(row$publication_id, ": no pRoteomics commit recorded for its inputs", call. = FALSE)
-  list(analysis = "topohl/pRoteomics (frozen exports; figure drawn by Exp9_manuscript)", commit = paste(commits, collapse = ", "))
+  tree <- unique(primary$source_tree[primary$declared_path %in% paths])
+  list(analysis = paste0("topohl/pRoteomics", if (length(tree)) paste0(", ", paste(tree, collapse = "; ")) else " (frozen exports)",
+                         "; figure drawn by Exp9_manuscript"), commit = paste(commits, collapse = ", "))
 }
 
 missing <- character()

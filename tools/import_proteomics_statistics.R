@@ -1,8 +1,9 @@
 #!/usr/bin/env Rscript
 # Import the proteomic test statistics that the per-panel source data does not carry, for stats.xlsx, from the primary
-# analysis of pRoteomics (original centring, regenerated on the corrected pipeline: Analysis/proteomics_original; Tobias
-# 2026-10-26):
-#   protein_statistics.csv            Figure 3e-g leading-edge proteins: log2 fold change, moderated t, raw P, BH FDR (limma, 3 vs 3);
+# analysis of pRoteomics (original centring; since 2026-11-21 the eight-animal tree Analysis/proteomics_rerun_332,
+# 3 CON / 3 RES / 2 SUS):
+#   protein_statistics.csv            Figure 3e-g leading-edge proteins: log2 fold change, moderated t, raw P, BH FDR (limma;
+#                                     n_animals per contrast from the proteomic design table);
 #                                     df.total and limma's 95% interval, recovered exactly from those (see below)
 #   term_statistics.csv               Figure 3e-g card terms: gene-set size, and NES, raw P and BH FDR of SUS - RES
 #   control_signature_statistics.csv  Figure 2e / ED6d pairings: signature genes mapped onto the ranking (the GSEA set size), NES, raw P, signature FDR
@@ -28,6 +29,8 @@ if (!identical(norm$decision, "approved") || !identical(norm$sample_centring, no
     !identical(norm$sample_centring, "all_observed_median"))
   stop("Not the approved primary tree (config/normalisation.yml).", call. = FALSE)
 rev <- system2("git", c("-C", shQuote(ARC), "rev-parse", "HEAD"), stdout = TRUE)
+git_dir <- system2("git", c("-C", shQuote(ARC), "rev-parse", "--git-dir"), stdout = TRUE)   # the tree is named by its folder
+TREE <- if (grepl("/worktrees/", git_dir, fixed = TRUE)) basename(git_dir) else basename(normalizePath(ARC, winslash = "/"))
 OUT <- repo_path("source_data", "proteomics_statistics")
 if (dir.exists(OUT) && !replace) stop("already imported (use --replace): ", OUT, call. = FALSE)
 TOL <- 1e-12
@@ -56,6 +59,12 @@ num_eq <- function(a, b) length(a) == length(b) && length(a) > 0L && isTRUE(max(
 # ---------------------------------------------------------------- Figure 3e-g: proteins and card terms
 ad <- rd(repo_path("source_data", "pRoteomics", "figure_03_adaptation", "input_manifest.csv"))
 CONTRAST <- c(res_con = "RES−CON", sus_con = "SUS−CON", sus_res = "SUS−RES")
+# animals per group, from the imported design table (Extended Data Fig. 7g; tools/import_primary_inputs.R)
+design <- rd(repo_path("results", "source_data", "spatial_validation", "describe_proteomic_animals", "proteomic_animal_design.csv"))
+N_GROUP <- table(factor(design$group, levels = c("CON", "RES", "SUS")))
+stopifnot(all(N_GROUP > 0L), !anyDuplicated(design$animal_id))
+n_label <- function(key) { g <- toupper(strsplit(key, "_", fixed = TRUE)[[1]])
+  sprintf("%d vs %d animals", N_GROUP[[g[1]]], N_GROUP[[g[2]]]) }
 fig3 <- repo_path("figures", "main", "source_data", "figure_03")
 prot_rows <- list(); term_rows <- list()
 for (k in c("e", "f", "g")) {
@@ -73,7 +82,8 @@ for (k in c("e", "f", "g")) {
          !anyNA(x$ProteinGroupID) && num_eq(x$log2fc, want$log2FC) && num_eq(x$padj, want$BH_FDR), nrow(x))
     prot_rows[[length(prot_rows) + 1L]] <- data.frame(panel = paste0("3", k), dataset = ds, spatial_unit = unique(pz$spatial_unit), contrast = lab,
       gene = want$gene, ProteinGroupID = x$ProteinGroupID, log2fc = x$log2fc, t = x$t, pval = x$pval, padj = x$padj,
-      test = "moderated t (limma, robust empirical Bayes), 3 vs 3 animals", source_file = primary_path(mp$path[i]), stringsAsFactors = FALSE)
+      n_animals = n_label(key), test = paste0("moderated t (limma, robust empirical Bayes), ", n_label(key)),
+      source_file = primary_path(mp$path[i]), stringsAsFactors = FALSE)
   }
   gs <- ad[ad$role == "stored_gsea_result" & grepl(paste0("/clusterProfiler/", ds, "/"), ad$path, fixed = TRUE), ]
   stopifnot(nrow(gs) == 1L)
@@ -100,8 +110,11 @@ se <- abs(PROT$log2fc / PROT$t)
 PROT$ci_low <- PROT$log2fc - stats::qt(0.975, PROT$df_total) * se; PROT$ci_high <- PROT$log2fc + stats::qt(0.975, PROT$df_total) * se
 gate("protein rows: P recomputed from t and the recovered df.total = stored P (relative 1e-10)",
      max(abs(2 * stats::pt(-abs(PROT$t), PROT$df_total) / PROT$pval - 1)) < 1e-10)
-gate("protein rows: df.total is that of the compartment's fit (neuropil 60-64, soma and microglia 24-28)",
-     all(ifelse(PROT$dataset == "neuron_neuropil", PROT$df_total >= 60 & PROT$df_total <= 64, PROT$df_total >= 24 & PROT$df_total <= 28)),
+# the animal-level fit has (animals - groups) x units residual df (10 neuropil units, 4 soma and microglia units); the
+# prior adds at most a few (60-64 and 24-28 with nine animals; 50-54 and 20-24 with eight)
+RESID <- (sum(N_GROUP) - length(N_GROUP)) * ifelse(PROT$dataset == "neuron_neuropil", 10, 4)
+gate("protein rows: df.total is that of the compartment's fit (residual df to residual + 4)",
+     all(PROT$df_total >= RESID & PROT$df_total <= RESID + 4),
      paste(round(range(PROT$df_total), 2), collapse = "-"))
 PROT <- PROT[, c(setdiff(names(PROT), c("df_total", "ci_low", "ci_high", "test", "source_file")), "df_total", "ci_low", "ci_high", "test", "source_file")]
 
@@ -128,6 +141,6 @@ TABLES <- list(protein_statistics = PROT, term_statistics = TERM, control_signat
 for (n in names(TABLES)) utils::write.csv(TABLES[[n]], file.path(OUT, paste0(n, ".csv")), row.names = FALSE, fileEncoding = "UTF-8")
 f <- paste0(names(TABLES), ".csv")
 man <- data.frame(file = f, rows = vapply(TABLES, nrow, 0L), sha256 = vapply(file.path(OUT, f), sha, ""),
-                  source = paste0("pRoteomics primary analysis (Analysis/proteomics_original, original centring) at ", rev), row.names = NULL)
+                  source = paste0("pRoteomics primary analysis (Analysis/", TREE, ", original centring) at ", rev), row.names = NULL)
 utils::write.csv(man, file.path(OUT, "00_manifest.csv"), row.names = FALSE)
 cat("imported", nrow(PROT), "protein rows,", nrow(TERM), "card terms,", nrow(SIG), "signature pairings ->", OUT, "\n")

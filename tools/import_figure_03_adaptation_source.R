@@ -1,9 +1,14 @@
 #!/usr/bin/env Rscript
 # Freeze the exact-context Figure 3 adaptation source produced by pRoteomics.
+# --replace swaps an existing import for a new export of the same identity (2026-11-23: the eight-animal tree):
+# the four files and their rows in this repository's manifest are replaced; the pRoteomics manifest must not
+# list the identity yet.
 source(file.path("R", "paths.R"))
 args <- commandArgs(trailingOnly = TRUE)
+replace <- "--replace" %in% args
+args <- setdiff(args, "--replace")
 if (length(args) != 1L || !dir.exists(args[[1]]))
-  stop("Usage: Rscript tools/import_figure_03_adaptation_source.R <pRoteomics_root>",
+  stop("Usage: Rscript tools/import_figure_03_adaptation_source.R <pRoteomics_root> [--replace]",
        call. = FALSE)
 p_root <- normalizePath(args[[1]], winslash = "/", mustWork = TRUE)
 if (!file.exists(file.path(p_root, "pipeline.yml")))
@@ -16,8 +21,20 @@ dest_dir <- repo_path("source_data", "pRoteomics", id)
 source_manifest <- file.path(p_root, "exports", "publication_source_data",
                              "manifest.csv")
 dest_manifest <- repo_path("source_data", "pRoteomics", "manifest.csv")
-if (!all(file.exists(file.path(source_dir, names))) || file.exists(dest_dir))
-  stop("Source files missing or manuscript import already exists.", call. = FALSE)
+if (!all(file.exists(file.path(source_dir, names))))
+  stop("Source files missing: ", source_dir, call. = FALSE)
+if (replace && file.exists(dest_dir)) {
+  m <- read.csv(dest_manifest, stringsAsFactors = FALSE, check.names = FALSE)
+  kept <- m[m$publication_id != id, , drop = FALSE]
+  con <- file(dest_manifest, "wb")
+  write.csv(kept, con, row.names = FALSE)   # LF, as committed
+  close(con)
+  unlink(file.path(dest_dir, names))
+  if (length(list.files(dest_dir))) stop("Unexpected files left in ", dest_dir, call. = FALSE)
+  unlink(dest_dir, recursive = TRUE)
+}
+if (file.exists(dest_dir))
+  stop("Manuscript import already exists (use --replace).", call. = FALSE)
 for (path in c(source_manifest, dest_manifest)) {
   m <- read.csv(path, stringsAsFactors = FALSE)
   if (any(m$publication_id == id))
