@@ -7,11 +7,11 @@ source(testthat::test_path("..", "..", "R", "paths.R"))
 # as optional pipeline steps, and a failed rerun leaves its previous tables in place, so each step
 # writes manifests/run_status.yml: "completed" only when the run finished, with the SHA-256 of every
 # table it wrote. An imported file must be a table of a completed run. Needs the primary tree
-# (PROTEOMICS_PRIMARY_ROOT, else V:/ or Analysis/proteomics_rerun_332, the eight-animal tree); skips without it.
+# (PROTEOMICS_PRIMARY_ROOT, else V:/ or Analysis/proteomics_trees/proteomics_rerun_332, the eight-animal tree); skips without it.
 
 primary_tree_root <- function() {
   candidates <- c(Sys.getenv("PROTEOMICS_PRIMARY_ROOT", unset = ""), "V:/",
-                  "S:/Lab_Member/Tobi/Experiments/Exp9_Social-Stress/Analysis/proteomics_rerun_332")
+                  "S:/Lab_Member/Tobi/Experiments/Exp9_Social-Stress/Analysis/proteomics_trees/proteomics_rerun_332")
   candidates <- candidates[nzchar(candidates)]
   hit <- candidates[file.exists(file.path(candidates, "pipeline.yml")) &
                       file.exists(file.path(candidates, "config", "normalisation.yml"))]
