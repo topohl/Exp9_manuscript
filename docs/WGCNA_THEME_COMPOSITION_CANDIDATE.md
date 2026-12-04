@@ -69,7 +69,7 @@ at both levels. The agreement is real and partial, not a one-to-one mapping.
 
 ## Versions
 
-- **v4** (current; eight animals, 2026-11-23): the eight-animal tree (`Analysis/proteomics_rerun_332`;
+- **v4** (current; eight animals, 2026-11-23): the eight-animal tree (`Analysis/proteomics_trees/proteomics_rerun_332`;
   3 CON / 3 RES / 2 SUS), its rebuilt network (14 / 8 / 13 modules) with the reviewed labels and
   the theme mapping of 2026-11-23. Composition run and export at pRoteomics 8283a88; frozen in
   `source_data/pRoteomics/wgcna_theme_composition_candidate_v4/`, rendered to
