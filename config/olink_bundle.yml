@@ -1,0 +1,10 @@
+bundle_id: olk_v1_20261209_cdb6a8e
+manifest_sha256: d7d0ebcd2635ecc82d9babed8d634ed5344ed3208e11506a23da3e21198b1797
+registry_status: FROZEN
+producer_commit: cdb6a8ec69ffb60be941586eba3c8bdb3a48a0b7
+producer: Olink run.R --bundle
+created_at: 2026-12-09T08:40:28+0100
+scientific_recomputation: none in this repository; every statistic is read from the
+  bundle
+imported_at: 2026-12-09T08:41:53+0100
+importer: tools/import_olink_bundle.R
