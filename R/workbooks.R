@@ -104,6 +104,7 @@ stats_vars <- function() {
     fsb = paste0("source_data/MMMSociability/", pin("figure_support_bundle.yml")),
     s30b = paste0("source_data/MMMSociability/", pin("stage30_bundle.yml")),
     ctp = paste0("source_data/SISanalyzer/", pin("conventional_bundle.yml")),
+    olk = paste0("source_data/Olink/", pin("olink_bundle.yml")),
     fig = "figures/main/source_data", ed = "figures/extended_data/source_data")
 }
 
@@ -251,7 +252,7 @@ wb_stats <- function(tables, out_file, build, vars = stats_vars()) {
                     "Every value is a stored result; nothing is computed here."),
               paste0(build$commit, if (isTRUE(build$clean)) "" else " (uncommitted changes)"),
               format(Sys.time(), "%Y-%m-%d %H:%M %Z"),
-              paste(basename(vars[c("ebb", "fsb", "s30b", "ctp")]), collapse = "; "),
+              paste(basename(vars[c("ebb", "fsb", "s30b", "ctp", "olk")]), collapse = "; "),
               paste("Estimate with its 95% CI (n/a where none is defined, the reason in Note); n; test; sidedness; statistic and df; P (raw) and the",
                     "adjusted P with its correction family, or why there is none. Source names the file and filter each row was read from."),
               "The source data workbooks (source_data/<figure>.xlsx) hold every plotted value."),

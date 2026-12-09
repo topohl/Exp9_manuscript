@@ -168,7 +168,8 @@ testthat::test_that("the contract and the registry name the pinned bundle and th
 })
 
 testthat::test_that("the candidate computes no statistic", {
-  files <- c(repo_path("R", "conventional_bundle.R"), repo_path("R", "panels", "conventional_tests_panels.R"), repo_path("figures", "scripts", "extended_data_conventional_tests.R"))
+  files <- c(repo_path("R", "conventional_bundle.R"), repo_path("R", "panels", "conventional_tests_panels.R"), repo_path("figures", "scripts", "extended_data_conventional_tests.R"),
+             repo_path("R", "olink_bundle.R"), repo_path("R", "panels", "olink_panels.R"))
   code <- unlist(lapply(files, function(f) { x <- readLines(f, warn = FALSE); x <- gsub('"(\\\\.|[^"\\\\])*"', '""', x, perl = TRUE); sub("#.*$", "", x) }))
   for (pat in c("(^|[^A-Za-z0-9._])lm\\(", "emmeans", "p\\.adjust", "t\\.test", "cor\\.test", "(^|[^A-Za-z0-9._])cor\\(", "anova\\(", "(^|[^A-Za-z0-9._])sd\\(",
                 "(^|[^A-Za-z0-9._])var\\(", "quantile\\(", "(^|[^A-Za-z0-9._])mean\\(", "geom_smooth"))
