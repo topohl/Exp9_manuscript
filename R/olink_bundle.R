@@ -4,7 +4,8 @@
 # writes one immutable, hash-listed directory per bundle,
 #   Analysis/Olink/bundles/<bundle_id>/
 # registered in BUNDLE_REGISTRY.csv beside it (bundle_id, status, created_at, producer_commit, manifest_sha256). It carries
-# per-animal NPX, batch-adjusted group means, the group comparisons of the main model (per sex: NPX ~ batch + group), the
+# per-animal NPX, batch-adjusted group means, the comparisons of the main model (per sex: NPX ~ batch + group; SIS - CON
+# from NPX ~ batch + condition), the
 # exploratory RES vs SUS follow-up within the stressed animals with its checks, group sizes and provenance. Every statistic
 # is computed upstream; nothing is recomputed here.
 # tools/import_olink_bundle.R copies one FROZEN bundle, unchanged, into source_data/Olink/<bundle_id>/, pins it in

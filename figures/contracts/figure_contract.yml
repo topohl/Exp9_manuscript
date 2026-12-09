@@ -1947,8 +1947,8 @@ figures:
           SD ratio SIS / CON with residual-bootstrap intervals for CombZ, its components and the other main readouts.
       - id: 03f
         description: >-
-          Plasma cytokines (Olink Target 48 Mouse Cytokine), SIS - CON of every analysed assay by sex (main model per
-          sex: NPX ~ batch + group); assays with a Benjamini-Hochberg adjusted P below 0.05 dark and named.
+          Plasma cytokines (Olink Target 48 Mouse Cytokine), SIS - CON of every analysed assay by sex (per sex:
+          NPX ~ batch + condition); assays with a Benjamini-Hochberg adjusted P below 0.05 dark and named.
       - id: 03g
         description: >-
           The assays that pass the RES vs SUS follow-up (here Ccl22 and Ccl5, females): every animal, batch-adjusted group
