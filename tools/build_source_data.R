@@ -27,13 +27,21 @@ code <- git_code_state()
 
 # Where a figure's numbers were computed, for the 'about' sheet. The registry's source_commit is the render commit
 # for figures drawn here, so it is not used for them: a SISanalyzer figure names its pinned bundle and producer
-# commit; a figure drawn here from pRoteomics exports names the pRoteomics commits recorded for the files its
+# commit (and the pinned Olink bundle when its contract entry names one); a figure drawn here from pRoteomics exports names the pRoteomics commits recorded for the files its
 # contract entry reads (render inputs, source_data/pRoteomics imports and the primary-tree imports of
 # provenance/source_manifests/primary_inputs.csv).
 sd_analysis_origin <- function(row, entry) {
   if (identical(row$originating_analysis, "SISanalyzer")) {
     pin <- yaml::read_yaml(repo_path("config", "conventional_bundle.yml"))
-    return(list(analysis = paste0("SISanalyzer, bundle ", pin$bundle_id), commit = pin$producer_commit))
+    out <- list(analysis = paste0("SISanalyzer, bundle ", pin$bundle_id), commit = pin$producer_commit)
+    if (!is.null(entry$olink_bundle_id)) {   # Extended Data 3f-h: plasma cytokines from Analysis/Olink
+      olk <- yaml::read_yaml(repo_path("config", "olink_bundle.yml"))
+      if (!identical(olk$bundle_id, as.character(entry$olink_bundle_id)))
+        stop(row$publication_id, ": the contract names Olink bundle ", entry$olink_bundle_id, " but ", olk$bundle_id, " is pinned", call. = FALSE)
+      out <- list(analysis = paste0(out$analysis, "; Olink, bundle ", olk$bundle_id, " (plasma cytokines)"),
+                  commit = paste0(out$commit, " (SISanalyzer), ", olk$producer_commit, " (Olink)"))
+    }
+    return(out)
   }
   if (!identical(row$originating_analysis, "this repository"))
     return(list(analysis = row$originating_analysis, commit = row$source_commit))
